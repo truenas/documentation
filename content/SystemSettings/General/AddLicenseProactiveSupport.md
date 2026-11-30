@@ -15,18 +15,18 @@ doctype: tutorial
 As of the TrueNAS 27.0 release, licenses are available to all TrueNAS users and customers. License availability is provided to:
 
 * TrueNAS Enterprise customers - Systems provided by TrueNAS and managed through TrueNAS Support.
-* TrueNAS Community users - Systems not provided by TrueNAS, and with licenses obtained through TrueNAS Connect accounts.
+* TrueNAS Community users - Systems not provided by TrueNAS, but obtain licenses through TrueNAS Connect accounts.
 
-TrueNAS Connect obtains a required system fingerprint from a TrueNAS Community system. This fingerprint is used to generate the license.
-TrueNAS Community versions show the fingerprint option on the **Support** card on the **General Settings** screen.
+TrueNAS Connect retrieves and uses a required system fingerprint from TrueNAS for a TrueNAS Community edition system to generate the license.
+TrueNAS Community versions show the fingerprint option on the **Support** card on the **General Settings** screen, but users do not need to do anything with the fingerprint, this is all handled in their TrueNAS Connect accounts
 
 {{< enterprise >}}
-All Enterprise systems show the licensed features on the **Support** card on the **General Settings** screen.
+
+Enterprise systems do not show the fingerprint option, but do show the currently licensed features and functions available in their systems on the **Support** card on the **General Settings** screen.
 
 Enterprise users with questions or issues should contact TrueNAS Support through the Customer Service Portal.
 
 {{< include file="/static/includes/iXsystemsSupportContact.md" >}}
-{{< /enterprise >}}
 
 ## Adding a TrueNAS License
 
@@ -53,7 +53,7 @@ While not required for declaring the system is in production, TrueNAS has the op
 
 ## Setting Up Proactive Support
 
-Silver/Gold Coverage Customers can enable iXsystems Proactive Support.
+Silver/Gold Coverage Enterprise customers can enable iXsystems Proactive Support.
 This feature automatically emails iXsystems when certain conditions occur in a TrueNAS system.
 
 To configure proactive support, click **Get Support** on the **Support** widget located on the **System > General Settings** screen.
@@ -64,3 +64,5 @@ Select **Proactive Support** from the dropdown list.
 Complete all available fields and select **Enable iXsystems Proactive Support**, then click **Save**.
 
 ![GeneralSettingsSCALEProactiveSupportForm](/images/SCALE/SystemSettings/GeneralSettingsSCALEProactiveSupportForm.png "TrueNAS General Settings Proactive Support Form")
+
+{{< /enterprise >}}
