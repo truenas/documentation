@@ -3,7 +3,7 @@ title: "Adding a License and Proactive Support"
 description: "Provides instructions for TrueNAS Enterprise and Community users to add their system license and set up Enterprise proactive support."
 weight: 20
 aliases:
- - /scale/scaletutorials/systemsettings/general/addlicenseproactivesupport/
+  - /scaletutorials/systemsettings/general/addlicenseproactivesupport/
 tags:
  - support
 keywords:
