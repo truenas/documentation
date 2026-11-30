@@ -15,6 +15,7 @@ doctype: tutorial
 
 
 As of the TrueNAS 27.0 release, licenses are available to all TrueNAS users and customers. License availability is provided to:
+
 * TrueNAS Enterprise customers - Systems provided by TrueNAS and managed through TrueNAS Support.
 * TrueNAS Community users - Systems not provided by TrueNAS, and with licenses obtained through TrueNAS Connect accounts.
 
@@ -29,7 +30,7 @@ Enterprise users with questions or issues should contact TrueNAS Support through
 {{< include file="/static/includes/iXsystemsSupportContact.md" >}}
 {{< /enterprise >}}
 
-## Adding a TrueNAS Enterprise License
+## Adding a TrueNAS License
 
 For users with a valid TrueNAS license, click **Add License**.
 Copy your license into the box and click **Save**.  
