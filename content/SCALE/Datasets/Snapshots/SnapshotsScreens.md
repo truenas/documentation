@@ -42,7 +42,11 @@ Click the **Show Extra Columns** toggle to add extra information columns to the 
 
 {{< trueimage src="/images/SCALE/Datasets/SnapshotsScreenShowingExtraColumns.png" alt="Show Extra Columns" id="Show Extra Columns" >}}
 
-**Show** adds the extra columns to the list of snapshots. These columns add the space used (**Used**), the snapshot creation date, and the amount of data the dataset can access (**Referenced**).
+**Show** adds the extra columns to the list of snapshots. These columns display the space used (**Used**), the snapshot creation date, and the data size the snapshot references (**Referenced**).
+
+**Used** is the amount of unique data held only by that snapshot. Deleting the snapshot frees this space. **Used** does not include data that other snapshots or the dataset also reference.
+
+**Referenced** is the size of the dataset data on disk when TrueNAS created the snapshot, after compression. **Used** cannot exceed **Referenced**, because **Used** is a subset of the data the snapshot references.
 
 Click the toggle again to open the **Hide Extra Columns** dialog. **Hide** to return to the default view with only the **Dataset** and **Snapshot** columns.
 {{< /expand >}}
