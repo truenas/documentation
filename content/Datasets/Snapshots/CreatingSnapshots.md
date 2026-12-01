@@ -26,7 +26,7 @@ Taking snapshots requires the system have all [pools]({{< ref "CreatingPools" >}
 ## Creating a Snapshot
 
 {{< hint type=note >}}
-Consider making a [Periodic Snapshot Task]({{< ref "PeriodicSnapshotTasksScreens" >}}) to save time and create regular, fresh snapshots.
+Consider making a [Periodic Snapshot Task]({{< ref "AddingPeriodicSnapshotTasks" >}}) to save time and create regular, fresh snapshots.
 {{< /hint >}}
 
 There are two ways to access snapshot creation:
