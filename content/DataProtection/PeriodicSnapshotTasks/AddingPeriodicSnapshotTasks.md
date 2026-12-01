@@ -121,4 +121,4 @@ Keep task settings simple and predictable. For each protected dataset, define ho
 - Verify New Task Settings
  - Creating a new task does not automatically transfer management of existing snapshots. Verify that the new task settings match the snapshots you intend it to manage.
 
-For help with a high snapshot count, see [Troubleshooting a High Snapshot Count]({{< ref "/SCALE/Datasets/Snapshots/CreatingSnapshots.md#troubleshooting-a-high-snapshot-count" >}})
+For help with a high snapshot count, see [Troubleshooting a High Snapshot Count]({{< ref "/Datasets/Snapshots/CreatingSnapshots.md#troubleshooting-a-high-snapshot-count" >}})
