@@ -23,6 +23,12 @@ doctype: tutorial
 
 Taking snapshots requires the system have all [pools]({{< ref "CreatingPools" >}}), [datasets]({{< ref "/Datasets/ManagingDatasets" >}}), and [zvols]({{< ref "AddManageZvols" >}}) already configured.
 
+### Snapshot Retention and Troubleshooting Best Practices
+
+Keep snapshot policies simple and predictable. For each protected dataset, define how often recovery points are needed and how long they must remain available.
+
+TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the snapshot count a recurring task produces, see [Periodic Snapshot Task best practices](#).
+
 ## Creating a Snapshot
 
 {{< hint type=note >}}
@@ -68,5 +74,13 @@ You can also click the **Manage Snapshots** link on the **Data Protection** widg
 5. (Optional) Select **Recursive** to include child datasets with the snapshot.
 
 6. Click **Save** to create the snapshot.
+
+## Troubleshooting a High Snapshot Count
+
+1. Identify which datasets and naming families contribute the most snapshots.
+2. For each family, determine whether a periodic snapshot task still requires the snapshots, whether they have preserved removal dates, or lack automatic expiration.
+3. Check replication dependencies, holds, and clones before proposing deletion.
+
+Do not shorten required retention or bulk-delete snapshots only to clear the warning. Fix the policy or unmanaged snapshot family responsible for the continued growth.
 
 {{<include file="/static/includes/addcolumnorganizer.md">}}
