@@ -21,7 +21,7 @@
   "license": "GPL-3.0",
   "dependencies": {
     "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.5",
+    "postcss": "^8.5.34",
     "postcss-cli": "^11.0.1"
   },
   "devDependencies": {
