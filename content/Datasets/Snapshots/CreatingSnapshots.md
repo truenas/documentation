@@ -25,7 +25,7 @@ Taking snapshots requires the system have all [pools]({{< ref "CreatingPools" >}
 
 ### Snapshot Retention and Troubleshooting Best Practices
 
-Keep snapshot policies simple and predictable. For each protected dataset, define how often recovery points are needed and how long they must remain available.
+Keep snapshot policies simple and predictable. For each protected dataset, define how often they need recovery points and how long they must remain available.
 
 TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the snapshot count a recurring task produces, see [Periodic Snapshot Task best practices]({{< ref "/DataProtection/PeriodicSnapshotTasks/AddingPeriodicSnapshotTasks.md#periodic-snapshot-task-best-practices" >}}).
 
