@@ -52,17 +52,50 @@ December 8, 2026
 
 The TrueNAS team is pleased to release TrueNAS 27.0.0!
 
-**Notable changes:**
+### 27.0.0 Notable Changes
+
+**New Features:**
+
+* **Annual Release Cadence**: TrueNAS 27 introduces an annual release cadence with simplified version numbering, such as "27.0", replacing fish-themed code names.
+* **WebShare with TrueSearch**: Browser-based file access with search by filename, content, or file type. TrueSearch also powers Spotlight search on SMB shares.
+* **TrueNAS Object Interface (Early Access)**: Native S3-API object storage where each bucket is a ZFS dataset, managed from the web interface. Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
+* **Containers**: Fully supported, with GPU passthrough. TrueNAS Enterprise systems with High Availability (HA) also get container failover between controllers (static IP required). Containers migrate automatically when updating from 25.10. See [Containers and Virtual Machines](#containers-virtual-machines).
+* **SMB**: Spotlight search for macOS clients. TrueNAS Enterprise HA systems also get stateful failover.
+* **Fusion Pools and Storage Tiering (Enterprise)**: TrueNAS Enterprise systems can move data between the flash and HDD tiers of a fusion pool without disrupting clients.
+* **Storage**: Dedicated spares on dRAID pools and spare activation for special and dedup vdevs.
+* **Networking and Fibre Channel**: Configurable Forward Error Correction (FEC) mode on network interfaces, and Fibre Channel Multi-Path I/O (Enterprise).
+* **API Authentication**: SCRAM-SHA-512 mutual authentication for API keys through `auth.login_ex`. See [API Changes](#api-changes).
+
+**Performance and Stability:**
+
+* **OpenZFS 2.4**: Hybrid pool support, physical block rewriting, default user, group, and project quotas, and scrubs limited to a set time window. See [OpenZFS Feature Flags](#zfs-feature-flags).
+* **Linux Kernel 6.18** and **Samba 4.23**. See [Software Component Versions](#software-component-versions).
+* **NVIDIA Driver**: The 580 Long Term Support Branch, supported through August 2028.
+* **SMB**: Faster directory listings for macOS clients, faster dataset creation with the SMB, Multiprotocol, and Apps presets, and SMB3 unix extensions on Multi-Protocol shares.
+* **High Availability (Enterprise)**: Faster failover, better resilience to brief interconnect interruptions, and a fix for a VRRP IPv6 issue that could let both HA controllers become MASTER.
+* **iSCSI and Fibre Channel**: Fixed several target driver crashes. Fibre Channel is available on TrueNAS Enterprise systems.
+* **Reliability fixes**: Resolved an NFS kernel panic during client reconnects and a web interface outage after upgrade on systems with many RSA-4096 certificates.
+
+**UI/UX Improvements:**
+
+* Clearer pool state indicators, including resilvering and the reason a pool is degraded, on the **Storage Dashboard**.
+* Touch and mobile usability improvements.
+* Option to deregister a system from TrueNAS Connect.
+
+**Breaking Changes Requiring Action (updating from 25.10):**
+
+Systems updating from TrueNAS 25.10 must review several changes before upgrading, including the REST API removal, the two-factor authentication interval change, and legacy virtual machines that are not migrated.
+See [Preparing to Upgrade](#upgrade-prep) for details and the related tabs in the [Upgrading TrueNAS](#upgrading) section.
+
+See the 27 [Major Features](#major-features) and [Full Changelog](#full-changelog) for more information.
+
+**Notable changes since 27-RC.1:**
 
 <!-- Notable changes placeholder -->
 
 <a href="#full-changelog" target="_blank">Click here</a> to see the full 27 changelog or visit the <a href="https://ixsystems.atlassian.net/issues?filter=14697" target="_blank">TrueNAS 27.0.0 Changelog</a> in Jira.
 
-{{< trademark-notice s3="true" >}}
-
-  </div>
-
-  <div data-tab-id="27.0.0-rc.1" data-tab-label="27-RC.1 Notable Changes">
+{{< expand "27-RC.1 Notable Changes" "v" >}}
 
 {{< hint type=warning title="Early Release Software" >}}
 Early releases are intended for testing and feedback purposes.
@@ -206,6 +239,8 @@ The TrueNAS team is pleased to release TrueNAS 27-RC.1!
 
 <a href="#full-changelog" target="_blank">Click here</a> to see the full 27 changelog or visit the <a href="https://ixsystems.atlassian.net/issues?filter=14697" target="_blank">TrueNAS 27-RC.1 Changelog</a> in Jira.
 
+{{< /expand >}}
+
 {{< trademark-notice s3="true" >}}
 
   </div>
@@ -289,6 +324,8 @@ initializeChangelogTableForTabs('27');
 {{< include file="/static/includes/UpgradeNotesBoilerplate.md" >}}
 
 * The TrueNAS REST API is removed in TrueNAS 27. Systems still using the REST API must migrate to the JSON-RPC 2.0 WebSocket API before upgrading. See [API Changes](#api-changes) for migration guidance and details about API authentication improvements in TrueNAS 27.
+* TrueNAS 27 supports only 30 and 60 second two-factor authentication (2FA) token intervals. Upgrading from 25.10 clears the stored 2FA secret for any account with a different interval, and that account has no working 2FA until the user sets it up again. Renew the 2FA secret for affected accounts before upgrading. See [Two-Factor Authentication](#two-factor-authentication).
+* Legacy virtual machines created from the **Instances** screen, still shown on the **Containers** screen in TrueNAS 25.10, are not migrated to TrueNAS 27. The VM disk stays on the pool, but you must re-create the VM and reattach the disk. Record each VM configuration and take a snapshot before upgrading. Containers migrate automatically at the first boot after upgrading, except on HA-capable TrueNAS Enterprise systems. See [Containers and Virtual Machines](#containers-virtual-machines).
 
 {{< include file="/static/includes/AppsUnversionedAdmonition.md" >}}
 
