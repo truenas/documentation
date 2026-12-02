@@ -13,7 +13,7 @@ related: false
 
 {{< imagecard image="/images/Hardware/Document.png" title="Product Retirement Announcements" link="/hardware/notices/productretirements/" descr="Official TrueNAS product end of availability (EoA) and end of support life (EoSL) announcements." >}}
 
-{{< imagecard icon="inventory_2" title="RMA Policy" link="https://www.truenas.com/support/enterprise/" descr="Official TrueNAS Return Merchandise Authorization (RMA) policy and other warranty, service, and support coverage." >}}
+{{< imagecard icon="inventory_2" title="RMA Policy" link="https://www.truenas.com/support/enterprise/#hardware-warranty" descr="Official TrueNAS Return Merchandise Authorization (RMA) policy and other warranty, service, and support coverage." >}}
 
 {{< imagecard image="/images/Hardware/Lock.png" title="IPMI Logins and SB-327" link="/hardware/notices/sb327/" descr="Notice about IPMI login changes for SB-327 compliance." >}}
 
