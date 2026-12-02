@@ -34,14 +34,6 @@ jump_to_buttons:
     icon: "component-versions"
 ---
 
-{{< hint type="important" title="TrueNAS 27 Early Release Documentation" >}}
-This page tracks the latest notes for TrueNAS 27, which was renamed from TrueNAS 26.
-Pre-release builds are early-stage software intended for testing and feedback, not production use.
-See the [Software Development Life Cycle]({{< ref "SoftwareDevelopmentLifeCycle" >}}) for an overview of TrueNAS release stages and versioning.
-
-Release notes for the 26-BETA.1 through 26-BETA.3 releases are in the [TrueNAS 26 Version Notes](https://www.truenas.com/docs/scale/26/gettingstarted/versionnotes/).
-{{< /hint >}}
-
 ## Notable Changes and Known Issues
 
 <!-- Hugo-processed content for release notes tab box -->
