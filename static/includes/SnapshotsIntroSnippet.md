@@ -3,7 +3,7 @@
 Snapshots are one of the most powerful features of ZFS.
 A *snapshot* provides a read only point-in-time copy of a filesystem or volume.
 This copy does not consume extra space in the ZFS pool.
-The snapshot only records the differences between storage block references when there is modified data.
+The snapshot only records the differences between storage block references when data is modified.
 
 Essentially, Snapshots keep a history of files and provide a way to recover older or even deleted files.
 For this reason, many administrators take regular snapshots, store them for some time, and copy them to a different system.
