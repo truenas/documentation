@@ -61,7 +61,8 @@ The TrueNAS team is pleased to release TrueNAS 27.0.0!
 **Performance and Stability:**
 
 * **OpenZFS 2.4**: Hybrid pool support, physical block rewriting, default user, group, and project quotas, and scrubs limited to a set time window. See [OpenZFS Feature Flags](#zfs-feature-flags).
-* **Linux Kernel 6.18** and **Samba 4.23**. See [Software Component Versions](#software-component-versions).
+* **Linux Kernel 6.18**: See [Software Component Versions](#software-component-versions).
+* **Samba 4.24**: See the [Samba 4.24.4 Release Notes](https://www.samba.org/samba/history/samba-4.24.4.html).
 * **NVIDIA Driver**: The 580 Long Term Support Branch, supported through August 2028.
 * **SMB**: Faster directory listings for macOS clients, faster dataset creation with the SMB, Multiprotocol, and Apps presets, and SMB3 unix extensions on Multi-Protocol shares.
 * **High Availability (Enterprise)**: Faster failover, better resilience to brief interconnect interruptions, and a fix for a VRRP IPv6 issue that could let both HA controllers become MASTER.
