@@ -234,7 +234,7 @@ Backup applications such as Veeam Backup & Replication use object lock to protec
 A bucket with object lock is the immutable backup target for the application.
 
 Object lock requires a system license that includes S3 versioning.
-Confirm the license before you plan the backup repository, because you cannot add object lock to a bucket after you create it.
+Confirm the license before you plan the backup repository, because object lock requires versioning, which is a licensed feature.
 
 {{< hint type=warning >}}
 Object lock is permanent.
@@ -399,9 +399,9 @@ The bucket configuration stays on the dataset, so you can recover the bucket lat
 See [Recovering a Bucket](#recovering-a-bucket).
 To remove the data, delete the bucket dataset on the **Datasets** screen.
 
-If you add a new bucket with the same name and parent dataset as a deleted bucket, TrueNAS does not reuse the old data automatically.
-The **Name** field shows that a deleted bucket is on the dataset, and the screen shows a **Recover** button.
-Choose a different name to create a new, empty bucket.
+If you add a bucket with the same name and parent dataset as a deleted bucket, the **Name** field shows an error that a deleted bucket is on the dataset.
+The screen also shows a **Recover** button, and you cannot save the new bucket.
+Click **Recover** to bring back the old bucket and its objects, or choose a different name to create a new, empty bucket.
 
 If you delete a bucket dataset while the bucket exists, TrueNAS removes the bucket.
 
