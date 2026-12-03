@@ -189,7 +189,7 @@ The S3 service is available in TrueNAS 27.0 and later.
 [S3 service settings](https://www.truenas.com/docs/scale/27/systemsettings/services/s3servicescreen/) are in **Services** after clicking the <span class="iconify" data-icon="mdi:pencil"></span> (pencil).
 
 By default, the S3 service listens on every IP address on port 9000 without TLS.
-To encrypt client connections, add a listen address under **Listeners**, select the **Address** and **Port**, and select **TLS**.
+To encrypt client connections, add a listen address under **Listeners**, select the **Address** and **Port** values, and select **TLS**.
 TLS uses the certificate selected in **Certificate**, or the TrueNAS web UI certificate by default.
 A system with more than one network can serve a storage network without TLS and a management network with TLS.
 Isolate any unencrypted listener the same way as other unencrypted storage traffic, such as iSCSI: a dedicated network or VLAN away from untrusted systems.
@@ -198,7 +198,7 @@ Isolate any unencrypted listener the same way as other unencrypted storage traff
 If a key is compromised or no longer needed, disable it or rotate its secret from **Credentials > S3 Access Keys**.
 
 When [adding a grant](https://www.truenas.com/docs/scale/27/shares/s3objectstorage/configurings3objectstorage/) to a bucket, avoid granting **Everyone** `READWRITE` or `WRITEONLY` access unless the bucket is intentionally open to any client holding a valid access key.
-Grants apply to the whole bucket and control access through the S3 protocol independently of filesystem permissions.
+Grants apply to the whole bucket and control access through the S3 protocol independently of file system permissions.
 
 ## SSH
 
