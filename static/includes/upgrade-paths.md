@@ -29,7 +29,7 @@ See the <a href="https://www.truenas.com/docs/software-status/#which-truenas-ver
               F["23.10.2 (Cobia)"] -->|update| G
               G["24.04.2.5 (Dragonfish)"] -->|update| H
               H["24.10.2.4 (Electric Eel)"] -->|update| I
-              I["25.04.2.6 (Fangtooth)"] -->|"update"| J
+              I["25.04.2.6 (Fangtooth)"] -->|update| J
               J["25.10.8 (Goldeye)"] -->|update| K
               K["27.0.0"]
             {{< /mermaid >}}
@@ -54,7 +54,7 @@ See the <a href="https://www.truenas.com/docs/software-status/#which-truenas-ver
             flowchart LR
               A["11.3-U5"] -->|update| B
               B["12.0-U8.1"] -->|update| C
-              C["13.0-U6.8"] -->|ISO install| G
+              C["13.0-U6.8"] -->|ISO install| H
               C -->|update| E
               D["23.10.2 (Cobia)"] -->|update| E
               E["24.04.2.5 (Dragonfish)"]  -->|update| F
