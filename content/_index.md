@@ -1,5 +1,5 @@
 ---
-title: "TrueNAS 27 (Early)"
+title: "TrueNAS 27"
 geekdocCollapseSection: true
 weight: 20
 cascade:
@@ -22,7 +22,7 @@ h1 {display:none;}
 aside.sidebar-right {display: none;}
 </style>
 
-{{< header logo="/images/truenas27logo.png" logo_alt="TrueNAS 27 Logo" version="Early Release Documentation - TrueNAS 27" icon="" icon_alt="" >}}
+{{< header logo="/images/truenas27logo.png" logo_alt="TrueNAS 27" version="" icon="" icon_alt="" >}}
 
 {{< include file="/static/includes/27FeatureList.md" >}}
 
