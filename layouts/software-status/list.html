@@ -124,8 +124,27 @@
   }
 
   @media (max-width: 768px) {
-    .software-status-wrapper {
+    .software-status-wrapper,
+    .software-status-wrapper.has-sidebar {
       padding: 2rem 1.5rem !important;
+    }
+
+    /* Recommendations table on a phone: fit the screen instead of scrolling sideways.
+       The header logos scale to their columns and the row labels get a real share of the width. */
+    .software-status-wrapper .software-status-table th:first-child,
+    .software-status-wrapper .software-status-table td:first-child {
+      width: 28% !important;
+    }
+
+    .software-status-wrapper .software-status-table th img {
+      height: auto !important;
+      max-width: 100% !important;
+    }
+
+    .software-status-wrapper .software-status-table th,
+    .software-status-wrapper .software-status-table td {
+      padding: 0.4rem 0.35rem !important;
+      font-size: 0.85rem !important;
     }
   }
 </style>
