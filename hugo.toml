@@ -34,9 +34,11 @@ timeout = "30s"
 [params]
   version = "1.0.0"
   featured_image = "/images/tn-openstorage-logo.png"
-  github_repo = "https://github.com/truenas/docs"
+  # Edit links: the hub source lives on the main branch of truenas/documentation. The page-meta-links
+  # override passes the full repo path (content/en/...), so github_subdir stays empty.
+  github_repo = "https://github.com/truenas/documentation"
   github_branch = "main"
-  github_subdir = "content/en"
+  github_subdir = ""
   # Search engines may index this build. The head hook adds noindex when this is false
   # (set false on any build whose pages are also published under another URL).
   docsIndexable = true
