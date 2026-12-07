@@ -189,7 +189,7 @@ Some clients create their own buckets, such as backup applications that create a
 To allow a client to create and delete buckets, configure three settings:
 
 * A managed root dataset on the S3 service, where TrueNAS creates the dataset for each client-created bucket
-* A privilege with the **Sharing S3 Write** role for the account that owns the access key
+* Membership in the built-in *truenas_sharing_administrators* group, which gives the **Sharing Administrator** role, for the account that owns the access key
 * **Manage Buckets** on the access key the client uses
 
 1. Go to **Shares**, click the <span class="material-icons">more_vert</span> icon on the **Object Storage (S3) Buckets** card, and then select **Config Service**.
@@ -198,25 +198,18 @@ To allow a client to create and delete buckets, configure three settings:
    The dataset must already exist.
    To create it, select the parent dataset in the file browser, click **Create Dataset**, enter a name, and then click **Create**.
 
-3. Give the account that owns the access key the **Sharing S3 Write** role.
+3. Give the account that owns the access key the **Sharing Administrator** role.
 
-   a. Go to **Credentials > Groups**, and then click **Privileges**.
+   a. Go to **Credentials > Users**, select the account, and then click **Edit**.
 
-   b. Click **Add**, and then enter a name for the privilege, for example *S3 Bucket Manager*.
+   b. Select *truenas_sharing_administrators* in **Auxiliary Groups**, and then click **Save**.
 
-   c. Select the group of the access key account in **Local Groups**.
-      An account created with **Add New** has a group with the same name as the account.
-
-   d. Select **Sharing S3 Write** in **Roles**, and then click **Save**.
-
-   The predefined **Sharing Administrator** privilege also includes this role, so members of the built-in *truenas_sharing_administrators* group already have it.
-   That privilege grants access to every share type.
-   Create a privilege with only the **Sharing S3 Write** role to limit the account to S3.
+   Members of this built-in group have the **Sharing Administrator** role, which grants access to every share type.
 
 4. Go to **Credentials > S3 Access Keys**, click <span class="material-icons">more_vert</span> on the access key row, and then select **Edit**.
 
 5. Select **Manage Buckets**, and then click **Save**.
-   TrueNAS shows an error if the account does not have the **Sharing S3 Write** role.
+   TrueNAS shows an error if the account does not have the **Sharing Administrator** role or the full administrator role.
 
 When the client creates a bucket, TrueNAS creates a dataset for it under the managed root dataset, named after the bucket.
 If a dataset with that name already exists, TrueNAS adds a number to the dataset name, for example *tank/s3/backups_1*.
@@ -369,14 +362,14 @@ See [Who Can Place and Remove a Legal Hold](#who-can-place-and-remove-a-legal-ho
 {{< truetable >}}
 | Role | Description |
 |------|-------------|
-| **Sharing S3 Read** | Can view buckets, grants, and access keys. |
-| **Sharing S3 Write** | Can create and change buckets, grants, and access keys. |
 | **Sharing Administrator** | Can change all sharing settings. Cannot delete a dataset. |
 | Full administrator | Can do everything, including delete the dataset of a bucket. |
 {{< /truetable >}}
 
-Administrator roles act outside the S3 protocol and outside object lock.
+The object immutability contract covers access through the S3 protocol only.
+Administrative actions taken outside the S3 protocol might violate the contract.
 Limit the accounts with the full administrator role.
+To configure a system for compliance, contact [TrueNAS Support](https://www.truenas.com/support/).
 See [Managing Privileges]({{< ref "/Credentials/Privileges/ManagePrivileges.md" >}}).
 
 ## Connecting an S3 Client
@@ -449,14 +442,20 @@ If you delete a bucket dataset while the bucket exists, TrueNAS removes the buck
 
 ### Recovering a Bucket
 
-Recovering a bucket registers a deleted bucket with the S3 service again.
-The recovered bucket serves the objects that stayed on the dataset, with the settings it had before you deleted it, including grants.
-TrueNAS lists only mounted datasets that held a bucket and that no other bucket uses.
+Recovering a deleted bucket adds it back to the S3 service with the settings and grants it had before, based on the contents of its ZFS dataset.
+The recovered bucket serves the objects that remain on that dataset.
+The list shows only mounted datasets that contain S3 data and are not currently serving S3 shares.
 TrueNAS cannot recover a bucket that served an existing dataset.
+
+Recovery also supports disaster recovery.
+For example, the system might be a ZFS replication target, and you want to recover the replicated dataset as a bucket on this system to return to production.
+TrueNAS recovers the objects and the basic S3 configuration.
+You might need to change the bucket grants, because user mappings can differ on this system.
+You must also add S3 access keys, because replication does not copy them.
 
 {{< trueimage src="/images/SCALE/Shares/S3RecoverBucket.png" alt="Recover S3 Buckets Screen" id="Recover S3 Buckets Screen" >}}
 
-The account that recovers a bucket needs the **Sharing S3 Write** or **Sharing Write** role.
+The account that recovers a bucket needs the **Sharing Administrator** role or the full administrator role.
 
 1. Go to **Shares**, click the **Object Storage (S3) Buckets** card header to open the **S3 Buckets** screen, and then click **Recover**.
    The **Recover S3 Bucket** screen lists each recoverable bucket and its dataset, with the **Name** and **Owner** filled in.
