@@ -236,7 +236,8 @@ The **Access** settings control how the S3 service treats filesystem permissions
 | **Grants** | Click **Add** to add a grant that gives a user, group, or everyone access to the bucket. Each grant shows the **Principal**, **User** or **Group**, and **Access** settings. Click the <span class="material-icons">close</span> icon to remove a grant. |
 | **Principal** | (Required) Shows after clicking **Add** for **Grants**. Select who the grant applies to. Options are **User**, **Group**, or **Everyone**. **Everyone** applies to any client with a valid access key. |
 | **User** or **Group** | (Required) Shows when **Principal** is **User** or **Group**. Select the user or group account. |
-| **Access** | (Required) Select the access level for the grant. Options are:<ul><li>**Read Only** - Allows read operations.</li><li>**Write Only** - Allows write operations.</li><li>**Read / Write** - Allows read and write operations.</li><li>**Deny** - Refuses every operation for the principal, including the bucket owner.</li></ul> |
+| **Access** | (Required) Select the access level for the grant. Options are:<ul><li>**Read Only** - Allows read operations.</li><li>**Write Only** - Allows write operations.</li><li>**Read / Write** - Allows read and write operations.</li><li>**Deny** - Refuses every operation for the principal, including the bucket owner.</li><li>**Custom** - Allows only the actions you select in **Actions**.</li></ul> |
+| **Actions** | (Required) Shows when **Access** is **Custom**. Select the S3 actions the grant allows. The list shows the actions that **Read / Write** allows. A grant cannot include owner-only actions, such as releasing a legal hold or bypassing governance retention. |
 {{< /truetable >}}
 {{< /expand >}}
 

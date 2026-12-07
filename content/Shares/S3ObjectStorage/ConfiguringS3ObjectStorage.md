@@ -241,9 +241,10 @@ Object lock is permanent.
 After you save the bucket, you cannot disable object lock or versioning on the bucket.
 Objects locked in compliance mode cannot be deleted by any S3 user, including the bucket owner, until the retention period ends.
 No S3 user can shorten the retention period.
-TrueNAS also marks every object version under retention or a legal hold as immutable at the file level.
-File access cannot change, rename, or delete these versions, including access by the root account.
-TrueNAS removes the mark when the retention period ends or the hold is released.
+TrueNAS also sets the file system immutable flag on every object version under retention or a legal hold.
+This protects the versions from accidental changes through file protocols and administrative tools.
+No file protocol can change, rename, or delete these versions.
+TrueNAS removes the flag when the retention period ends or the hold is released.
 Deleting the bucket dataset requires dataset delete rights, which the **Sharing Administrator** role does not include, so it requires the full administrator role.
 {{< /hint >}}
 
@@ -308,7 +309,7 @@ Deleting the bucket dataset requires dataset delete rights, which the **Sharing 
 
 ## Legal Hold
 
-A *legal hold* prevents an object version from being overwritten or deleted until the hold is removed.
+A *legal hold* prevents an object version from being deleted until the hold is removed.
 Use a legal hold to keep specific objects while an investigation or legal matter is open.
 A legal hold does not expire.
 
@@ -336,6 +337,47 @@ The governance bypass does not apply to a legal hold.
   No grant, action list, bucket policy, or access control list (ACL) can give this permission to another user.
 
 TrueNAS records legal hold requests in the audit log for buckets with auditing enabled.
+
+## S3 Access Roles
+
+Two layers control who can do what with a bucket.
+The first layer is S3 access to the bucket, which applies to requests that arrive through the S3 protocol.
+The second layer is the TrueNAS administrator roles, which apply to the TrueNAS web interface and API.
+
+### S3 Access to a Bucket
+
+The bucket owner and the grants on the bucket control S3 access.
+Each request also needs a valid access key.
+
+{{< truetable >}}
+| Access | Description |
+|--------|-------------|
+| Bucket owner | Can do everything on the bucket, including bypass governance mode retention. |
+| **Read / Write** grant | Can read and write objects, delete object versions that are not locked, set or extend retention, and place a legal hold. |
+| **Write Only** grant | Can write objects. Cannot read objects, set retention, or place a legal hold. |
+| **Read Only** grant | Can read objects. |
+| **Custom** grant | Can do only the actions listed in the grant. Cannot release a legal hold or bypass governance mode retention. |
+| Access key with **Manage Buckets** | Can create and delete buckets and change the default retention rule of a bucket. |
+{{< /truetable >}}
+
+No one can delete or shorten the retention of an object version locked in compliance mode, including the bucket owner.
+Only the bucket owner can release a legal hold.
+See [Who Can Place and Remove a Legal Hold](#who-can-place-and-remove-a-legal-hold).
+
+### TrueNAS Administrator Roles
+
+{{< truetable >}}
+| Role | Description |
+|------|-------------|
+| **Sharing S3 Read** | Can view buckets, grants, and access keys. |
+| **Sharing S3 Write** | Can create and change buckets, grants, and access keys. |
+| **Sharing Administrator** | Can change all sharing settings. Cannot delete a dataset. |
+| Full administrator | Can do everything, including delete the dataset of a bucket. |
+{{< /truetable >}}
+
+Administrator roles act outside the S3 protocol and outside object lock.
+Limit the accounts with the full administrator role.
+See [Managing Privileges]({{< ref "/Credentials/Privileges/ManagePrivileges.md" >}}).
 
 ## Connecting an S3 Client
 

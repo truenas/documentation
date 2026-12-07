@@ -11,9 +11,9 @@ doctype: tutorial
 ---
 
 Some regulations require organizations to keep records unaltered for a set period.
-*Object lock* is an S3 protocol feature that prevents an object version from being overwritten or deleted until its retention period ends.
+*Object lock* is an S3 protocol feature that prevents an object version from being deleted until its retention period ends.
 This article lists the system and bucket settings that a regulated records configuration requires.
-Every item is required.
+Every item is required except the second copy of the data, which is optional.
 
 For the general procedure to add an object-locked bucket for a backup application, see [Setting Up an Immutable Backup Target]({{< ref "ConfiguringS3ObjectStorage#setting-up-an-immutable-backup-target" >}}).
 
@@ -27,17 +27,13 @@ TrueNAS does not delete an object version when its retention period ends.
 The version becomes deletable, and a user with permission must delete it.
 TrueNAS does not implement S3 lifecycle rules, so no rule removes versions automatically.
 
-{{< hint type=important >}}
-Object lock controls requests that arrive through the S3 protocol.
-Middleware, root, and ZFS administration, and other file protocols, act outside these controls.
-Restrict access to them as described in [Restricting Administration](#restricting-administration).
-{{< /hint >}}
+For the permissions that each S3 user and administrator role has, see [S3 Access Roles]({{< ref "ConfiguringS3ObjectStorage#s3-access-roles" >}}).
 
 ## Required Settings
 
 The system requires these settings:
 
-* Use a TrueNAS Enterprise system with S3 versioning and S3 audit licenses.
+* Use a TrueNAS Enterprise system with a valid license.
 * Use a mirror, RAIDZ, or dRAID pool with a scrub task and alerts sent off the system.
 * Keep checksums on, and do not disable synchronous writes on the datasets.
 * Synchronize the system clock with three or more Network Time Security (NTS) servers.
@@ -45,28 +41,27 @@ The system requires these settings:
 * Use TLS on every network address of the S3 service.
 * Set the S3 service log level to **Notice** or a more verbose level.
 * Restrict the administrator roles, and require two-factor authentication (2FA) for each administrator.
-* Keep a second copy of the data on a separately administered system with a replication task.
+* Limit shell access to the server through Secure Shell (SSH) and Intelligent Platform Management Interface (IPMI), and limit the accounts with sudo privileges.
 
 The bucket requires these settings:
 
 * Enable object lock when you create the bucket.
 * Use compliance mode, either as a default rule or as set by the application.
+  Select **No default rule** when the application sets compliance retention on each object, for example Veeam Backup & Replication.
+  Otherwise, select a **Compliance** default rule with a set number of days.
 * Audit all actions, and refuse requests instead of dropping records when the audit log is full.
 * Use an owner account that is not used day to day, and keep it available to release legal holds.
 * Give only the application account read and write access.
 * Use one access key for each application, and clear **Manage Buckets** on every access key, including the access key of the owner.
 * Do not share the bucket dataset.
 
+This setting is optional:
+
+* Keep a second copy of the data on a separately administered system with a pull replication task.
+
 ## Preparing the System
 
 Complete these tasks before you add the bucket.
-
-### Confirming the License
-
-Use a TrueNAS Enterprise system with licenses that include S3 versioning and S3 audit.
-Object lock requires versioning, and the audit settings require the audit license.
-On a system without these licenses, the **Object Lock** and **Auditing** sections show a **Premium** tag.
-See [Licensed S3 Features]({{< ref "/Shares/S3ObjectStorage/_index.md#licensed-s3-features" >}}).
 
 ### Configuring Storage
 
@@ -93,10 +88,8 @@ See [Datasets Screens]({{< ref "/Datasets/DatasetsScreens.md" >}}).
 
 ### Synchronizing the System Clock
 
-Retention periods depend on the system clock.
-A clock that moves forward ends unexpired retention early, and a clock that moves back extends it.
-The S3 service also checks that the clock is synchronized when it starts.
-Network Time Security (NTS) authenticates the time servers that adjust the clock.
+Retention periods run on a trusted clock.
+Network Time Security (NTS) authenticates the time servers that adjust the system clock, so the system needs NTS.
 
 1. Go to **System > Advanced Settings**, and then find the **NTP Servers** card.
 
@@ -175,19 +168,47 @@ See [S3 Service Screen]({{< ref "/SystemSettings/Services/S3ServiceScreen.md" >}
 ### Restricting Administration
 
 Administrators who work below the S3 protocol act outside object lock.
-Restrict these accounts and keep a second copy of the data:
+Restrict these accounts and access paths.
+Follow the principle of least privilege, which gives each account only the access it needs:
 
 * Limit the number of accounts with the full administrator role.
   Deleting a bucket dataset requires the full administrator role, because the **Sharing Administrator** role does not include dataset delete rights.
 * Require 2FA for each administrator account.
-* Keep a second copy of the data on a separately administered system, as described in [Keeping a Second Copy](#keeping-a-second-copy).
+* Limit shell access to the server through SSH and IPMI to the accounts that need it.
+* Limit the accounts with sudo privileges, and give each account only the sudo access it needs.
 
-See [Using Administrator Logins]({{< ref "/Credentials/AdminRoles.md" >}}), [Managing Privileges]({{< ref "/Credentials/Privileges/ManagePrivileges.md" >}}), and [Managing Global 2FA]({{< ref "/SystemSettings/Advanced/ManageGlobal2FA.md" >}}).
+You can also keep a second copy of the data on a separately administered system.
+This protects the data if the system or its administrators are lost.
+See [Keeping a Second Copy](#keeping-a-second-copy).
+For the permissions of each administrator role, see [S3 Access Roles]({{< ref "ConfiguringS3ObjectStorage#s3-access-roles" >}}).
+
+See [Using Administrator Logins]({{< ref "/Credentials/AdminRoles.md" >}}), [Managing Privileges]({{< ref "/Credentials/Privileges/ManagePrivileges.md" >}}), [Managing Global 2FA]({{< ref "/SystemSettings/Advanced/ManageGlobal2FA.md" >}}), [SSH Service]({{< ref "/SystemSettings/Services/SSHService.md" >}}), [Setting Up IPMI]({{< ref "/Network/IPMI/SettingUpIPMI.md" >}}), and [Users Screen]({{< ref "/Credentials/Users/UsersScreen.md" >}}).
 
 ### Keeping a Second Copy
 
-Replicate each bucket dataset to a TrueNAS system that a different group administers.
+This section is optional.
+You can replicate each bucket dataset to a TrueNAS system that a different group administers.
 Use a replication task, because TrueNAS does not implement S3 bucket replication.
+
+If you back up a bucket dataset, use ZFS snapshots and replication.
+They are the only supported backup mechanism for a bucket with object lock.
+Other mechanisms do not guarantee that the retention metadata is preserved.
+
+Use a pull replication task, where the second system pulls the data from the production system.
+The production system then knows nothing about the second system.
+It holds no SSH keys or other credentials that someone could use to access the second system.
+
+A pull task requires the **Replication Task Write Pull** role.
+An account with only the **Replication Task Write** role cannot create a pull task.
+To create a pull task on the second system:
+
+1. Go to **Data Protection**, and then click **Add** on the **Replication Tasks** card.
+
+2. Select **On a Different System** in **Source Location**.
+
+3. Select **On This System** in **Destination Location**.
+
+4. Complete the wizard.
 
 The second copy keeps the objects, versions, delete markers, retention dates, legal holds, immutable flags, and the object lock marker of the bucket.
 The copy is read-only and does not serve S3 requests until you promote it.
@@ -230,6 +251,10 @@ Review the settings before you save the bucket.
 
    A change to the default rule affects only objects written afterward.
    Do not use governance mode for regulated records, because the bucket owner can bypass it.
+
+   {{< hint type=warning >}}
+   A default retention period that is too long increases storage consumption, because no one can delete objects until their retention period ends.
+   {{< /hint >}}
 
    {{< trueimage src="/images/SCALE/Shares/BucketCompliance.png" alt="Add S3 Bucket Screen with Compliance Retention" id="Add S3 Bucket Screen with Compliance Retention" >}}
 
@@ -278,7 +303,13 @@ Do not add a grant that gives write access to another user, a group, or **Everyo
 An account with **Write Only** cannot set retention or a legal hold, so an object it writes has no lock unless the bucket has a default rule.
 **Write Only** also cannot read objects.
 A **Read / Write** account can place a legal hold but cannot release it.
+See [S3 Access Roles]({{< ref "ConfiguringS3ObjectStorage#s3-access-roles" >}}) for the permissions of each access level.
 Also check **Global Grants** on the **S3** service screen, because a global grant applies to every bucket.
+
+On TrueNAS 27.1 and later, administrators can control access more strictly with a custom grant.
+Select **Custom** in **Access**, and then select the exact actions the grant allows in **Actions**.
+A grant cannot include owner-only actions, such as releasing a legal hold or bypassing governance retention.
+**Read / Write** is simpler, so use it for most accounts and use **Custom** only when the data needs tighter control.
 
 ### Creating the Access Key
 
