@@ -60,7 +60,7 @@ Click the **Object Storage (S3) Buckets <span class="material-icons">launch</spa
 
 {{< trueimage src="/images/SCALE/Shares/S3BucketsScreen.png" alt="S3 Buckets Screen" id="S3 Buckets Screen" >}}
 
-Until you add a bucket, the screen shows the same description as the card.
+Before a bucket exists, the screen shows the same description as the card.
 
 **Shares** in the breadcrumb at the top of the screen returns you to the **Shares** screen.
 
@@ -104,7 +104,7 @@ Select **Confirm**, and then click **Delete** to remove the bucket. **Cancel** c
 The **Add S3 Bucket** and **Edit S3 Bucket** screens show the same settings, with these differences:
 
 * The **Add S3 Bucket** screen shows **Storage** and a file browser to select the dataset. The file browser shows **Parent Dataset** for a new dataset or **Dataset** for an existing dataset.
-* The **Edit S3 Bucket** screen shows the bucket **Dataset** as read-only. You cannot change the dataset or the **Storage** type after you create the bucket.
+* The **Edit S3 Bucket** screen shows the bucket **Dataset** as read-only. The dataset and the **Storage** type cannot change after the bucket exists.
 
 The screen opens in basic mode and shows the **Bucket** and **Object Lock** settings.
 **Advanced Options** shows the **Versioning**, **ZFS Snapshots**, **Access**, **Other Options**, and **Auditing** settings.

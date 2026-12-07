@@ -227,7 +227,7 @@ Backup applications such as Veeam Backup & Replication use object lock to protec
 A bucket with object lock is the immutable backup target for the application.
 
 Object lock requires a system license that includes S3 versioning.
-Confirm the license before you plan the backup repository, because object lock requires versioning, which is a licensed feature.
+Confirm the license before you plan the backup repository.
 
 {{< hint type=warning >}}
 Object lock is permanent.
@@ -323,7 +323,7 @@ The governance bypass does not apply to a legal hold.
 ### Who Can Place and Remove a Legal Hold
 
 * The bucket owner and any user with a read and write grant on the bucket can place or remove a legal hold.
-  Placing or removing a hold requires the *PutObjectLegalHold* permission.
+  Placing or removing a hold requires the **PutObjectLegalHold** permission.
 * A client can also set a legal hold when it uploads an object, using the object lock headers.
   This requires both the *PutObject* and *PutObjectLegalHold* permissions.
 
