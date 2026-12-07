@@ -13,7 +13,7 @@ The **S3** service screen shows settings to configure where the S3 service liste
 
 To open the screen, go to **Shares**, click the <span class="material-icons">more_vert</span> icon on the **Object Storage (S3) Buckets** card, and then select **Config Service**.
 
-{{< trueimage src="/images/SCALE/SystemSettings/S3ConfigServiceWizardPart1.png" alt="S3 Service Screen" id="S3 Service Screen" >}}
+{{< trueimage src="/images/SCALE/Shares/S3ConfigServicePart1.png" alt="S3 Service Screen" id="S3 Service Screen" >}}
 
 Changing the listen addresses, the number of servers, or the region restarts the S3 service.
 A restart waits up to 30 seconds for client requests in progress to finish.
@@ -71,8 +71,6 @@ The **Protocol-Created Buckets** setting allows S3 clients to create buckets.
 
 The **Global Grants** setting applies grants to every bucket on the system.
 
-{{< trueimage src="/images/SCALE/SystemSettings/S3ConfigServiceWizardPart2.png" alt="S3 Global Grants and Auditing Settings" id="S3 Global Grants and Auditing Settings" >}}
-
 {{< expand "Click Here for More Information" "v" >}}
 {{< truetable >}}
 | Setting | Description |
@@ -86,6 +84,8 @@ The **Global Grants** setting applies grants to every bucket on the system.
 The **Auditing** settings set the default audit behavior for buckets that do not set their own.
 S3 auditing is a licensed feature.
 The section shows a **Premium** tag when the system license does not include it.
+
+{{< trueimage src="/images/SCALE/Shares/S3ConfigServicePart2.png" alt="S3 Auditing Settings" id="S3 Auditing Settings" >}}
 
 {{< expand "Click Here for More Information" "v" >}}
 {{< truetable >}}
