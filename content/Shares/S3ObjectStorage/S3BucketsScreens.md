@@ -1,6 +1,6 @@
 ---
-title: "S3 Buckets Screens"
-description: "Provides information on the S3 bucket screens, card, and settings in TrueNAS."
+title: "Object Storage Buckets Screens"
+description: "Provides information on the TrueNAS Object Storage bucket screens, card, and settings, including object lock, recovery, and existing dataset buckets."
 weight: 20
 tags:
 - s3
@@ -18,7 +18,7 @@ The **Object Storage (S3) Buckets** card on the **Shares** screen shows general 
 {{< trueimage src="/images/SCALE/Shares/S3CardUnconfigured.png" alt="Object Storage (S3) Buckets card without Buckets" id="Object Storage (S3) Buckets card without Buckets" >}}
 
 The **Object Storage (S3) Buckets <span class="material-icons">launch</span>** header is a link that opens the [**S3 Buckets** screen](#s3-buckets-screen).
-The **Experimental** label shows next to the header.
+The **Early Access** label shows next to the header.
 
 The service status button shows the S3 service as **Stopped** or **Running**.
 
@@ -30,10 +30,9 @@ The <span class="material-icons">more_vert</span> dropdown list shows options fo
 * **Config Service** opens the [**S3** service configuration screen]({{< ref "S3ServiceScreen" >}}).
 * **Access Keys** opens the [**S3 Access Keys** screen]({{< ref "S3AccessKeysScreen" >}}).
 
-After you add a bucket, the card lists buckets in a table.
+{{< trueimage src="/images/SCALE/Shares/S3ServiceRunningwithMenu.png" alt="Object Storage (S3) Buckets card with Bucket and Service Menu" id="Object Storage (S3) Buckets card with Bucket and Service Menu" >}}
 
-{{< trueimage src="/images/SCALE/Shares/S3ServiceRunningwithMenu.png" alt="Object Storage (S3) Buckets card with Bucket" id="Object Storage (S3) Buckets card with Bucket" >}}
-
+After you add a bucket, the card lists the buckets in a table, as the image above shows.
 The card table shows the bucket **Name**, the bucket **Dataset**, the bucket **Owner**, and an **Enabled** toggle.
 The **Enabled** toggle starts or stops serving the bucket to S3 clients.
 
@@ -61,6 +60,8 @@ Click the **Object Storage (S3) Buckets <span class="material-icons">launch</spa
 
 {{< trueimage src="/images/SCALE/Shares/S3BucketsScreen.png" alt="S3 Buckets Screen" id="S3 Buckets Screen" >}}
 
+Before a bucket exists, the screen shows the same description as the card.
+
 **Shares** in the breadcrumb at the top of the screen returns you to the **Shares** screen.
 
 **Access Keys** opens the [**S3 Access Keys** screen]({{< ref "S3AccessKeysScreen" >}}).
@@ -71,6 +72,12 @@ The table shows the **Name**, **Dataset**, **Owner**, **Permissions Model**, **V
 
 **Add** opens the [**Add S3 Bucket**](#add-and-edit-s3-bucket-screens) screen.
 
+**Recover** opens the **Recover S3 Bucket** screen, which lists deleted buckets that you can register with the S3 service again.
+Select each bucket to recover, change the **Name** or **Owner** if needed, and then click **Recover**.
+See [Recovering a Bucket]({{< ref "ConfiguringS3ObjectStorage#recovering-a-bucket" >}}) for more information.
+
+{{< trueimage src="/images/SCALE/Shares/S3RecoverBucket.png" alt="Recover S3 Buckets Screen" id="Recover S3 Buckets Screen" >}}
+
 The <span class="material-icons">more_vert</span> icon on a bucket row shows the same **Edit**, **Edit Filesystem ACL**, and **Delete** options as the card.
 When storage tiering is available for the bucket dataset, the list also shows **Change Storage Tier**.
 
@@ -80,20 +87,24 @@ When storage tiering is available for the bucket dataset, the list also shows **
 
 The **Delete** option opens the **Delete S3 bucket** confirmation dialog.
 
+{{< trueimage src="/images/SCALE/Shares/S3DeleteBucketDialog.png" alt="Delete S3 Bucket Dialog" id="Delete S3 Bucket Dialog" >}}
+
 Deleting a bucket removes the bucket from the S3 service.
-It does not delete the bucket dataset or any objects in it, including objects under object lock.
+It does not delete the bucket dataset or any objects in it.
 The S3 service stops serving the objects to clients.
+The bucket configuration stays on the dataset, and objects under object lock stay protected.
+You can recover the bucket to serve the objects again.
 
 To remove the stored data, delete the bucket dataset from the **Datasets** screen after you delete the bucket.
 
-**Delete** removes the bucket. **Cancel** closes the dialog.
+Select **Confirm**, and then click **Delete** to remove the bucket. **Cancel** closes the dialog.
 
 ## Add and Edit S3 Bucket Screens
 
 The **Add S3 Bucket** and **Edit S3 Bucket** screens show the same settings, with these differences:
 
-* The **Add S3 Bucket** screen shows **Parent Dataset**, a file browser to select the dataset where TrueNAS creates the bucket dataset.
-* The **Edit S3 Bucket** screen shows the bucket **Dataset** as read-only. You cannot change the dataset after you create the bucket.
+* The **Add S3 Bucket** screen shows **Storage** and a file browser to select the dataset. The file browser shows **Parent Dataset** for a new dataset or **Dataset** for an existing dataset.
+* The **Edit S3 Bucket** screen shows the bucket **Dataset** as read-only. The dataset and the **Storage** type cannot change after the bucket exists.
 
 The screen opens in basic mode and shows the **Bucket** and **Object Lock** settings.
 **Advanced Options** shows the **Versioning**, **ZFS Snapshots**, **Access**, **Other Options**, and **Auditing** settings.
@@ -101,7 +112,11 @@ The screen opens in basic mode and shows the **Bucket** and **Object Lock** sett
 
 **Save** creates the bucket or saves changes to an existing bucket.
 
-{{< trueimage src="/images/SCALE/Shares/AddS3BucketBasicOptions.png" alt="Add S3 Bucket Basic Options" id="Add S3 Bucket Basic Options" >}}
+{{< trueimage src="/images/SCALE/Shares/S3AddBucket.png" alt="Add S3 Bucket Basic Options" id="Add S3 Bucket Basic Options" >}}
+
+The **Edit S3 Bucket** screen shows the same basic settings, with the **Dataset** as read-only.
+
+{{< trueimage src="/images/SCALE/Shares/EditS3Bucket.png" alt="Edit S3 Bucket Screen" id="Edit S3 Bucket Screen" >}}
 
 ### Bucket Settings
 
@@ -114,8 +129,9 @@ The **Bucket** settings name the bucket, set the dataset location, and assign th
 | Setting | Description |
 |---------|-------------|
 | **Name** | (Required) Enter a name for the bucket. The name must follow the S3 bucket naming rules. Enter 3 to 63 characters using lowercase letters, numbers, periods, and hyphens. The name must start and end with a letter or number, cannot contain two periods in a row, and cannot be formatted as an IP address. |
-| **Parent Dataset** | (Required) Shows only on the **Add S3 Bucket** screen. Select the dataset where TrueNAS creates the bucket dataset. TrueNAS creates a new child dataset named after the bucket. The hint below the field shows the full path of the bucket dataset. You cannot select an existing dataset as the bucket dataset. Objects are stored in the <file>s3data</file> directory of the bucket dataset. |
-| **Dataset** | Shows only on the **Edit S3 Bucket** screen. Displays the read-only path of the bucket dataset. |
+| **Storage** | Shows only on the **Add S3 Bucket** screen. Select where TrueNAS stores the bucket data. Options are:<ul><li>**New Dataset** - TrueNAS creates a new dataset for the bucket, and S3 clients can read and write objects. This is the default.</li><li>**Existing Dataset (Read-only)** - TrueNAS serves an existing dataset as it is, and S3 clients can only read it. SMB or NFS can keep sharing the dataset read-write. Versioning, object lock, and snapshot versions are not available. TrueNAS cannot recover this type of bucket after you delete it.</li></ul> |
+| **Parent Dataset** | (Required) Shows only on the **Add S3 Bucket** screen when **Storage** is **New Dataset**. Select the dataset where TrueNAS creates the bucket dataset. TrueNAS creates a new child dataset named after the bucket. The hint below the field shows the full path of the bucket dataset. Objects are stored in the <file>s3data</file> directory of the bucket dataset. |
+| **Dataset** | (Required) Shows on the **Add S3 Bucket** screen when **Storage** is **Existing Dataset (Read-only)**. Select the dataset to serve. TrueNAS lists the whole contents of the dataset as objects. On the **Edit S3 Bucket** screen, **Dataset** displays the read-only path of the bucket dataset. |
 | **Owner** | (Required) Select the user account that owns the bucket. The owner has full access to the bucket regardless of the grants, owns the <file>s3data</file> directory, and owns every uploaded object when **Object Ownership** is **Bucket Owner Enforced**. The root account cannot own a bucket. The list shows non-built-in user accounts. **Add New** opens the **Add User** screen to create an account for the bucket. |
 | **Enabled** | Selected by default. Select to serve the bucket to S3 clients. Clear to stop serving the bucket without deleting it. |
 {{< /truetable >}}
@@ -132,14 +148,14 @@ Object lock is permanent.
 After you save a bucket with object lock enabled, you cannot disable object lock or versioning on that bucket.
 {{< /hint >}}
 
-{{< trueimage src="/images/SCALE/Shares/S3ObjectLockOptions.png" alt="Object Lock Settings" id="Object Lock Settings" >}}
+{{< trueimage src="/images/SCALE/Shares/S3ObjectLockDialog.png" alt="Object Lock Settings" id="Object Lock Settings" >}}
 
 {{< expand "Click Here for More Information" "v" >}}
 {{< truetable >}}
 | Setting | Description |
 |---------|-------------|
 | **Enable Object Lock** | Select to enable object lock on the bucket. Selecting this option sets **Versioning** to **Enabled** and keeps it enabled. Not available when **Permissions Model** is **Multiprotocol**. After you save the bucket, the checkbox is selected and inactive. Shows **Default Retention Mode** when selected. |
-| **Default Retention Mode** | Shows after selecting **Enable Object Lock**. Select the retention mode TrueNAS applies to new objects that do not set their own retention. Options are:<ul><li>**No default rule** - Applies no default retention. Clients set retention on each object. Select this option when the bucket is a target for a backup application that manages its own object retention, such as Veeam Backup & Replication.</li><li>**Governance** - Prevents normal users from overwriting or deleting objects during the retention period. Users with special permission can override the retention.</li><li>**Compliance** - Prevents anyone from overwriting or deleting objects, or shortening the retention period, until the retention period ends.</li></ul>The first time you select **Enable Object Lock** on a bucket, this field changes to **Compliance**. Shows **Default Retention Days** when set to **Governance** or **Compliance**. |
+| **Default Retention Mode** | Shows after selecting **Enable Object Lock**. Select the retention mode TrueNAS applies to new objects that do not set their own retention. Options are:<ul><li>**No default rule** - Applies no default retention. Clients set retention on each object. Select this option when the bucket is a target for a backup application that manages its own object retention, such as Veeam Backup & Replication.</li><li>**Governance** - Prevents normal users from overwriting or deleting objects during the retention period. Users with special permission can override the retention.</li><li>**Compliance** - Prevents anyone from overwriting or deleting objects, or shortening the retention period, until the retention period ends.</li></ul>Selecting **Enable Object Lock** leaves this field on **No default rule**. Shows **Default Retention Days** when set to **Governance** or **Compliance**. |
 | **Default Retention Days** | (Required) Shows when **Default Retention Mode** is **Governance** or **Compliance**. Enter the number of days TrueNAS retains new objects under the default rule, from 1 to 36500. |
 {{< /truetable >}}
 {{< /expand >}}
@@ -152,7 +168,7 @@ After you save a bucket with object lock enabled, the **Edit S3 Bucket** screen 
 
 **Advanced Options** shows the versioning, snapshot, access, ETag, and auditing settings.
 
-{{< trueimage src="/images/SCALE/Shares/AddS3BucketAdvancedOptions.png" alt="Add S3 Bucket Advanced Options" id="Add S3 Bucket Advanced Options" >}}
+{{< trueimage src="/images/SCALE/Shares/S3AddBucketAdvancedOptions.png" alt="Add S3 Bucket Advanced Options" id="Add S3 Bucket Advanced Options" >}}
 
 #### Versioning Settings
 
