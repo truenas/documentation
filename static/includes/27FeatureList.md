@@ -81,7 +81,6 @@ TrueNAS 27 removes the deprecated REST API and modernizes the JSON-RPC 2.0 WebSo
 
 See [API Changes](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#api-changes) for migration guidance.
 
-### TrueNAS MCP Server (Research Preview)
+### MCP Server for WebShare (Early Access)
 
-An open source Model Context Protocol server that lets AI assistants monitor and manage TrueNAS in natural language through the TrueNAS API. It runs on your desktop and connects with an API key. This project is currently in research preview and is not recommended for production use.
-See the [TrueNAS MCP Server](https://truenas.github.io/truenas-research-labs/projects/truenas-mcp-connector.html) page for downloads and setup.
+A Model Context Protocol (MCP) server that lets AI tools like ChatGPT and Claude search, browse, and read the files a user already has rights to on TrueNAS, so AI tools can answer questions from your own data. It runs on your TrueNAS system after an administrator turns it on in the WebShare service settings and chooses which groups can use it. The Data MCP arrives as Early Access in 27.0 and matures in later releases.

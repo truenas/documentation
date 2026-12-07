@@ -57,7 +57,7 @@ The TrueNAS team is pleased to release TrueNAS 27.0.0!
 * **Storage**: Dedicated spares on dRAID pools and spare activation for special and dedup vdevs.
 * **Networking and Fibre Channel**: Configurable Forward Error Correction (FEC) mode on network interfaces, and Fibre Channel Multi-Path I/O (Enterprise).
 * **API Authentication**: SCRAM-SHA-512 mutual authentication for API keys through `auth.login_ex`. See [API Changes](#api-changes).
-* **TrueNAS MCP Server (Research Preview)**: An open source Model Context Protocol server that lets AI assistants monitor and manage TrueNAS in natural language through the TrueNAS API. It runs on your desktop and connects with an API key. This project is currently in research preview and is not recommended for production use.
+* **MCP Server for WebShare (Early Access)**: A Model Context Protocol (MCP) server that lets AI tools like ChatGPT and Claude search, browse, and read the files a user already has rights to on TrueNAS, so AI tools can answer questions from your own data. It runs on your TrueNAS system after an administrator turns it on in the WebShare service settings and chooses which groups can use it. The Data MCP arrives as Early Access in 27.0 and matures in later releases.
 
 **Performance and Stability:**
 
