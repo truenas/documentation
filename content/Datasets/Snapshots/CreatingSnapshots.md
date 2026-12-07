@@ -78,7 +78,7 @@ You can also click the **Manage Snapshots** link on the **Data Protection** widg
 ## Troubleshooting a High Snapshot Count
 
 1. Identify which datasets and naming families contribute the most snapshots.
-2. For each family, determine whether a periodic snapshot task still requires the snapshots, whether they have preserved removal dates, or lack automatic expiration.
+2. Determine whether a periodic snapshot task still requires the snapshots, whether they have preserved removal dates, or lack automatic expiration for each family.
 3. Check replication dependencies, holds, and clones before proposing deletion.
 
 Do not shorten required retention or bulk-delete snapshots only to clear the warning. Fix the policy or unmanaged snapshot family responsible for the continued growth.

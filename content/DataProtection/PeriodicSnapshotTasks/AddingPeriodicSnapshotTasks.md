@@ -104,21 +104,25 @@ These snapshots get destroyed at the end of 3 years.
 
 Keep task settings simple and predictable. For each protected dataset, define how often it needs recovery points and how long they must remain available, then set the task Schedule and Snapshot Lifetime to match.
 
-- Use Default Naming Schemas
- - Use the default Naming Schema, *auto-%Y-%m-%d_%H-%M*, unless a custom schema serves a specific operational need. Keep the schema consistent, because TrueNAS uses it to identify which snapshots to retain and replicate.
- - Avoid embedding retention periods such as “7day” or “monthly” in the Naming Schema. Those labels do not control expiration and can become misleading if the task’s Snapshot Lifetime or Schedule changes. Use the task configuration to define frequency and retention.
+* Use Default Naming Schemas
+  - Use the default **Naming Schema**, *auto-%Y-%m-%d_%H-%M*, unless a custom schema serves a specific operational need. Keep the schema consistent, because TrueNAS uses it to identify which snapshots to retain and replicate.
+  - Avoid embedding retention periods such as “7day” or “monthly” in the **Naming Schema**. These labels do not control expiration and can become misleading if the task **Snapshot Lifetime** or **Schedule** changes. Use the task configuration to define frequency and retention.
 
-- Plan for Recursive Snapshot Counts
- - Each child dataset or zvol receives a separate snapshot. Estimate the total as covered datasets multiplied by retained recovery points, plus other snapshots and headroom. Budget overlapping tasks together.
- - For example, a recursive task covering 400 datasets and zvols, including the selected parent, with one daily snapshot retained for 30 days produces approximately 12,000 snapshots. Retaining 14 daily recovery points instead produces approximately 5,600, leaving room for other snapshots and future growth. TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000.
+* Plan for Recursive Snapshot Counts
+  - Each child dataset or zvol receives a separate snapshot. 
+    Estimate the total as covered datasets multiplied by retained recovery points, plus other snapshots and headroom. Budget overlapping tasks together.
+    
+    For example, a recursive task covering 400 datasets and zvols, including the selected parent, with one daily snapshot retained for 30 days produces approximately 12,000 snapshots. Retaining 14 daily recovery points instead produces approximately 5,600, leaving room for other snapshots and future growth. TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000.
 
-- Understand Overlapping Tasks
- - When periodic snapshot tasks cover the same dataset and generate the same snapshot name at an overlapping scheduled time, they share one snapshot. That snapshot remains protected until all applicable task retention periods have expired. Different naming schemas can generate separate snapshots at the same scheduled time, increasing the total snapshot count.
+* Understand Overlapping Tasks
+  - When periodic snapshot tasks cover the same dataset and generate the same snapshot name at an overlapping scheduled time, they share one snapshot.
+    That snapshot remains protected until all applicable task retention periods have expired. Different naming schemas can generate separate snapshots at the same scheduled time, increasing the total snapshot count.
 
-- Review Existing Snapshots
- - Review existing snapshots first. Changes to the Naming Schema, Schedule, Dataset, Recursive, or Exclude settings can affect which existing snapshots the task manages. Changing Snapshot Lifetime can affect how long the system retains those snapshots. Review the effect on existing snapshots and preserve their original removal dates when appropriate.
+* Review Existing Snapshots
+  - Review existing snapshots first. Changes to the **Naming Schema**, **Schedule**, **Dataset**, **Recursive**, or **Exclude** settings can affect which existing snapshots the task manages. 
+  - Changing **Snapshot Lifetime** can affect how long the system retains those snapshots. Review the effect on existing snapshots and preserve their original removal dates when appropriate.
 
-- Verify New Task Settings
- - Creating a new task does not automatically transfer management of existing snapshots. Verify that the new task settings match the snapshots you intend it to manage.
+* Verify New Task Settings
+  - Creating a new task does not automatically transfer management of existing snapshots. Verify that the new task settings match the snapshots you intend it to manage.
 
 For help with a high snapshot count, see [Troubleshooting a High Snapshot Count]({{< ref "/Datasets/Snapshots/CreatingSnapshots.md#troubleshooting-a-high-snapshot-count" >}})
