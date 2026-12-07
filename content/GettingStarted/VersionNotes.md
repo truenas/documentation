@@ -49,14 +49,15 @@ The TrueNAS team is pleased to release TrueNAS 27.0.0!
 **New Features:**
 
 * **Annual Release Cadence**: TrueNAS 27 introduces an annual release cadence with simplified version numbering, such as "27.0", replacing fish-themed code names.
-* **WebShare with TrueSearch**: Browser-based file access with search by filename, content, or file type. TrueSearch also powers Spotlight search on SMB shares.
-* **TrueNAS Object Interface (Early Access)**: Native S3-API object storage where each bucket is a ZFS dataset, managed from the web interface. Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
+* **WebShare with TrueSearch**: Browser-based file access with search by filename or file type. TrueSearch also powers Spotlight search on SMB shares.
+* **TrueNAS Object Storage (Early Access)**: Native S3-API object storage where each bucket is a ZFS dataset, managed from the web interface. Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
 * **Containers**: Fully supported, with GPU passthrough. TrueNAS Enterprise systems with High Availability (HA) also get container failover between controllers (static IP required). Containers migrate automatically when updating from 25.10. See [Containers and Virtual Machines](#containers-virtual-machines).
 * **SMB**: Spotlight search for macOS clients. TrueNAS Enterprise HA systems also get stateful failover.
 * **Fusion Pools and Storage Tiering (Enterprise)**: TrueNAS Enterprise systems can move data between the flash and HDD tiers of a fusion pool without disrupting clients.
 * **Storage**: Dedicated spares on dRAID pools and spare activation for special and dedup vdevs.
 * **Networking and Fibre Channel**: Configurable Forward Error Correction (FEC) mode on network interfaces, and Fibre Channel Multi-Path I/O (Enterprise).
 * **API Authentication**: SCRAM-SHA-512 mutual authentication for API keys through `auth.login_ex`. See [API Changes](#api-changes).
+* **TrueNAS MCP Server (Research Preview)**: An open source Model Context Protocol server that lets AI assistants monitor and manage TrueNAS in natural language through the TrueNAS API. It runs on your desktop and connects with an API key. This project is currently in research preview and is not recommended for production use.
 
 **Performance and Stability:**
 
@@ -84,18 +85,6 @@ See the 27 [Major Features](#major-features) and [Full Changelog](#full-changelo
 
 **Notable changes since 27-RC.1:**
 
-* Fixes TrueSearch index errors and lost index entries caused by file names that are not valid UTF-8 ([NAS-144655](https://ixsystems.atlassian.net/browse/NAS-144655), [NAS-144671](https://ixsystems.atlassian.net/browse/NAS-144671)).
-  A file name with invalid UTF-8 bytes made searches fail with `index read inconsistency detected`, and TrueSearch then dropped files from the index. TrueSearch now handles these file names, and REST and Spotlight results keep the original bytes of the name.
-
-* Fixes TrueSearch missing file deletes and moves ([NAS-144608](https://ixsystems.atlassian.net/browse/NAS-144608), [NAS-144607](https://ixsystems.atlassian.net/browse/NAS-144607), [NAS-144609](https://ixsystems.atlassian.net/browse/NAS-144609)).
-  Heavy delete activity could overflow the file event queue and leave deleted files in the index, and moved files or folders stayed stale until the next full daily scan. TrueSearch now recovers from event queue overflows and handles moves and renames, and the replacement index shards now use the correct first-flush threshold.
-
-* Fixes TrueSearch indexing past the document limit set by the license or configuration ([NAS-144506](https://ixsystems.atlassian.net/browse/NAS-144506), [NAS-144509](https://ixsystems.atlassian.net/browse/NAS-144509)).
-  Indexing never stopped at the document cap, and the capacity check was tied to a single index shard. TrueSearch now enforces the limit across the whole index.
-
-* Fixes TrueSearch pruning that never resumed, queue deadlocks, and TrueSearch not starting in a virtual machine ([NAS-144530](https://ixsystems.atlassian.net/browse/NAS-144530), [NAS-144260](https://ixsystems.atlassian.net/browse/NAS-144260)).
-  On large shares, pruning paused on a busy queue and never resumed, and heavy file changes could deadlock the queue and crash the service. On a system running as a VM, TrueSearch never started because `/etc/truesearch/config.json` was never generated. Both cases are fixed.
-
 * Fixes NVMe over TCP rejecting large transfers ([NAS-144298](https://ixsystems.atlassian.net/browse/NAS-144298)).
   The NVMe-oF TCP target reported no maximum transfer size, so initiators sent single I/O requests of up to 32 MiB, and the target rejected them with `failed to map data` errors. The target now reports a transfer size limit that it accepts.
 
@@ -113,9 +102,6 @@ See the 27 [Major Features](#major-features) and [Full Changelog](#full-changelo
 
 * Fixes TrueNAS Connect certificates not renewing when the certificate authority cannot find the certificate ([NAS-145003](https://ixsystems.atlassian.net/browse/NAS-145003)).
   The daily renewal check treated any lookup failure as `renewal not needed`. When TrueNAS Connect moved an account between certificate authorities, the certificate was skipped every day until it expired. TrueNAS now renews the certificate when the lookup fails.
-
-* Updates the TrueSearch Go toolchain to 1.27.3 and the `xz` library to v0.5.15 for security fixes ([NAS-144799](https://ixsystems.atlassian.net/browse/NAS-144799), [NAS-144800](https://ixsystems.atlassian.net/browse/NAS-144800)).
-  Go 1.25 is out of upstream support, and Go 1.27.3 fixes CVE-2026-111943 in `crypto/x509`, which stops certificate verification from trusting a set of distrusted intermediate certificate authorities. The `xz` update fixes reachable vulnerabilities found by `govulncheck`.
 
 * Adds SMTP server certificate validation to outbound email ([NAS-145252](https://ixsystems.atlassian.net/browse/NAS-145252), [NAS-145274](https://ixsystems.atlassian.net/browse/NAS-145274)).
   Authenticated SMTP connections did not verify the server TLS certificate, so credentials could be sent to an impostor server. The mail settings now include a **Validate Certificate** option for SSL and TLS connections. Turn it off only if your mail server uses a certificate that TrueNAS cannot verify.
@@ -137,21 +123,6 @@ See the 27 [Major Features](#major-features) and [Full Changelog](#full-changelo
 
 * Improves hardware disk encryption (SED) details in the UI ([NAS-144117](https://ixsystems.atlassian.net/browse/NAS-144117), [NAS-144134](https://ixsystems.atlassian.net/browse/NAS-144134), [NAS-144115](https://ixsystems.atlassian.net/browse/NAS-144115)).
 **Advanced Settings** now shows the saved global SED password so you can confirm it saved correctly. The **VDEVs** Hardware Disk Encryption card shows the SED capability and status of each disk, and the global SED settings checkbox on pool import uses the primary color.
-
-* Improves TrueSearch indexing and search speed and memory use ([NAS-144631](https://ixsystems.atlassian.net/browse/NAS-144631), [NAS-144632](https://ixsystems.atlassian.net/browse/NAS-144632), [NAS-144633](https://ixsystems.atlassian.net/browse/NAS-144633), [NAS-144635](https://ixsystems.atlassian.net/browse/NAS-144635), [NAS-144636](https://ixsystems.atlassian.net/browse/NAS-144636), [NAS-144637](https://ixsystems.atlassian.net/browse/NAS-144637), [NAS-144638](https://ixsystems.atlassian.net/browse/NAS-144638), [NAS-144641](https://ixsystems.atlassian.net/browse/NAS-144641)).
-  Batched database updates, two-phase search results, batched deletes, parallel text extraction, a size-based merge policy, narrower file watcher rescans, search cancellation with admission control, and throttled merges reduce CPU, disk, and memory use during indexing and searches on large shares.
-
-* Fixes TrueSearch running out of memory and slow results pages on large shares ([NAS-144753](https://ixsystems.atlassian.net/browse/NAS-144753), [NAS-144757](https://ixsystems.atlassian.net/browse/NAS-144757), [NAS-144858](https://ixsystems.atlassian.net/browse/NAS-144858)).
-  Short wildcard searches such as `1*` in Finder expanded without a limit and could use about 40 GB of memory until the system stopped TrueSearch. Each results page also repeated the whole search. Short wildcard searches are now bounded, and results pages are served from a compact cache.
-
-* Fixes TrueSearch missing or repeating search results ([NAS-144854](https://ixsystems.atlassian.net/browse/NAS-144854), [NAS-144857](https://ixsystems.atlassian.net/browse/NAS-144857), [NAS-144855](https://ixsystems.atlassian.net/browse/NAS-144855), [NAS-144658](https://ixsystems.atlassian.net/browse/NAS-144658), [NAS-144819](https://ixsystems.atlassian.net/browse/NAS-144819)).
-  Searches could omit matches beyond a per-shard limit, miss file names joined by underscores such as `IMOLA_Jupiter.pdf` when searching for `Jupiter*`, drop path matches, repeat results when an old index copy outscored a newer one, and report more total hits than paging returned. Search results are now complete and consistent.
-
-* Fixes Spotlight search disconnecting or failing on SMB shares ([NAS-144829](https://ixsystems.atlassian.net/browse/NAS-144829), [NAS-144828](https://ixsystems.atlassian.net/browse/NAS-144828), [NAS-144827](https://ixsystems.atlassian.net/browse/NAS-144827)).
-  Idle Samba connections closed after 30 seconds, a timeout on a continuation page returned zero hits and dropped the connection, and a TrueSearch crash restart left the search sockets missing. Spotlight search now stays connected and recovers after a restart.
-
-* Fixes TrueSearch indexing stalls and incomplete indexes ([NAS-144755](https://ixsystems.atlassian.net/browse/NAS-144755), [NAS-144754](https://ixsystems.atlassian.net/browse/NAS-144754), [NAS-144756](https://ixsystems.atlassian.net/browse/NAS-144756), [NAS-144669](https://ixsystems.atlassian.net/browse/NAS-144669), [NAS-144611](https://ixsystems.atlassian.net/browse/NAS-144611)).
-  A false `Index limit reached` message dropped files far below the limit, slow archives stalled the indexing pipeline for over an hour, an idle merge rewrote a large shard to add one or two documents, pruning read only the first 15000 entries of each directory, and directories went unwatched at the `max_user_watches` limit. Indexing now completes reliably.
 
 * Keeps the **Folder** field disabled in the Cloud Sync Task Wizard until you select a bucket ([NAS-145050](https://ixsystems.atlassian.net/browse/NAS-145050)).
   Browsing folders for an S3 credential before choosing a bucket sent an invalid request and showed `[EINVAL] cloud_sync.attributes.bucket: Field required`. The field now stays disabled until a bucket is selected.
@@ -414,12 +385,6 @@ These are ongoing issues that can affect multiple versions in the 27 series.
   The tasks run normally and appear as expected on the **Data Protection** screen; only the dashboard card omits them.
   Other task types, such as Replication and Cloud Sync, appear on the card as expected.
 * Upgrading to TrueNAS 27 can disrupt two-factor authentication (2FA) for any account with a stored token interval other than 30 or 60 seconds. TrueNAS 27 supports only these two intervals and clears the stored 2FA secret for any affected account during the upgrade. A non-standard interval can come from the API, or from the global 2FA interval setting in TrueNAS releases before 24.04, which applied a single interval to every 2FA account on the system and persists across upgrades. The current web interface always uses a 30-second interval. See [Two-Factor Authentication](#two-factor-authentication) for who is affected and how to restore access.
-
-* TrueSearch indexing runs as a background task with no progress indicator ([NAS-144243](https://ixsystems.atlassian.net/browse/NAS-144243)).
-  After you enable TrueSearch for WebShare or **Enable Search (Spotlight)** for SMB, TrueNAS indexes the shares in the background without showing a job or progress.
-  Indexing can use significant CPU and disk I/O while it runs, and searches can be very slow or time out until indexing finishes.
-  Searches return results during indexing, and performance returns to normal after indexing completes. The time this takes depends on the number of files.
-  For best performance, always keep the TrueSearch index on SSD-backed storage.
 
 <a href="https://ixsystems.atlassian.net/issues/?filter=14776" target="_blank">See the latest status on Jira</a> for public issues discovered in TrueNAS 27 that are being resolved in a future TrueNAS release.
 
