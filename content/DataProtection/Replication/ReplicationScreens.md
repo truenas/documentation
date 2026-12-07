@@ -73,6 +73,10 @@ The details view of each replication task shows the **Transport**, **SSH Connect
 
 **<span class="material-icons">delete</span> Delete** opens a [delete confirmation](#delete-dialog) dialog.
 
+{{< trueimage src="/images/SCALE/DataProtection/ReplicationTaskDetailsWithDownloadKeys.png" alt="Replication Task Details with Download Keys" id="Replication Task Details with Download Keys" >}}
+
+**<span class="iconify" data-icon="mdi:download"></span> Download Keys** starts downloading the encryption key. Shows when a replication task involves a key-encrypted source or destination.
+
 {{<include file="/static/includes/addcolumnorganizer.md">}}
 
 {{< trueimage src="/images/SCALE/DataProtection/ReplicationTaskDetailsWithDownloadKeys.png" alt="Replication Task Details with Download Keys" id="Replication Task Details with Download Keys" >}}
@@ -89,15 +93,17 @@ The details view of each replication task shows the **Transport**, **SSH Connect
 
 ### Restore Window
 
-The **Restore Replication Task** window shows settings to configure a restore task operation. The system creates the new file and shows the task on both the card and list screen with the **PENDING** status.
+The **Restore Replication Task** window shows settings to configure a restore task operation, where the system creates the new file and displays the task on both the card and list screen with the **PENDING** status.
 
 {{< trueimage src="/images/SCALE/DataProtection/RestoreReplicationTaskWindow.png" alt="Restore Replication Task" id="Restore Replication Task" >}}
 
-**Name** is the name of the new file created by the restore operation.
-
-**Destination** sets the mount path where TrueNAS creates the new file resulting from the restore operation.
-
-**Restore** starts the restore operation.
+{{< truetable >}}
+| Setting | Description |
+|---------|-------------|
+| **Name** | Specifies the name of the new file created by the restore operation. |
+| **Destination** |  Sets the mount path where TrueNAS creates the new file resulting from the restore operation. |
+| **Restore** | Starts the restore operation. |
+{{< /truetable >}}
 
 ### Delete Dialog
 
@@ -112,7 +118,7 @@ The **Delete** confirmation dialog shows the task name with both source and dest
 ## Add Replication Task Options
 
 There are two ways to add a replication task: the wizard and the advanced creation screen.
-These two methods share many settings described in the shared settings in the sections below.
+These two methods share many of the settings described in the shared settings in the sections below.
 
 The **Edit Replication Task** screen shows the same settings.
 Shared settings are documented in these sections:
@@ -126,13 +132,12 @@ Shared settings are documented in these sections:
 
 The wizard has two screens:
 
-* **What and Where** settings specify the task name, data source, and destinations, the type of replication (local or remote), transport options (SSH connection), schema or regular expression names for the snapshots created by the task, and, when selected, sets up encryption on the destination dataset.
+* **What and Where** - Shows settings that specify the task name, data source, and destinations, the type of replication (local or remote), transport options (SSH connection), schema or regular expression that names the snapshot created by the task, and, when selected, sets up encryption on the data transfer.
+* **When** = Shows settings that specify when to run the task and how long to retain the replicated snapshots.
 
-* **When** settings specify when to run the task and how long to retain the replicated snapshots.
-
-**Advanced Replication Creation** opens the **Add Replication Task** screen with the same settings found in the wizard and more advanced settings.
-If you populate wizard settings and then click **Advanced Replication Creation**, TrueNAS shows you the dialog asking you to confirm you want to leave the screen.
-After clicking **Yes** the **Add Replication Task** screen opens but values entered in the wizard are not transfered to the **Add Replication Task** screen.
+**Advanced Replication Creation** opens the **Add Replication Task** screen, which shows the same settings found in the wizard along with more advanced settings.
+Clicking **Advanced Replication Creation** after populating the wizard screens shows a confirmation dialog that asks you to confirm you want to leave the screen.
+Clicking **Yes** opens the **Add Replication Task** screen, but values entered in the wizard are not transfered to the **Add Replication Task** screen.
 
 ### What and Where Wizard Screen
 
@@ -160,13 +165,12 @@ Setting **Source Location** to **On This System** and **Destination Location** t
 {{< truetable >}}
 | Setting | Description |
 |---------|-------------|
-| **Load Previous Replication Task** | Shows a list of previous replication tasks that, when selected, load settings from the saved replication task. Select an existing snapshot to populate the **Source Location**, **Destination Locations**, **Source**, and **Destination** fields. Also populates **Task Name** with a name that is a combination of the source and destination for the selected task. |
-| **Source Location** | Sets the storage location of the snapshots to replicate. Options:<ul><li>**On this System** (local replication) - Sets the task to use datasets on the TrueNAS system. Allows setting **On a Different System** to a local or remote destination. </li><li>**On a Different System** (remote replication) - Sets the task use datasets on a different TrueNAS system. Selecting **On a Different System** automatically changes the **Destination Location** to **On this System** and the **Destination** field shows the path to the snapshot location. For more information on these setting options, see [Source Location Setting Options](#source-location-setting-options).</li></ul> |
-| **Source** | Specifies the required path to the dataset(s) to replicate. Allows entering or using the <span class="material-icons">arrow_right</span> to the left of the **/mnt** folder and at each dataset to expand the dataset tree and browse to the dataset location with the snapshots to replicate. Clicking on the dataset, directory name, folder icon, or checkbox to select the dataset or directory. Allows specifying multiple sources by entering a comma (,) after each path in the **Source** field and then select another dataset or directory. Clicking the <span class="material-icons"><span class="material-icons">arrow_drop_down</span></span> at the **/mnt** folder collapses the dataset tree. |
-| **Destination Location** | Sets the storage location of where to send the replicated snapshots. Options are **On this System** or **On a Different System**, but if **Source** is set to **On a Different System**, the **Destination Location** automatically changes to **On this System**, and shows the **Destination** field. |
-| **Destination** | Specifies the required path to the dataset where replicated data is sent. Allows entering or using the <span class="material-icons">arrow_right</span> to the left of the **/mnt** folder and at each dataset to expand the dataset tree and browse to the dataset location. Clicking on the dataset, directory name, folder icon, or checkbox to select the dataset or directory. Allows specifying multiple sources by entering a comma (,) after each path in the **Destination** field and then select another dataset or directory. Clicking the <span class="material-icons"><span class="material-icons">arrow_drop_down</span></span> at the **/mnt** folder collapses the dataset tree. |
-| **SSH Connection** | Specifies the SSH connection to a remote system. Shows a list of existing SSH connections saved on the system and the **Create New** option to add a new SSH connection. |
-| **Create New** | Creates a new SSH connection to another system. Opens the **New SSH Connection** window to configure a new SSH connection to a remote system. Shows the **Use Sudo for ZFS Commands** dialog to enable `sudo` for SSH sessions. |
+| **Load Previous Replication Task** | Populates the form with settings from an existing replication task, selected from the list of previous replication tasks. Selecting an existing snapshot populates the **Source Location**, **Destination Locations**, **Source**, **Destination**, and **Task Name** fields. **Task Name** requires alteration such as adding a number to it when creating a new task from existing task settings. |
+| **Source Location** | Sets the storage location of the original replicated snapshots. Options:<ul><li>**On this System** (local replication) - Allows setting **On a Different System** to a local or remote destination.</li><li>**On a Different System** (remote replication) - When set to **On a Different System**, the **Destination Location** automatically changes to **On this System** and the **Destination** field displays the path to the snapshot location. For more information on these setting options, see [Source Location Setting Options](#source-location-setting-options).</li></ul> |
+| **Source** | Sets the required path to the source dataset. Allows entering or using the <span class="material-icons">arrow_right</span> to the left of the **/mnt** folder and at each dataset to expand the dataset tree and browse to the dataset location with the snapshots to replicate. Clicking on the dataset or directory name, folder icon, or checkbox to select the dataset or directory. To enter multiple datasets, enter a comma (,) after each path in the **Source** field and then select another dataset or directory. Click the <span class="material-icons"><span class="material-icons">arrow_drop_down</span></span> at the **/mnt** folder to collapse the dataset tree. |
+| **Destination Location** | Select the storage location for the replicated snapshots. Options are **On this System** or **On a Different System**, but if **Source** is set to **On a Different System**, the **Destination Location** automatically changes to **On this System**, and the **Destination** field displays. |
+| **Destination** | (Required) Enter or use <span class="material-icons">arrow_right</span> to the left of the **/mnt** folder and at each dataset to expand the dataset tree and browse to the dataset location with the snapshots to replicate. Click on the dataset or directory name, folder icon, or checkbox to select the dataset or directory. To enter multiple datasets, enter a comma (,) after each path in the **Destination** field and then select another dataset or directory. Click the <span class="material-icons"><span class="material-icons">arrow_drop_down</span></span> at the **/mnt** folder to collapse the dataset tree. |
+| **SSH Connection** | Shows a list of existing SSH connections saved on the system and the option to add a new SSH connection. Select an existing SSH connection to a remote system or select **Create New** to open the **New SSH Connection** window to configure a new SSH connection to a remote system. Shows the **Use Sudo for ZFS Commands** dialog to enable sudo for SSH sessions. |
 | **Use Sudo For Zfs Commands** | Select if setting up remote replication tasks when logged in as an admin user. |
 | **Recursive** | Sets the task to also replicate all snapshots contained within the selected source dataset snapshots. Leave clear to only replicate the selected dataset snapshots. |
 | **Replicate Custom Snapshots** | Replicates snapshots that are not created by an automated snapshot task. Shows after setting **Source Location** to **On this System**. After selecting, it shows the **Also include snapshots with the name** setting options. This setting requires setting a naming schema for the custom snapshots through one of the two methods: **Naming Schema** or **Snapshot Name Regular Expression**. |
