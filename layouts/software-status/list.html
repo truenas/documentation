@@ -53,24 +53,64 @@
     padding-right: 0 !important;
   }
 
-  /* Match section content left margin to cover block Bootstrap column padding */
-  .software-status-wrapper > div:not(.td-cover-block) h2,
-  .software-status-wrapper > div:not(.td-cover-block) p,
-  .software-status-wrapper > div:not(.td-cover-block) > div {
-    padding-left: 2.5rem !important;
-  }
-
-  /* Don't double-indent table content */
+  /* One left edge. The hero, the tables, the tab row and the text inside every tab all start at the
+     section container's content edge. Boxes (cards, notices, callouts) keep their own inner padding. */
   .software-status-wrapper table {
     margin-left: 0 !important;
   }
 
-  @media (max-width: 992px) {
-    .software-status-wrapper > div:not(.td-cover-block) h2,
-    .software-status-wrapper > div:not(.td-cover-block) p,
-    .software-status-wrapper > div:not(.td-cover-block) > div {
-      padding-left: 1.5rem !important;
-    }
+  .software-status-wrapper .td-cover-block .row.align-items-center,
+  .software-status-wrapper .td-cover-block .col-lg-7 {
+    padding-left: 0 !important;
+  }
+
+  .software-status-wrapper p,
+  .software-status-wrapper .linkable-tab-content {
+    padding-left: 0 !important;
+  }
+
+  .software-status-wrapper .gdoc-columns__content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .software-status-wrapper .linkable-tab-content {
+    padding-right: 0 !important;
+  }
+
+  /* Tab button row: centered under the recommendations table. */
+  .software-status-wrapper .linkable-tabs-nav {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Release schedule: headings and version tabs line up with the card text instead of centering in a wide bar. */
+  .software-status-wrapper .section-box-header {
+    padding-left: 1.5rem !important;
+  }
+
+  .software-status-wrapper .section-tabs {
+    justify-content: flex-start !important;
+    padding-left: 0.5rem !important;
+  }
+
+  .software-status-wrapper .major-version-content > p {
+    text-align: left !important;
+  }
+
+  /* Breathing room inside the release cards and between a card and the text that follows it. */
+  .software-status-wrapper #pane-release-schedule .major-version-content {
+    padding-top: 0.75rem !important;
+  }
+
+  .software-status-wrapper #pane-release-schedule .major-version-content,
+  .software-status-wrapper #pane-downloads .major-version-content {
+    padding-bottom: 0.75rem !important;
+  }
+
+  .software-status-wrapper #pane-release-schedule .section-box,
+  .software-status-wrapper #pane-downloads .section-box {
+    margin-bottom: 1.25rem !important;
   }
 
   @media (max-width: 1200px) {
@@ -84,8 +124,27 @@
   }
 
   @media (max-width: 768px) {
-    .software-status-wrapper {
+    .software-status-wrapper,
+    .software-status-wrapper.has-sidebar {
       padding: 2rem 1.5rem !important;
+    }
+
+    /* Recommendations table on a phone: fit the screen instead of scrolling sideways.
+       The header logos scale to their columns and the row labels get a real share of the width. */
+    .software-status-wrapper .software-status-table th:first-child,
+    .software-status-wrapper .software-status-table td:first-child {
+      width: 28% !important;
+    }
+
+    .software-status-wrapper .software-status-table th img {
+      height: auto !important;
+      max-width: 100% !important;
+    }
+
+    .software-status-wrapper .software-status-table th,
+    .software-status-wrapper .software-status-table td {
+      padding: 0.4rem 0.35rem !important;
+      font-size: 0.85rem !important;
     }
   }
 </style>
