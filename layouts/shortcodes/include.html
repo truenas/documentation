@@ -4,12 +4,14 @@
 {{- $options := .Get "options" -}}
 {{- /* Raw HTML in included files uses root-absolute asset paths; prefix them with the site base path (/docs/). */ -}}
 {{- $base := (urls.Parse site.BaseURL).Path | default "/" -}}
-{{- $fix := printf "${1}=\"%s${2}/" $base -}}
+{{- /* Only real HTML tags are rewritten. A shortcode call such as {{< trueimage src="/images/x.png" >}} is left alone: trueimage adds the base path itself, so rewriting it here doubled the prefix (/docs/docs/images/...). */ -}}
+{{- $pat := `(<(?:img|a|link|script|source)\b[^>]*?\s)(src|href)="/(images|favicons?|js|css)/` -}}
+{{- $fix := printf "${1}${2}=\"%s${3}/" $base -}}
 
 {{- if $language -}}
   {{- highlight ($file | readFile) $language (default "linenos=table" $options) -}}
 {{- else if eq $type "html" -}}
-  {{- $file | readFile | replaceRE `(src|href)="/(images|favicons?|js|css)/` $fix | safeHTML -}}
+  {{- $file | readFile | replaceRE $pat $fix | safeHTML -}}
 {{- else -}}
-  {{- $file | readFile | replaceRE `(src|href)="/(images|favicons?|js|css)/` $fix | $.Page.RenderString -}}
+  {{- $file | readFile | replaceRE $pat $fix | $.Page.RenderString -}}
 {{- end -}}
