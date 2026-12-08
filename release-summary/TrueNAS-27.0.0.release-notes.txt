@@ -1,0 +1,25 @@
+## TrueNAS 27.0.0
+TrueNAS 27.0.0 is the first stable release of TrueNAS 27, which was renamed from TrueNAS 26. It adds TrueNAS Object Storage (Early Access), WebShare with TrueSearch, fully supported containers, SMB Spotlight search, and OpenZFS 2.4 on Linux kernel 6.18. It also moves TrueNAS to an annual release cadence with simplified version numbers.
+
+==**Breaking Changes (updating from 25.10.X):** The REST API is removed in TrueNAS 27, so migrate integrations to the WebSocket API before upgrading. TrueNAS 27 supports only 30 and 60 second two-factor authentication token intervals. Legacy virtual machines created from the **Instances** screen are not migrated.==
+
+- **New Features:**
+  - Adds TrueNAS Object Storage (Early Access): native S3-API object storage where each bucket is a ZFS dataset, managed from the WebUI. Versioning and Object Lock require a TrueNAS Connect Plus license or TrueNAS Enterprise.
+  - Adds WebShare with TrueSearch for browser-based file access and search, and Spotlight search for SMB shares.
+  - Containers are fully supported, with GPU passthrough and a memory limit. TrueNAS Enterprise HA systems also get container failover between controllers.
+  - TrueNAS Enterprise adds SMB stateful failover on HA systems and Fusion Pools with Storage Tiering.
+  - Adds VM video model selection, a **Validate Certificate** option for SMTP, and SCRAM-SHA-512 mutual authentication for API keys.
+  - Adds an MCP Server for WebShare (Early Access) that lets AI tools like ChatGPT and Claude search, browse, and read the files a user already has rights to on TrueNAS. An administrator turns it on in the WebShare service settings and chooses which groups can use it.
+- **Improvements:** Linux kernel 6.18.65, OpenZFS 2.4.4, Samba 4.24, NVIDIA 580 Long Term Support Branch driver, Fibre Channel Multi-Path I/O (Enterprise), configurable network interface Forward Error Correction (FEC) mode, and hardware disk encryption (SED) details in the UI.
+- **Critical Bug Fixes:** Resolved Time Machine shares creating datasets on the boot pool, NVMe over TCP rejecting large transfers, new logins failing with `PAM_SESSION_ERR`, TrueNAS Connect certificates not renewing, a spare added to an existing pool being too small to replace a data disk, a ZFS kernel panic, and outbound SMTP not verifying server TLS certificates.
+
+=== **Key Known Issues:** Updating from 25.10.X disrupts two-factor authentication for accounts with a token interval other than 30 or 60 seconds. The **Backup Tasks** dashboard card does not display TrueCloud Backup or Periodic Snapshot tasks. ===
+
+**Pre-Update Actions (updating from 25.10.X):**
+  - Verify two-factor authentication accounts use a 30 or 60 second token interval.
+  - Migrate REST API integrations to the [WebSocket API](https://api.truenas.com/).
+  - Record the configuration and disk location of each legacy virtual machine before upgrading.
+
+**Pre-Update Actions (updating from 27.0.0-RC.1):** None required.
+
+**[Version Recommendations](https://www.truenas.com/software-status/)** | **[Full Release Notes](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#27.0.0)** | **[Known Issues](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#known-issues)** | **[Enterprise Support](https://support.truenas.com/)** | **[Forums](https://forums.truenas.com/)**

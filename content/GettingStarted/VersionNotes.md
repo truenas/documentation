@@ -9,7 +9,7 @@ related: false
 use_jump_to_buttons: true
 jump_to_buttons:
   - text: "Latest Changes"
-    anchor: "27.0.0-rc.1"
+    anchor: "27.0.0"
     icon: "fiber-new"
   - text: "Known Issues"
     anchor: "known-issues"
@@ -34,19 +34,195 @@ jump_to_buttons:
     icon: "component-versions"
 ---
 
-{{< hint type="important" title="TrueNAS 27 Early Release Documentation" >}}
-This page tracks the latest notes for TrueNAS 27, which was renamed from TrueNAS 26.
-Pre-release builds are early-stage software intended for testing and feedback, not production use.
-See the [Software Development Life Cycle]({{< ref "SoftwareDevelopmentLifeCycle" >}}) for an overview of TrueNAS release stages and versioning.
-
-Release notes for the 26-BETA.1 through 26-BETA.3 releases are in the [TrueNAS 26 Version Notes](https://www.truenas.com/docs/scale/26/gettingstarted/versionnotes/).
-{{< /hint >}}
-
 ## Notable Changes and Known Issues
 
 <!-- Hugo-processed content for release notes tab box -->
 <div style="display: none;" id="release-tab-content-source">
-  <div data-tab-id="27.0.0-rc.1" data-tab-label="27-RC.1 Notable Changes">
+  <div data-tab-id="27.0.0" data-tab-label="27.0.0 Notable Changes">
+
+December 8, 2026
+
+The TrueNAS team is pleased to release TrueNAS 27.0.0!
+
+### 27.0.0 Notable Changes
+
+**New Features:**
+
+* **Annual Release Cadence** - TrueNAS 27 introduces an annual release cadence with simplified version numbering, such as 27.0, replacing fish-themed code names.
+* **WebShare with TrueSearch** - Browser-based file access with search by file name or file type. TrueSearch also powers Spotlight search on SMB shares.
+* **TrueNAS Object Storage (Early Access)** - Native S3-API object storage where each bucket is a ZFS dataset, managed from the web interface. Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
+* **Containers** - Fully supported, with GPU passthrough. TrueNAS Enterprise systems with High Availability (HA) also get container failover between controllers (static IP required). Containers migrate automatically when updating from 25.10. See [Containers and Virtual Machines](#containers-virtual-machines).
+* **SMB** - Spotlight search for macOS clients. TrueNAS Enterprise HA systems also get stateful failover.
+* **Fusion Pools and Storage Tiering (Enterprise)** - TrueNAS Enterprise systems can move data between the flash and HDD tiers of a fusion pool without disrupting clients.
+* **Storage** - Dedicated spares on dRAID pools and spare activation for special and dedup vdevs.
+* **Networking and Fibre Channel** - Configurable Forward Error Correction (FEC) mode on network interfaces, and Fibre Channel Multi-Path I/O (Enterprise).
+* **API Authentication** - SCRAM-SHA-512 mutual authentication for API keys through `auth.login_ex`. See [API Changes](#api-changes).
+* **MCP Server for WebShare (Early Access)** - A Model Context Protocol (MCP) server that lets AI tools like ChatGPT and Claude search, browse, and read the files a user already has rights to on TrueNAS, so AI tools can answer questions from your own data. It runs on your TrueNAS system after an administrator turns it on in the WebShare service settings and chooses which groups can use it. The Data MCP arrives as Early Access in 27.0 and matures in later releases.
+
+**Performance and Stability:**
+
+* **OpenZFS 2.4** - Hybrid pool support, physical block rewriting, default user, group, and project quotas, and scrubs limited to a set time window. See [OpenZFS Feature Flags](#zfs-feature-flags).
+* **Linux Kernel 6.18** - See [Software Component Versions](#software-component-versions).
+* **Samba 4.24** - See the [Samba 4.24.4 Release Notes](https://www.samba.org/samba/history/samba-4.24.4.html).
+* **NVIDIA Driver** - The 580 Long Term Support branch, supported through August 2028.
+* **SMB** - Faster directory listings for macOS clients, faster dataset creation with the SMB, multiprotocol, and apps presets, and SMB3 unix extensions on multi-protocol shares.
+* **High Availability (Enterprise)** - Faster failover, better resilience to brief interconnect interruptions, and a fix for a VRRP IPv6 issue that could let both HA controllers become MASTER.
+* **iSCSI and Fibre Channel** - Fixed several target driver crashes. Fibre Channel is available on TrueNAS Enterprise systems.
+* **Reliability fixes** - Resolved an NFS kernel panic during client reconnects and a web interface outage after upgrade on systems with many RSA-4096 certificates.
+
+**UI/UX Improvements:**
+
+* Clearer pool state indicators, including resilvering and the reason a pool is degraded, on the **Storage Dashboard**.
+* Touch and mobile usability improvements.
+* Option to deregister a system from TrueNAS Connect.
+
+**Breaking Changes Requiring Action (updating from 25.10):**
+
+Systems updating from TrueNAS 25.10 must review several changes before upgrading, including the REST API removal, the two-factor authentication interval change, and legacy virtual machines that are not migrated.
+See [Preparing to Upgrade](#upgrade-prep) for details and the related tabs in the [Upgrading TrueNAS](#upgrading) section.
+
+See the 27 [Major Features](#major-features) and [Full Changelog](#full-changelog) for more information.
+
+**Notable changes since 27-RC.1:**
+
+* Fixes NVMe over TCP rejecting large transfers ([NAS-144298](https://ixsystems.atlassian.net/browse/NAS-144298)).
+  The NVMe-oF TCP target reported no maximum transfer size, so initiators sent single I/O requests of up to 32 MiB, and the target rejected them with `failed to map data` errors. The target now reports a transfer size limit that it accepts.
+
+* Fixes new logins failing with `PAM_SESSION_ERR` after a few hours of uptime ([NAS-144252](https://ixsystems.atlassian.net/browse/NAS-144252)).
+  After an upgrade from 25.10, web and SSH logins started failing with `Login with credentials failed: [PAM_SESSION_ERR]: pam_open_session() failed` while existing sessions kept working. The fix stops a session key leak and reduces the size of the session payload.
+
+* Fixes SSH public key validation for local users ([NAS-143402](https://ixsystems.atlassian.net/browse/NAS-143402)).
+  A new local user with **SSH Access** enabled, an Ed25519 public key, and **Allow SSH Login with Password** disabled could not authenticate with the key. TrueNAS now validates user SSH public keys the same way OpenSSH does.
+
+* Fixes Time Machine share datasets being created on the boot pool ([NAS-145377](https://ixsystems.atlassian.net/browse/NAS-145377)).
+  With **auto_dataset_creation** enabled, a Time Machine share whose dataset was briefly unmounted, for example during a replication run, created new datasets on the boot pool. TrueNAS now passes the share dataset when it creates the per-user datasets.
+
+* Fixes a spare added to an existing pool being too small to replace a data disk ([NAS-145149](https://ixsystems.atlassian.net/browse/NAS-145149)).
+  A spare added to an existing pool received a smaller partition than the existing disks, so a replacement could fail with `device is too small`. A new spare now matches the size of the existing pool disks.
+
+* Fixes TrueNAS Connect certificates not renewing when the certificate authority cannot find the certificate ([NAS-145003](https://ixsystems.atlassian.net/browse/NAS-145003)).
+  The daily renewal check treated any lookup failure as `renewal not needed`. When TrueNAS Connect moved an account between certificate authorities, the certificate was skipped every day until it expired. TrueNAS now renews the certificate when the lookup fails.
+
+* Adds SMTP server certificate validation to outbound email ([NAS-145252](https://ixsystems.atlassian.net/browse/NAS-145252), [NAS-145274](https://ixsystems.atlassian.net/browse/NAS-145274)).
+  Authenticated SMTP connections did not verify the server TLS certificate, so credentials could be sent to an impostor server. The mail settings now include a **Validate Certificate** option for SSL and TLS connections. Turn it off only if your mail server uses a certificate that TrueNAS cannot verify.
+
+* Fixes a kernel crash in ZFS while reading dataset and snapshot properties ([NAS-144724](https://ixsystems.atlassian.net/browse/NAS-144724)).
+  A NULL pointer dereference in ZFS caused a kernel panic and an unexpected reboot while inspecting datasets and snapshots. ZFS no longer refills a plain ARC buffer when it authenticates the buffer, which prevents the crash.
+
+* Fixes critical license alerts on systems with a TrueNAS Connect license ([NAS-144046](https://ixsystems.atlassian.net/browse/NAS-144046)).
+  Licenses from TrueNAS Connect are bound to a hardware fingerprint, not to a serial number or chassis model. The license check now skips the serial and chassis comparisons for these licenses, so the `System serial does not match license` and `TrueNAS is running on unsupported hardware` alerts no longer appear.
+
+* Adds a video model choice for virtual machines ([NAS-144426](https://ixsystems.atlassian.net/browse/NAS-144426)).
+  Every VM with a display device used a QXL video adapter and users could not change it. The VM display settings now let you select the video model, such as VirtIO or VGA.
+
+* Adds a memory limit for containers ([NAS-145073](https://ixsystems.atlassian.net/browse/NAS-145073), [NAS-145022](https://ixsystems.atlassian.net/browse/NAS-145022)).
+  The container create and edit forms and the container details now include a memory limit in MiB, with a minimum of 20 MiB. An empty value means no limit.
+
+* Adds a badge for apps that need action ([NAS-140733](https://ixsystems.atlassian.net/browse/NAS-140733)).
+  Apps that need your attention now show a badge, and the badge points you to the **Notes** card that explains the required action.
+
+* Improves hardware disk encryption (SED) details in the UI ([NAS-144117](https://ixsystems.atlassian.net/browse/NAS-144117), [NAS-144134](https://ixsystems.atlassian.net/browse/NAS-144134), [NAS-144115](https://ixsystems.atlassian.net/browse/NAS-144115)).
+**Advanced Settings** now shows the saved global SED password so you can confirm it saved correctly. The **VDEVs** Hardware Disk Encryption card shows the SED capability and status of each disk, and the global SED settings checkbox on pool import uses the primary color.
+
+* Keeps the **Folder** field disabled in the Cloud Sync Task Wizard until you select a bucket ([NAS-145050](https://ixsystems.atlassian.net/browse/NAS-145050)).
+  Browsing folders for an S3 credential before choosing a bucket sent an invalid request and showed `[EINVAL] cloud_sync.attributes.bucket: Field required`. The field now stays disabled until a bucket is selected.
+
+* Fixes Backblaze B2 backup jobs failing with invalid authentication token errors ([NAS-144662](https://ixsystems.atlassian.net/browse/NAS-144662)).
+  After an upgrade to 27-RC.1, a B2 key that worked in `rclone` from the shell failed verification in the web interface. TrueNAS no longer includes leading or trailing whitespace in values it writes to the `rclone` configuration.
+
+* Fixes editing a Cloud Backup task that uses a zvol path with **Take Snapshot** enabled ([NAS-144176](https://ixsystems.atlassian.net/browse/NAS-144176)).
+  Saving changes failed with an `EZFS_INVALIDNAME` error because of a leading slash in the dataset name. These tasks can now be edited.
+
+* Fixes several Rsync task issues ([NAS-143382](https://ixsystems.atlassian.net/browse/NAS-143382), [NAS-144174](https://ixsystems.atlassian.net/browse/NAS-144174), [NAS-143926](https://ixsystems.atlassian.net/browse/NAS-143926)).
+  Rsync tasks failed with `rsync command returned 12 - STREAMIO` after an upgrade to 25.10.7, **Additional Parameters** were split when you reopened the edit screen, and saving a task for a remote host that uses a non-standard SSH port failed with `Host key not found in SSH Connection Settings`. All three are fixed.
+
+* Fixes a race condition when starting several one-time replications at once ([NAS-143644](https://ixsystems.atlassian.net/browse/NAS-143644)).
+  Two `replication.run_onetime` jobs submitted at nearly the same time could lose a scheduler signal and leave one accepted job running indefinitely. The jobs now start and finish correctly.
+
+* Fixes a resilver that showed an impossible progress value ([NAS-141532](https://ixsystems.atlassian.net/browse/NAS-141532)).
+  A resilver after a cleared drive fault stalled at 0% and then reported `14,729,248.44%`. The scan now counts skipped blocks as examined, based on an upstream OpenZFS fix, so progress displays correctly.
+
+* Fixes a healthy pool disappearing from the pool list ([NAS-143028](https://ixsystems.atlassian.net/browse/NAS-143028)).
+  A pool with an error log entry that could not be resolved was treated as missing, so `pool.query` dropped the healthy pool. TrueNAS now keeps the pool in the list.
+
+* Fixes creating a zvol with `refreservation=auto` failing with `out of space` ([NAS-144060](https://ixsystems.atlassian.net/browse/NAS-144060)).
+  `zfs create -V 1G -o refreservation=auto` failed because the `auto` value was not resolved when the zvol was created. The command now succeeds.
+
+* Fixes `pool.dataset.create` with `create_ancestors` not mounting the parent datasets it creates ([NAS-144152](https://ixsystems.atlassian.net/browse/NAS-144152)).
+  Creating a zvol through the WebSocket API with `create_ancestors: true` did not leave usable parent datasets, unlike the earlier REST API behavior. TrueNAS now mounts ancestor datasets after it creates them.
+
+* Blocks exporting VM disks that do not use 512-byte sectors to VHDX, VDI, or VMDK ([NAS-143506](https://ixsystems.atlassian.net/browse/NAS-143506)).
+  These formats assume a 512-byte sector size, so an export of a disk with a different sector size produced a wrong image. TrueNAS now refuses these exports with an error.
+
+* Fixes NFSv4 ACL group permissions not applying for NFS exports that use **Mapall User** ([NAS-144075](https://ixsystems.atlassian.net/browse/NAS-144075)).
+  A group granted read access in an NFSv4 ACL could not read files through an export with **Mapall User** set. The group permissions now apply.
+
+* Fixes SNMP trap alerts failing for text with non-Latin-1 characters ([NAS-142976](https://ixsystems.atlassian.net/browse/NAS-142976)).
+  A raise trap for an alert such as `Update Available` could fail, and the error handling then stopped the whole alert sending job, so receivers got cancellation traps for alerts they never saw announced. Raise traps are now delivered.
+
+* Fixes the syslog-ng alert never firing ([NAS-144415](https://ixsystems.atlassian.net/browse/NAS-144415)).
+  The alert checked for the wrong exit code from `systemctl`, so it never triggered, and its once-a-minute status check filled the journal. The alert now fires when syslog-ng stops, and the journal noise is gone.
+
+* Fixes the scrub paused alert failing on a timezone comparison ([NAS-144408](https://ixsystems.atlassian.net/browse/NAS-144408)).
+  The **ScrubPaused** alert failed repeatedly on systems with a non-UTC time zone because of a mismatch in timezone-aware dates. The alert now works in all time zones.
+
+* Fixes init and shutdown scripts inheriting the middleware environment ([NAS-142566](https://ixsystems.atlassian.net/browse/NAS-142566)).
+  After an upgrade from 26-BETA.2, the Apps service did not start on boot, and the workaround was to unset and reselect the apps pool. TrueNAS no longer passes the `middlewared` environment to init and shutdown scripts.
+
+* Fixes an orphaned `ix-apps` mount blocking the Apps pool from being unset ([NAS-142807](https://ixsystems.atlassian.net/browse/NAS-142807)).
+  Deleting an app could leave its dataset mounted, which blocked **Unset Pool** and restarting the Apps service. TrueNAS now sets `canmount=noauto` across the whole apps dataset tree.
+
+* Fixes the Apps list selecting a different app on its own ([NAS-144889](https://ixsystems.atlassian.net/browse/NAS-144889)).
+  With several apps running, the list unselected the app you chose and selected the first or second one. Your selection now stays.
+
+* Removes the **Force-remove iXVolumes** option from app deletion ([NAS-143052](https://ixsystems.atlassian.net/browse/NAS-143052)).
+  The `force_remove_ix_volumes` setting no longer had any effect and is removed from the `app.delete` API. The delete dialog no longer shows the checkbox. **Remove iXVolumes** works as before.
+
+* Makes container networking explicit ([NAS-144922](https://ixsystems.atlassian.net/browse/NAS-144922), [NAS-144247](https://ixsystems.atlassian.net/browse/NAS-144247)).
+  Previously a container without a NIC device received a hidden NIC with a new random MAC address on every start, so its DHCP address changed after each restart. A container now needs a NIC device to have a network, and the UI helps you add one.
+
+* Fixes the VM SPICE console stopping keyboard and mouse input after 60 seconds idle ([NAS-143369](https://ixsystems.atlassian.net/browse/NAS-143369)).
+  nginx closed the `inputs` and `cursor` channels of an idle console while the picture kept updating. The console now keeps accepting input.
+
+* Shows **Session Timeout** on the **Access** card and links it to **Preferences** ([NAS-144381](https://ixsystems.atlassian.net/browse/NAS-144381)).
+  The **Access Settings** dialog had no place to enter the number of seconds. **Session Timeout** now appears on the **Access** card with a link to **Preferences**.
+
+* Improves the TrueNAS Connect alert wording ([NAS-144092](https://ixsystems.atlassian.net/browse/NAS-144092)).
+  The alert said `TrueNAS Connect has been disabled from TrueNAS Connect`, which was confusing. The message now says that this system was disabled.
+
+* Updates the **Web Interface HTTP -> HTTPS Redirect** tooltip to state that subdomains are also redirected ([NAS-144196](https://ixsystems.atlassian.net/browse/NAS-144196)).
+  TrueNAS sends the HSTS header with `includeSubDomains`, so any subdomain also redirects to HTTPS. Do not host HTTP-only devices, such as an IPMI interface, under a TrueNAS subdomain.
+
+* Adds the missing firmware for Realtek RTL8127A network adapters ([NAS-144251](https://ixsystems.atlassian.net/browse/NAS-144251)).
+  The `r8169` driver includes support for the RTL8127A, but the `rtl8127a-1.fw` firmware file was missing from the system. TrueNAS now pulls firmware packages from Debian trixie-backports, which include the file.
+
+* Fixes drive temperature reading errors in the `drivetemp` kernel driver ([NAS-142826](https://ixsystems.atlassian.net/browse/NAS-142826)).
+  The SCSI log sense path mishandled errors and parsing, which could return bad temperature values. Drive temperatures now read correctly.
+
+* Fixes the Dashboard console being blank in additional web interface sessions ([NAS-142893](https://ixsystems.atlassian.net/browse/NAS-142893)).
+  The console showed messages in the first session and stayed blank in any other session open at the same time. All sessions now show console messages.
+
+* Fixes the two-factor authentication QR code showing iXsystems instead of TrueNAS ([NAS-143511](https://ixsystems.atlassian.net/browse/NAS-143511)).
+  The QR code listed the issuer as `iXsystems`, so authenticator apps showed the old logo. The issuer is now TrueNAS.
+
+* Fixes container MTU, web shell home directory, and migration reports ([NAS-144238](https://ixsystems.atlassian.net/browse/NAS-144238), [NAS-144864](https://ixsystems.atlassian.net/browse/NAS-144864), [NAS-143385](https://ixsystems.atlassian.net/browse/NAS-143385)).
+  The host-side network link now copies the bridge MTU, so jumbo frames work in containers. The container web shell now uses the container user home directory, and only host web shells use the TrueNAS user home directory. TrueNAS now raises an alert when Incus VM-type instances were not migrated.
+
+* Updates the HTTP Strict Transport Security (HSTS) header ([NAS-144033](https://ixsystems.atlassian.net/browse/NAS-144033)).
+  The `max-age` value is now 31536000 seconds (one year), which meets both STIG and OMB requirements, and `preload` is removed because it is not required by any security standard and is hard to undo. `includeSubDomains` stays.
+
+* Adds Webshare MCP server options ([NAS-142270](https://ixsystems.atlassian.net/browse/NAS-142270)).
+  `webshare.update` accepts `mcp_enabled`, `mcp_allowed_groups`, and `mcp_allow_write`. Every MCP group must also be a Webshare login group, and enabling MCP without a group is rejected.
+
+* Fixes bridge creation failing silently when a member cannot be added ([NAS-143293](https://ixsystems.atlassian.net/browse/NAS-143293)).
+  A NIC that a VM or container uses directly in MACVLAN mode cannot also be a bridge member. TrueNAS used to log the failure and report success, which could cut the network until the change rolled back. The change now fails with an error and rolls back, the bridge member list no longer offers those NICs, and validation rejects them.
+
+* Fixes several web interface display issues ([NAS-144241](https://ixsystems.atlassian.net/browse/NAS-144241), [NAS-142236](https://ixsystems.atlassian.net/browse/NAS-142236), [NAS-144321](https://ixsystems.atlassian.net/browse/NAS-144321)).
+  The WebShare login username field turned white and unreadable in dark mode when a password manager filled it, tooltips blocked the storage tier controls, and the **Datasets** tree was too wide compared with the **Details** panel.
+
+<a href="#full-changelog" target="_blank">Click here</a> to see the full 27 changelog or visit the <a href="https://ixsystems.atlassian.net/issues?filter=14775" target="_blank">TrueNAS 27.0.0 Changelog</a> in Jira.
+
+{{< expand "27-RC.1 Notable Changes" "v" >}}
 
 {{< hint type=warning title="Early Release Software" >}}
 Early releases are intended for testing and feedback purposes.
@@ -68,8 +244,8 @@ The TrueNAS team is pleased to release TrueNAS 27-RC.1!
   Each bucket is a ZFS dataset, so object data gets the same snapshots, quotas, replication, and data integrity as other data, and is managed from the same web interface.
   27-RC.1 covers the core S3 API, including multipart uploads, object tagging, bucket and object ACLs, versioning, and immutability.
   Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
-  Early Access means TrueNAS wants your feedback: try it with your applications and report what works and what doesn't on the [forums](https://forums.truenas.com/).
-  See [Configuring S3 Object Storage](https://www.truenas.com/docs/scale/27/shares/s3/configurings3) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set) for more information.
+  Early Access means TrueNAS wants your feedback: try it with your applications and report what works and what does not on the [forums](https://forums.truenas.com/).
+  See [Configuring S3 Object Storage](https://www.truenas.com/docs/scale/27/shares/s3objectstorage/configurings3objectstorage/) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set) for more information.
 
 * Fixes the web interface staying unavailable after an upgrade on systems with many RSA-4096 certificates ([NAS-143641](https://ixsystems.atlassian.net/browse/NAS-143641)).
   On systems with many RSA-4096 certificates, middleware could take about a minute to regenerate `/etc/nginx/nginx.conf` after an upgrade, and nginx failed to start because the file did not exist yet. The web interface now stays available while the configuration regenerates.
@@ -159,7 +335,7 @@ The TrueNAS team is pleased to release TrueNAS 27-RC.1!
   Generating rclone configuration files by hand could produce an invalid INI file when a setting contained special characters. Configuration files are now generated with `configparser`, which escapes special characters correctly.
 
 * Fixes the dashboard network throughput graph showing data from only one interface in a bond ([NAS-142731](https://ixsystems.atlassian.net/browse/NAS-142731)).
-  The network throughput graph on the dashboard displayed traffic for only one member of a bonded interface instead of the combined total, so it never showed the bond's actual maximum speed. The graph now reflects throughput for all interfaces in the bond.
+  The network throughput graph on the dashboard displayed traffic for only one member of a bonded interface instead of the combined total, so it never showed the actual maximum speed for the bond. The graph now reflects throughput for all interfaces in the bond.
 
 * Fixes an app keeping an invalid NVIDIA GPU UUID after the GPU is replaced ([NAS-142006](https://ixsystems.atlassian.net/browse/NAS-142006)).
   After replacing a NVIDIA GPU in the system, an existing app could keep referencing the old GPU UUID instead of the new one, even though the system correctly reported the new GPU. Apps now pick up the replacement GPU UUID correctly.
@@ -190,6 +366,8 @@ The TrueNAS team is pleased to release TrueNAS 27-RC.1!
 
 <a href="#full-changelog" target="_blank">Click here</a> to see the full 27 changelog or visit the <a href="https://ixsystems.atlassian.net/issues?filter=14697" target="_blank">TrueNAS 27-RC.1 Changelog</a> in Jira.
 
+{{< /expand >}}
+
 {{< trademark-notice s3="true" >}}
 
   </div>
@@ -207,18 +385,13 @@ These are ongoing issues that can affect multiple versions in the 27 series.
   The tasks run normally and appear as expected on the **Data Protection** screen; only the dashboard card omits them.
   Other task types, such as Replication and Cloud Sync, appear on the card as expected.
 * Upgrading to TrueNAS 27 can disrupt two-factor authentication (2FA) for any account with a stored token interval other than 30 or 60 seconds. TrueNAS 27 supports only these two intervals and clears the stored 2FA secret for any affected account during the upgrade. A non-standard interval can come from the API, or from the global 2FA interval setting in TrueNAS releases before 24.04, which applied a single interval to every 2FA account on the system and persists across upgrades. The current web interface always uses a 30-second interval. See [Two-Factor Authentication](#two-factor-authentication) for who is affected and how to restore access.
+* On TrueNAS Enterprise HA systems with SMB **Stateful Failover** enabled, macOS clients that connected through Finder (Cmd+K) can show "The operation can't be completed because an unexpected error occurred (error code 100060)" during a failover. Finder mounts are soft mounts that time out in about 12 seconds, which is shorter than a typical failover. Retry the operation after the failover completes. See [Enabling SMB Stateful Failover]({{< ref "/Shares/SMB/AddManageSMBShares.md#enabling-smb-stateful-failover" >}}).
+* Single-node systems joined to FreeIPA can need a reboot after upgrading before Kerberos-dependent services work ([NAS-145678](https://ixsystems.atlassian.net/browse/NAS-145678)).
+  After an upgrade, a single-node TrueNAS system joined to FreeIPA can have Kerberos-dependent services, such as SMB, unavailable until the system is rebooted.
+  Changes to the FreeIPA configuration can also leave the `winbindd` service stale until it restarts.
+  If you use FreeIPA, reboot the system after upgrading. A fix is in progress for a future release.
 
-* TrueSearch indexing runs as a background task with no progress indicator ([NAS-144243](https://ixsystems.atlassian.net/browse/NAS-144243)).
-  After you enable TrueSearch for WebShare or **Enable Search (Spotlight)** for SMB, TrueNAS indexes the shares in the background without showing a job or progress.
-  Indexing can use significant CPU and disk I/O while it runs, and searches can be very slow or time out until indexing finishes.
-  Searches return results during indexing, and performance returns to normal after indexing completes. The time this takes depends on the number of files.
-  For best performance, always keep the TrueSearch index on SSD-backed storage.
-* TrueNAS 27-RC.1 can show critical license alerts on systems with a TrueNAS Connect license ([NAS-144046](https://ixsystems.atlassian.net/browse/NAS-144046)).
-  Systems that use a license from TrueNAS Connect can show two critical alerts: `System serial does not match license.` and `TrueNAS is running on unsupported hardware.`
-  The license is valid and these alerts are expected, so you can ignore them.
-  The following TrueNAS release removes the alerts.
-
-<a href="https://ixsystems.atlassian.net/issues/?filter=14698" target="_blank">See the latest status on Jira</a> for public issues discovered in TrueNAS 27 that are being resolved in a future TrueNAS release.
+<a href="https://ixsystems.atlassian.net/issues/?filter=14776" target="_blank">See the latest status on Jira</a> for public issues discovered in TrueNAS 27 that are being resolved in a future TrueNAS release.
 
 See the [Release Notes](https://forums.truenas.com/c/release-notes/13) section of the TrueNAS forum for ongoing updates about known issues, investigations, and statistics about TrueNAS releases.
 
@@ -251,7 +424,7 @@ For additional resources, see the [Feature Deprecations]({{< ref "Deprecations" 
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '27.0.0-rc.1');
+    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '27.0.0');
 });
 </script>
 
@@ -268,11 +441,12 @@ initializeChangelogTableForTabs('27');
 <div style="display: none;" id="tab-content-source">
   <div data-tab-id="upgrade-prep" data-tab-label="Preparing to Upgrade">
 
-{{< include file="/static/includes/EarlyReleaseWarning.md" >}}
-
 {{< include file="/static/includes/UpgradeNotesBoilerplate.md" >}}
 
 * The TrueNAS REST API is removed in TrueNAS 27. Systems still using the REST API must migrate to the JSON-RPC 2.0 WebSocket API before upgrading. See [API Changes](#api-changes) for migration guidance and details about API authentication improvements in TrueNAS 27.
+* TrueNAS 27 supports only 30 and 60 second two-factor authentication (2FA) token intervals. Upgrading from 25.10 clears the stored 2FA secret for any account with a different interval, and that account has no working 2FA until the user sets it up again. Renew the 2FA secret for affected accounts before upgrading. See [Two-Factor Authentication](#two-factor-authentication).
+* Legacy virtual machines created from the **Instances** screen, still shown on the **Containers** screen in TrueNAS 25.10, are not migrated to TrueNAS 27. The VM disk stays on the pool, but you must re-create the VM and reattach the disk. Record each VM configuration and take a snapshot before upgrading. Containers migrate automatically at the first boot after upgrading, except on HA-capable TrueNAS Enterprise systems. See [Containers and Virtual Machines](#containers-virtual-machines).
+* TrueNAS Enterprise HA systems get SMB stateful failover in TrueNAS 27. Updating from an earlier release to TrueNAS 27 does not preserve SMB sessions during the failovers that occur in the update, so SMB clients can experience a brief disruption. Updates from TrueNAS 27 onward preserve SMB sessions, and you do not need to disable **Stateful Failover** before updating. See [Enabling SMB Stateful Failover]({{< ref "/Shares/SMB/AddManageSMBShares.md#enabling-smb-stateful-failover" >}}).
 
 {{< include file="/static/includes/AppsUnversionedAdmonition.md" >}}
 
@@ -295,7 +469,7 @@ Click **API Docs** to view API documentation.
 
 TrueNAS 27 introduces `auth.login_ex` as a unified WebSocket API authentication method that supports password (`PASSWORD_PLAIN`), API key (`API_KEY_PLAIN`), OTP token (`OTP_TOKEN`), and the new SCRAM-SHA-512 (`SCRAM`) mechanism. SCRAM provides mutual authentication between client and server without transmitting raw key material.
 
-The legacy `auth.login` and `auth.login_with_api_key` methods are deprecated and scheduled for removal in TrueNAS 27. Their functionality is fully replaced by `auth.login_ex`, which continues to support `API_KEY_PLAIN` and the other non-SCRAM mechanisms beyond TrueNAS 27. SCRAM is the recommended choice for new clients that can adopt it.
+The legacy `auth.login` and `auth.login_with_api_key` methods are deprecated and scheduled for removal in TrueNAS 28. Their functionality is fully replaced by `auth.login_ex`, which continues to support `API_KEY_PLAIN` and the other non-SCRAM mechanisms beyond TrueNAS 28. SCRAM is the recommended choice for new clients that can adopt it.
 
 See the [SCRAM Authentication primer](https://github.com/truenas/middleware/blob/stable/27/docs/source/accounts/scram_authentication.rst) for guidance on implementing SCRAM in custom API clients and migrating pre-TrueNAS 26 API keys to the optimized precomputed format.
 
@@ -345,7 +519,7 @@ TrueNAS 27 adds the following container improvements:
 - **Enterprise HA support** — Containers can now fail over between HA controllers ([NAS-138309](https://ixsystems.atlassian.net/browse/NAS-138309)).
   HA container failover requires a **static IP configuration**. Containers using DHCP do not fail over.
 - **GPU passthrough** — NVIDIA and other supported GPU devices can now be assigned to LXC containers from the container configuration screen ([NAS-138569](https://ixsystems.atlassian.net/browse/NAS-138569), [NAS-138570](https://ixsystems.atlassian.net/browse/NAS-138570), [NAS-138700](https://ixsystems.atlassian.net/browse/NAS-138700)).
-- **USB and PCIe passthrough fixes** — A regression that prevented USB and PCIe device passthrough to containers and VMs is resolved in 26-BETA.1 ([NAS-139045](https://ixsystems.atlassian.net/browse/NAS-139045), [NAS-139356](https://ixsystems.atlassian.net/browse/NAS-139356)).
+- **USB and PCIe passthrough fixes** — A regression that prevented USB and PCIe device passthrough to containers and VMs is resolved in 27.0.0 ([NAS-139045](https://ixsystems.atlassian.net/browse/NAS-139045), [NAS-139356](https://ixsystems.atlassian.net/browse/NAS-139356)).
 
 See [Containers]({{< ref "/Containers/ManagingContainers.md" >}}) for configuration details.
 
@@ -384,8 +558,6 @@ See [Drive Health Management]({{< ref "/Storage/Disks/DriveHealthManagement.md" 
   <div data-tab-id="upgrade-paths" data-tab-label="Upgrade Paths">
 
 ### Upgrade Paths
-
-{{< include file="/static/includes/EarlyReleaseWarning.md" >}}
 
 {{< include file="/static/includes/27UpgradeMethods.md" >}}
 
@@ -434,7 +606,6 @@ Click the component version number to see release notes for that component.
 \*TrueNAS (25.10 and later) includes the [NVIDIA open GPU kernel module drivers](https://github.com/NVIDIA/open-gpu-kernel-modules).
   These drivers work with Turing and later GPUs.
   Earlier architectures (Pascal, Maxwell, Volta) are not compatible.
-  See [NVIDIA GPU Support](#nvidia-gpu-support) for more information.
   </div>
 
   <div data-tab-id="zfs-feature-flags" data-tab-label="ZFS Feature Flags">
@@ -442,7 +613,7 @@ Click the component version number to see release notes for that component.
 ### OpenZFS Feature Flags
 
 TrueNAS integrates many features provided by the upstream [OpenZFS project](https://openzfs.org/wiki/Main_Page).
-Any new feature flags introduced since the previous OpenZFS version that was integrated into TrueNAS (OpenZFS 2.3.3) are listed below:
+Any new feature flags introduced since the previous OpenZFS version that was integrated into TrueNAS (OpenZFS 2.3.9) are listed below:
 
 {{< truetable class="tn-blue" >}}
 | Feature Flag | GUID | Notes |
