@@ -245,7 +245,7 @@ The TrueNAS team is pleased to release TrueNAS 27-RC.1!
   27-RC.1 covers the core S3 API, including multipart uploads, object tagging, bucket and object ACLs, versioning, and immutability.
   Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
   Early Access means TrueNAS wants your feedback: try it with your applications and report what works and what doesn't on the [forums](https://forums.truenas.com/).
-  See [Configuring S3 Object Storage](https://www.truenas.com/docs/scale/27/shares/s3/configurings3) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set) for more information.
+  See [Configuring S3 Object Storage](https://www.truenas.com/docs/scale/27/shares/s3objectstorage/configurings3objectstorage/) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set) for more information.
 
 * Fixes the web interface staying unavailable after an upgrade on systems with many RSA-4096 certificates ([NAS-143641](https://ixsystems.atlassian.net/browse/NAS-143641)).
   On systems with many RSA-4096 certificates, middleware could take about a minute to regenerate `/etc/nginx/nginx.conf` after an upgrade, and nginx failed to start because the file did not exist yet. The web interface now stays available while the configuration regenerates.
