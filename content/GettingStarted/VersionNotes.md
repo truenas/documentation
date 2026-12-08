@@ -48,27 +48,27 @@ The TrueNAS team is pleased to release TrueNAS 27.0.0!
 
 **New Features:**
 
-* **Annual Release Cadence**: TrueNAS 27 introduces an annual release cadence with simplified version numbering, such as "27.0", replacing fish-themed code names.
-* **WebShare with TrueSearch**: Browser-based file access with search by filename or file type. TrueSearch also powers Spotlight search on SMB shares.
-* **TrueNAS Object Storage (Early Access)**: Native S3-API object storage where each bucket is a ZFS dataset, managed from the web interface. Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
-* **Containers**: Fully supported, with GPU passthrough. TrueNAS Enterprise systems with High Availability (HA) also get container failover between controllers (static IP required). Containers migrate automatically when updating from 25.10. See [Containers and Virtual Machines](#containers-virtual-machines).
-* **SMB**: Spotlight search for macOS clients. TrueNAS Enterprise HA systems also get stateful failover.
-* **Fusion Pools and Storage Tiering (Enterprise)**: TrueNAS Enterprise systems can move data between the flash and HDD tiers of a fusion pool without disrupting clients.
-* **Storage**: Dedicated spares on dRAID pools and spare activation for special and dedup vdevs.
-* **Networking and Fibre Channel**: Configurable Forward Error Correction (FEC) mode on network interfaces, and Fibre Channel Multi-Path I/O (Enterprise).
-* **API Authentication**: SCRAM-SHA-512 mutual authentication for API keys through `auth.login_ex`. See [API Changes](#api-changes).
-* **MCP Server for WebShare (Early Access)**: A Model Context Protocol (MCP) server that lets AI tools like ChatGPT and Claude search, browse, and read the files a user already has rights to on TrueNAS, so AI tools can answer questions from your own data. It runs on your TrueNAS system after an administrator turns it on in the WebShare service settings and chooses which groups can use it. The Data MCP arrives as Early Access in 27.0 and matures in later releases.
+* **Annual Release Cadence** - TrueNAS 27 introduces an annual release cadence with simplified version numbering, such as 27.0, replacing fish-themed code names.
+* **WebShare with TrueSearch** - Browser-based file access with search by file name or file type. TrueSearch also powers Spotlight search on SMB shares.
+* **TrueNAS Object Storage (Early Access)** - Native S3-API object storage where each bucket is a ZFS dataset, managed from the web interface. Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
+* **Containers** - Fully supported, with GPU passthrough. TrueNAS Enterprise systems with High Availability (HA) also get container failover between controllers (static IP required). Containers migrate automatically when updating from 25.10. See [Containers and Virtual Machines](#containers-virtual-machines).
+* **SMB** - Spotlight search for macOS clients. TrueNAS Enterprise HA systems also get stateful failover.
+* **Fusion Pools and Storage Tiering (Enterprise)** - TrueNAS Enterprise systems can move data between the flash and HDD tiers of a fusion pool without disrupting clients.
+* **Storage** - Dedicated spares on dRAID pools and spare activation for special and dedup vdevs.
+* **Networking and Fibre Channel** - Configurable Forward Error Correction (FEC) mode on network interfaces, and Fibre Channel Multi-Path I/O (Enterprise).
+* **API Authentication** - SCRAM-SHA-512 mutual authentication for API keys through `auth.login_ex`. See [API Changes](#api-changes).
+* **MCP Server for WebShare (Early Access)** - A Model Context Protocol (MCP) server that lets AI tools like ChatGPT and Claude search, browse, and read the files a user already has rights to on TrueNAS, so AI tools can answer questions from your own data. It runs on your TrueNAS system after an administrator turns it on in the WebShare service settings and chooses which groups can use it. The Data MCP arrives as Early Access in 27.0 and matures in later releases.
 
 **Performance and Stability:**
 
-* **OpenZFS 2.4**: Hybrid pool support, physical block rewriting, default user, group, and project quotas, and scrubs limited to a set time window. See [OpenZFS Feature Flags](#zfs-feature-flags).
-* **Linux Kernel 6.18**: See [Software Component Versions](#software-component-versions).
-* **Samba 4.24**: See the [Samba 4.24.4 Release Notes](https://www.samba.org/samba/history/samba-4.24.4.html).
-* **NVIDIA Driver**: The 580 Long Term Support Branch, supported through August 2028.
-* **SMB**: Faster directory listings for macOS clients, faster dataset creation with the SMB, Multiprotocol, and Apps presets, and SMB3 unix extensions on Multi-Protocol shares.
-* **High Availability (Enterprise)**: Faster failover, better resilience to brief interconnect interruptions, and a fix for a VRRP IPv6 issue that could let both HA controllers become MASTER.
-* **iSCSI and Fibre Channel**: Fixed several target driver crashes. Fibre Channel is available on TrueNAS Enterprise systems.
-* **Reliability fixes**: Resolved an NFS kernel panic during client reconnects and a web interface outage after upgrade on systems with many RSA-4096 certificates.
+* **OpenZFS 2.4** - Hybrid pool support, physical block rewriting, default user, group, and project quotas, and scrubs limited to a set time window. See [OpenZFS Feature Flags](#zfs-feature-flags).
+* **Linux Kernel 6.18** - See [Software Component Versions](#software-component-versions).
+* **Samba 4.24** - See the [Samba 4.24.4 Release Notes](https://www.samba.org/samba/history/samba-4.24.4.html).
+* **NVIDIA Driver** - The 580 Long Term Support branch, supported through August 2028.
+* **SMB** - Faster directory listings for macOS clients, faster dataset creation with the SMB, multiprotocol, and apps presets, and SMB3 unix extensions on multi-protocol shares.
+* **High Availability (Enterprise)** - Faster failover, better resilience to brief interconnect interruptions, and a fix for a VRRP IPv6 issue that could let both HA controllers become MASTER.
+* **iSCSI and Fibre Channel** - Fixed several target driver crashes. Fibre Channel is available on TrueNAS Enterprise systems.
+* **Reliability fixes** - Resolved an NFS kernel panic during client reconnects and a web interface outage after upgrade on systems with many RSA-4096 certificates.
 
 **UI/UX Improvements:**
 
@@ -244,7 +244,7 @@ The TrueNAS team is pleased to release TrueNAS 27-RC.1!
   Each bucket is a ZFS dataset, so object data gets the same snapshots, quotas, replication, and data integrity as other data, and is managed from the same web interface.
   27-RC.1 covers the core S3 API, including multipart uploads, object tagging, bucket and object ACLs, versioning, and immutability.
   Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
-  Early Access means TrueNAS wants your feedback: try it with your applications and report what works and what doesn't on the [forums](https://forums.truenas.com/).
+  Early Access means TrueNAS wants your feedback: try it with your applications and report what works and what does not on the [forums](https://forums.truenas.com/).
   See [Configuring S3 Object Storage](https://www.truenas.com/docs/scale/27/shares/s3/configurings3) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set) for more information.
 
 * Fixes the web interface staying unavailable after an upgrade on systems with many RSA-4096 certificates ([NAS-143641](https://ixsystems.atlassian.net/browse/NAS-143641)).
@@ -335,7 +335,7 @@ The TrueNAS team is pleased to release TrueNAS 27-RC.1!
   Generating rclone configuration files by hand could produce an invalid INI file when a setting contained special characters. Configuration files are now generated with `configparser`, which escapes special characters correctly.
 
 * Fixes the dashboard network throughput graph showing data from only one interface in a bond ([NAS-142731](https://ixsystems.atlassian.net/browse/NAS-142731)).
-  The network throughput graph on the dashboard displayed traffic for only one member of a bonded interface instead of the combined total, so it never showed the bond's actual maximum speed. The graph now reflects throughput for all interfaces in the bond.
+  The network throughput graph on the dashboard displayed traffic for only one member of a bonded interface instead of the combined total, so it never showed the actual maximum speed for the bond. The graph now reflects throughput for all interfaces in the bond.
 
 * Fixes an app keeping an invalid NVIDIA GPU UUID after the GPU is replaced ([NAS-142006](https://ixsystems.atlassian.net/browse/NAS-142006)).
   After replacing a NVIDIA GPU in the system, an existing app could keep referencing the old GPU UUID instead of the new one, even though the system correctly reported the new GPU. Apps now pick up the replacement GPU UUID correctly.
