@@ -228,7 +228,7 @@ Backup applications such as Veeam Backup & Replication use object lock to protec
 A bucket with object lock is the immutable backup target for the application.
 
 Object lock requires a system license that includes S3 versioning.
-Confirm the license before you plan the backup repository, because object lock requires versioning, which is a licensed feature.
+Confirm the license before you plan the backup repository.
 
 {{< hint type=warning >}}
 Object lock is permanent.
