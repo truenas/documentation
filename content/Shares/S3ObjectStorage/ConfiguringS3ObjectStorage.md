@@ -62,7 +62,7 @@ Review the settings before you add buckets, and change them if clients must conn
 
    Repeat for each IP address and port the service needs.
 
-3. (Optional) If any listen address uses TLS, select a certificate from the **Certificate** dropdown list, or keep **Use UI certificate**.
+3. (Optional) Select a certificate from the **Certificate** dropdown list, or keep **Use UI certificate** if any listen address uses TLS.
 
 4. (Optional) Enter a **Region** if clients require a specific region name, for example *us-east-1*.
    Leave empty to accept any region a client uses.
@@ -121,7 +121,7 @@ To serve an existing dataset instead, see [Serving an Existing Dataset Read-Only
    The **Add S3 Bucket** screen opens.
 
 2. Enter a **Name** for the bucket.
-   Use 3 to 63 lowercase letters, numbers, periods, and hyphens, starting and ending with a letter or number.
+   Use three to 63 lowercase letters, numbers, periods, and hyphens, starting and ending with a letter or number.
 
 3. Browse to and select the **Parent Dataset**.
    The hint below the field shows the path of the new bucket dataset.
@@ -191,7 +191,7 @@ To allow a client to create and delete buckets, configure three settings:
 
 * A managed root dataset on the S3 service, where TrueNAS creates the dataset for each client-created bucket
 * Membership in the built-in *truenas_sharing_administrators* group, which gives the **Sharing Administrator** role, for the account that owns the access key
-* **Manage Buckets** on the access key the client uses
+* A managed bucket on the access key the client uses
 
 1. Go to **Shares**, click the <span class="material-icons">more_vert</span> icon on the **Object Storage (S3) Buckets** card, and then select **Config Service**.
 
@@ -218,7 +218,7 @@ The new bucket shows on the **Object Storage (S3) Buckets** card.
 When the client deletes a bucket, TrueNAS keeps the bucket dataset and its objects.
 To remove the data, delete the bucket dataset on the **Datasets** screen.
 
-**Manage Buckets** only applies to the access key you select.
+the **Managed Buckets** only applies to the access key you select.
 Other access keys that belong to the same account cannot create or delete buckets unless you also select **Manage Buckets** for them.
 
 ## Setting Up an Immutable Backup Target
@@ -282,7 +282,7 @@ Deleting the bucket dataset requires dataset delete rights, which the **Sharing 
    e. Click **Save**.
 
    After you save the bucket, the **Edit S3 Bucket** screen shows **Enable Object Lock** as selected and inactive, and **Versioning** stays **Enabled**.
-   Object lock is not available with the **Multiprotocol** permissions model.
+   Object lock is not available with the **Multiprotocol** set as the permissions model.
 
 5. Add the bucket to the backup application as an S3-compatible repository with immutability turned on.
 
@@ -407,8 +407,8 @@ Versioning and object lock only change in one direction:
 
 You can create an SMB or NFS share that gives read-only access to bucket objects.
 A bucket with object lock cannot be shared over SMB, NFS, or WebShare.
-Set the bucket **Permissions Model** to **Multiprotocol** so the S3 service enforces the filesystem ACL.
-**Multiprotocol** can make permissions management more complex and can reduce S3 performance.
+Set the bucket **Permissions Model** to **Multiprotocol** so the S3 service enforces the file system ACL.
+The **Multiprotocol** option can make permissions management more complex and can reduce S3 performance.
 
 When you add the share:
 
