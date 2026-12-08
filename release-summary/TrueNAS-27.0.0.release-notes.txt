@@ -13,13 +13,15 @@ TrueNAS 27.0.0 is the first stable release of TrueNAS 27, which was renamed from
 - **Improvements:** Linux kernel 6.18.65, OpenZFS 2.4.4, Samba 4.24, NVIDIA 580 Long Term Support Branch driver, Fibre Channel Multi-Path I/O (Enterprise), configurable network interface Forward Error Correction (FEC) mode, and hardware disk encryption (SED) details in the UI.
 - **Critical Bug Fixes:** Resolved Time Machine shares creating datasets on the boot pool, NVMe over TCP rejecting large transfers, new logins failing with `PAM_SESSION_ERR`, TrueNAS Connect certificates not renewing, a spare added to an existing pool being too small to replace a data disk, a ZFS kernel panic, and outbound SMTP not verifying server TLS certificates.
 
-=== **Key Known Issues:** Updating from 25.10.X disrupts two-factor authentication for accounts with a token interval other than 30 or 60 seconds. The Backup Tasks dashboard card does not display TrueCloud Backup or Periodic Snapshot tasks. ===
+=== **Key Known Issues:** Updating from 25.10.X disrupts two-factor authentication for accounts with a token interval other than 30 or 60 seconds. The Backup Tasks dashboard card does not display TrueCloud Backup or Periodic Snapshot tasks. Intel Arc GPUs can fail to initialize after updating to 27.0.0 because GPU firmware is missing. ===
 
 **Pre-Update Actions (updating from 25.10.X):**
   - Verify two-factor authentication accounts use a 30 or 60 second token interval.
   - Migrate REST API integrations to the [WebSocket API](https://api.truenas.com/).
   - Record the configuration and disk location of each legacy virtual machine before upgrading.
+  - Check whether the system uses an Intel Arc GPU. Intel Arc GPUs can fail to initialize after updating to 27.0.0, and apps that use the GPU stop working ([NAS-145691](https://ixsystems.atlassian.net/browse/NAS-145691)). Consider delaying the update until a fix is available.
 
-**Pre-Update Actions (updating from 27.0.0-RC.1):** None required.
+**Pre-Update Actions (updating from 27.0.0-RC.1):**
+  - Check whether the system uses an Intel Arc GPU. Intel Arc GPUs can fail to initialize after updating to 27.0.0, and apps that use the GPU stop working ([NAS-145691](https://ixsystems.atlassian.net/browse/NAS-145691)). Consider delaying the update until a fix is available.
 
 **[Version Recommendations](https://www.truenas.com/software-status/)** | **[Full Release Notes](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#27.0.0)** | **[Known Issues](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#known-issues)** | **[Enterprise Support](https://support.truenas.com/)** | **[Forums](https://forums.truenas.com/)**
