@@ -31,7 +31,7 @@ Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS E
 
 The TrueNAS Object Interface is an Early Access feature.
 Try it with your applications and share what works and what doesn't on the [forums](https://forums.truenas.com/).
-See [Configuring S3 Object Storage](https://www.truenas.com/docs/scale/27/shares/s3/configurings3) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set).
+See [Configuring TrueNAS Object Storage](https://www.truenas.com/docs/scale/27/shares/s3objectstorage/configurings3objectstorage/) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set).
 
 {{< trademark-notice s3="true" >}}
 

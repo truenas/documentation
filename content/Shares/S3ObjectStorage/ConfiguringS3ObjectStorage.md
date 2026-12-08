@@ -4,6 +4,7 @@ description: "Provides instructions to configure TrueNAS Object Storage, includi
 weight: 10
 aliases:
  - /shares/configurings3/
+ - /shares/s3/configurings3/
 tags:
 - s3
 - object storage
@@ -12,7 +13,7 @@ doctype: tutorial
 ---
 
 TrueNAS Object Storage lets S3 clients, such as backup applications, store and retrieve data in buckets on the TrueNAS system.
-Setting up S3 object storage involves these tasks:
+Setting up TrueNAS Object Storage involves these tasks:
 
 1. [Configure the S3 service](#configuring-the-s3-service).
 2. [Create an S3 access key](#creating-an-s3-access-key) for each client.
@@ -26,7 +27,7 @@ To bring back a deleted bucket, see [Recovering a Bucket](#recovering-a-bucket).
 
 ## Before You Begin
 
-Before you configure S3 object storage:
+Before you configure TrueNAS Object Storage:
 
 * Create or select a parent dataset for each bucket, for example *tank/s3*.
   TrueNAS creates a new child dataset under it for the bucket.
@@ -323,7 +324,7 @@ The governance bypass does not apply to a legal hold.
 ### Who Can Place and Remove a Legal Hold
 
 * The bucket owner and any user with a read and write grant on the bucket can place or remove a legal hold.
-  Placing or removing a hold requires the **PutObjectLegalHold** permission.
+  Placing or removing a hold requires the *PutObjectLegalHold* permission.
 * A client can also set a legal hold when it uploads an object, using the object lock headers.
   This requires both the *PutObject* and *PutObjectLegalHold* permissions.
 
