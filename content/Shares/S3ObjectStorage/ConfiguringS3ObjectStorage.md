@@ -324,9 +324,9 @@ The governance bypass does not apply to a legal hold.
 ### Who Can Place and Remove a Legal Hold
 
 * The bucket owner and any user with a read and write grant on the bucket can place or remove a legal hold.
-  Placing or removing a hold requires the *PutObjectLegalHold* permission.
+  Placing or removing a hold requires the `PutObjectLegalHold` permission.
 * A client can also set a legal hold when it uploads an object, using the object lock headers.
-  This requires both the *PutObject* and *PutObjectLegalHold* permissions.
+  This requires both the `PutObject` and `PutObjectLegalHold` permissions.
 
 TrueNAS records legal hold requests in the audit log for buckets with auditing enabled.
 
