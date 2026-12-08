@@ -144,7 +144,7 @@ Users can find additional help through the [TrueNAS Community Forums](https://ww
 <!-- Linkable Tab Box -->
 <div id="component-tabs-container"></div>
 
-<script src="{{< relurl "js/linkable-tabs.js?v=4.8" >}}"></script>
+<script src="{{< relurl "js/linkable-tabs.js?v=4.9" >}}"></script>
 <script src="{{< relurl "js/linkable-tabs-init.js" >}}"></script>
 <script src="{{< relurl "js/jump-to-button-fix.js" >}}"></script>
 <script>

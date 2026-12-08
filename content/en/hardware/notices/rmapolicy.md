@@ -7,4 +7,5 @@ aliases:
 related: false
 ---
 
-<meta http-equiv="Refresh" content="0; url='https://www.truenas.com/support/hardware-warranty-procedures/'" />
+<meta http-equiv="Refresh" content="0; url='https://www.truenas.com/support/enterprise/#hardware-warranty'" />
+
