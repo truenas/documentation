@@ -15,7 +15,7 @@ The screen shows a card for each type of share: SMB shares, NFS shares, iSCSI an
 
 Each card header shows the status of the share service as **Running** or **Stopped**.
 Click the card header to open the full screen for that share type.
-The **Object Storage (S3) Buckets** and **WebShare** cards also show an **Experimental** label.
+The **Object Storage (S3) Buckets** and **WebShare** cards also show an **Early Access** label.
 
 {{< truetable >}}
 | Card | Description |
@@ -24,7 +24,7 @@ The **Object Storage (S3) Buckets** and **WebShare** cards also show an **Experi
 | **UNIX (NFS) Shares** | Lists NFS shares on the system. See [NFS Shares Screens]({{< ref "NFSSharesScreens" >}}). |
 | **Block (iSCSI/FC) Share Targets** | Lists iSCSI and Fibre Channel share targets on the system. See [Block (iSCSI) Share Target Screens]({{< ref "iSCSISharesScreens" >}}). |
 | **NVMe-oF Subsystems** | Lists NVMe over Fabrics (NVMe-oF) subsystems on the system. See [NVMe-oF Share Screens]({{< ref "nvme-of-screens" >}}). |
-| **Object Storage (S3) Buckets** | Lists S3 object storage buckets on the system. See [S3 Buckets Screens]({{< ref "S3BucketsScreens" >}}). |
+| **Object Storage (S3) Buckets** | Lists S3 object storage buckets on the system. See [Object Storage Buckets Screens]({{< ref "S3BucketsScreens" >}}). |
 | **WebShare** | Lists WebShare shares on the system. See [WebShare Shares Screens]({{< ref "WebShareSharesScreens" >}}). |
 {{< /truetable >}}
 
