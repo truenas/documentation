@@ -91,6 +91,9 @@ The TrueNAS team is pleased to release TrueNAS 25.10.7!
 
 * Updates the Linux kernel to the latest 6.12 LTS release (v6.12.105).
 
+* Fixes an NFS server hang that could stop the server from expiring clients ([NAS-142112](https://ixsystems.atlassian.net/browse/NAS-142112)).
+  A leaked callback reference on an NFSv4 delegation could leave client teardown waiting forever. After this happened, no further NFSv4 client cleanup could complete, and the `rpc.nfsd` process could not be stopped without a system reboot. A brief network interruption on a client that held a write delegation was enough to trigger it. This release includes two upstream kernel fixes that prevent the leak.
+
 * Fixes a kernel panic in the NFS server that could occur when a client's dropped connection caused the same request to arrive twice ([NAS-142560](https://ixsystems.atlassian.net/browse/NAS-142560)).
   If an NFSv4.1 client lost its connection twice in quick succession, two copies of the same request could reach the server at the same time. Both were read from the session reply cache, but one thread could also modify that cached entry while the other read it, which caused a NULL pointer dereference and crashed the system. TrueNAS now leaves the cached reply untouched when replaying it.
 
@@ -145,7 +148,7 @@ The TrueNAS team is pleased to release TrueNAS 25.10.7!
 August 12, 2026
 
 The TrueNAS team is pleased to release TrueNAS 25.10.6!
-This release updates the Linux kernel and NVIDIA GPU driver to address security vulnerabilities and maintain driver support. It also fixes Fibre Channel crashes on Enterprise systems, an NFS server hang, false drive self-test alerts, deduplication table pruning errors, and directory services configuration changes.
+This release updates the Linux kernel and NVIDIA GPU driver to address security vulnerabilities and maintain driver support. It also fixes Fibre Channel crashes on Enterprise systems, false drive self-test alerts, deduplication table pruning errors, and directory services configuration changes.
 
 **Notable changes:**
 
@@ -157,9 +160,6 @@ This release updates the Linux kernel and NVIDIA GPU driver to address security 
 
 * Fixes crashes when Fibre Channel target mode starts or stops ([NAS-142014](https://ixsystems.atlassian.net/browse/NAS-142014), [NAS-142018](https://ixsystems.atlassian.net/browse/NAS-142018)).
   If the Fibre Channel target driver detached while the adapter still delivered traffic, an incoming login or abort request could reference memory that was already released and crash the system. TrueNAS now checks for this condition and drops or rejects the request instead. TrueNAS also reports an error and leaves target mode disabled when target registration fails, rather than enabling the port anyway.
-
-* Fixes an NFS server hang that could stop the server from expiring clients ([NAS-142112](https://ixsystems.atlassian.net/browse/NAS-142112)).
-  A leaked callback reference on an NFSv4 delegation could leave client teardown waiting forever. After this happened, no further NFSv4 client cleanup could complete, and the `rpc.nfsd` process could not be stopped without a system reboot. A brief network interruption on a client that held a write delegation was enough to trigger it. This release includes two upstream kernel fixes that prevent the leak.
 
 * Fixes false drive self-test failure alerts and errors when TrueNAS reads drive SMART data ([NAS-140652](https://ixsystems.atlassian.net/browse/NAS-140652), [NAS-141951](https://ixsystems.atlassian.net/browse/NAS-141951)).
   TrueNAS read the oldest NVMe self-test result instead of the newest, so some drives raised a "failed a SMART selftest" alert for a test that did not fail. A drive that returned a self-test entry without a status also produced a `KeyError` that filled `/var/log/middlewared.log` with errors and stopped the SMART alert check from completing. TrueNAS now handles both cases so self-test alerts reflect actual drive results.
