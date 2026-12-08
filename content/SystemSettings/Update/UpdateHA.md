@@ -39,8 +39,8 @@ We recommend saving a system debug before updating the system. The system config
 The system must be healthy and failover enabled before you start the update. The system should show an alert at the top of any screen, on the **Alerts** panel accessed from the top toolbar, and on the **Update** screen if there is a problem with the HA system or failover. If not healthy, TrueNAS does not show the option to update the system. Contact Support for more information on resolving issues with your TrueNAS system.
 
 {{< hint type=important title="Disable SMB Stateful Failover before updating" >}}
-If **Stateful Failover** is enabled in the SMB service configuration, TrueNAS blocks the update with an error.
-Go to **System > Services**, click <i class="material-icons" aria-hidden="true" title="Configure">edit</i> **Configure** on the **SMB** row, expand **Advanced Settings**, and disable **Stateful Failover**. Re-enable it after both controllers are updated.
+TrueNAS 27 and later keeps SMB sessions across the controller failovers that occur during an update when **Stateful Failover** is enabled, so you do not need to disable it before updating.
+Updating from a release before 27 to 27 does not preserve SMB sessions. SMB clients can experience a brief disruption during the update.
 See [Enabling SMB Stateful Failover]({{< ref "AddManageSMBShares#enabling-smb-stateful-failover" >}}) for details.
 {{< /hint >}}
 
@@ -82,8 +82,6 @@ To update your Enterprise (HA) system to the latest TrueNAS release, log into th
    When the update completes the previously active controller comes back online as the standby controller.
    
 Log in to the UI (as described in the section below). Both controllers are now on the new version.
-
-Remember to enable SMB stateful failover if your system has this feature and you disabled it before the update.
 
 ### Signing In after Failover
 
