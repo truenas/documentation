@@ -386,6 +386,10 @@ These are ongoing issues that can affect multiple versions in the 27 series.
   Other task types, such as Replication and Cloud Sync, appear on the card as expected.
 * Upgrading to TrueNAS 27 can disrupt two-factor authentication (2FA) for any account with a stored token interval other than 30 or 60 seconds. TrueNAS 27 supports only these two intervals and clears the stored 2FA secret for any affected account during the upgrade. A non-standard interval can come from the API, or from the global 2FA interval setting in TrueNAS releases before 24.04, which applied a single interval to every 2FA account on the system and persists across upgrades. The current web interface always uses a 30-second interval. See [Two-Factor Authentication](#two-factor-authentication) for who is affected and how to restore access.
 * On TrueNAS Enterprise HA systems with SMB **Stateful Failover** enabled, macOS clients that connected through Finder (Cmd+K) can show "The operation can't be completed because an unexpected error occurred (error code 100060)" during a failover. Finder mounts are soft mounts that time out in about 12 seconds, which is shorter than a typical failover. Retry the operation after the failover completes. See [Enabling SMB Stateful Failover]({{< ref "/Shares/SMB/AddManageSMBShares.md#enabling-smb-stateful-failover" >}}).
+* Single-node systems joined to FreeIPA can need a reboot after upgrading before Kerberos-dependent services work ([NAS-145678](https://ixsystems.atlassian.net/browse/NAS-145678)).
+  After an upgrade, a single-node TrueNAS system joined to FreeIPA can have Kerberos-dependent services, such as SMB, unavailable until the system is rebooted.
+  Changes to the FreeIPA configuration can also leave the `winbindd` service stale until it restarts.
+  If you use FreeIPA, reboot the system after upgrading. A fix is in progress for a future release.
 
 <a href="https://ixsystems.atlassian.net/issues/?filter=14776" target="_blank">See the latest status on Jira</a> for public issues discovered in TrueNAS 27 that are being resolved in a future TrueNAS release.
 
