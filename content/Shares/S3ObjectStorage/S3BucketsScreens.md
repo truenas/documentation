@@ -13,7 +13,7 @@ The S3 bucket screens and the **Object Storage (S3) Buckets** card on the **Shar
 
 ## Object Storage (S3) Buckets card
 
-The **Object Storage (S3) Buckets** card on the **Shares** screen shows general information about S3 object storage until you add a bucket.
+The **Object Storage (S3) Buckets** card on the **Shares** screen shows general information about TrueNAS Object Storage until you add a bucket.
 
 {{< trueimage src="/images/SCALE/Shares/S3CardUnconfigured.png" alt="Object Storage (S3) Buckets card without Buckets" id="Object Storage (S3) Buckets card without Buckets" >}}
 

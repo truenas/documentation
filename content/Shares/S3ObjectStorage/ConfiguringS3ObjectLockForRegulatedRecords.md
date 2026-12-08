@@ -7,8 +7,13 @@ tags:
 - object storage
 - object lock
 - shares
+- enterprise
 doctype: tutorial
 ---
+
+{{< enterprise >}}
+This configuration is available only on TrueNAS Enterprise systems that run TrueNAS 27.1.0 or later.
+{{< /enterprise >}}
 
 Some regulations require organizations to keep records unaltered for a set period.
 *Object lock* is an S3 protocol feature that prevents an object version from being deleted until its retention period ends.
