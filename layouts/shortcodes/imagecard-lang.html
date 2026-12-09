@@ -93,14 +93,22 @@
 if (!window.__pumModalInit) {
   window.__pumModalInit = true;
   (function () {
+    // Open the PUM modal named by ?pum=<pumid>. Tried on DOMContentLoaded, load
+    // and pageshow, because a first load (e.g. from a QR scan) can reach the
+    // script before the page settles. Safe to repeat: it never re-opens a modal.
     function openPumFromURL() {
-      var params = new URLSearchParams(window.location.search);
-      var pum = params.get('pum');
-      if (pum) {
-        var modal = document.getElementById('pum-modal-' + pum);
-        if (modal && typeof modal.showModal === 'function') {
+      var pum = new URLSearchParams(window.location.search).get('pum');
+      if (!pum) return;
+      var modal = document.getElementById('pum-modal-' + pum.toLowerCase());
+      if (!modal || modal.open) return;
+      try {
+        if (typeof modal.showModal === 'function') {
           modal.showModal();
+        } else {
+          modal.setAttribute('open', '');
         }
+      } catch (e) {
+        modal.setAttribute('open', '');
       }
     }
     if (document.readyState === 'loading') {
@@ -108,6 +116,8 @@ if (!window.__pumModalInit) {
     } else {
       openPumFromURL();
     }
+    window.addEventListener('load', openPumFromURL);
+    window.addEventListener('pageshow', openPumFromURL);
   })();
 }
 </script>
