@@ -4,7 +4,5 @@ github.com/KKKZOZ/hugo-admonitions v0.11.3 h1:Q780Pg/H/NWpV3MUVxsHFYSTf5x9Q6wNBc
 github.com/KKKZOZ/hugo-admonitions v0.11.3/go.mod h1:4PsJAsqo3mS3VzAtDLa8k0ds+CJQUWZhAo9kLi1NRlM=
 github.com/google/docsy v0.13.0 h1:Y1oy5SmQ0ikJJsvkuefEVZMj0MTXLmVfpXbt7Ytc7rc=
 github.com/google/docsy v0.13.0/go.mod h1:1Fj1W1O3esZh7IBQ8XAYtxtg10udBXuGI89+LUQc1AU=
-github.com/truenas/docs-shared v0.0.0-20260713160400-c3791782a908 h1:aH5d5AWOgcPfBL1/4mM1GFYbv6acoWMBkR8r75Bnyxk=
-github.com/truenas/docs-shared v0.0.0-20260713160400-c3791782a908/go.mod h1:NynCkRXG0eYgZ9OuHiJBp3McKXzLbLUdKtkQeDwPhgc=
 github.com/twbs/bootstrap v5.3.8+incompatible h1:eK1fsXP7R/FWFt+sSNmmvUH9usPocf240nWVw7Dh02o=
 github.com/twbs/bootstrap v5.3.8+incompatible/go.mod h1:fZTSrkpSf0/HkL0IIJzvVspTt1r9zuf7XlZau8kpcY0=
