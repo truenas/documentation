@@ -599,7 +599,8 @@ dialog.pum-modal::backdrop {
 
 .pum-modal-card {
     position: relative;
-    width: min(90vw, 420px);
+    width: 90vw;
+    max-width: 420px;
     padding-bottom: 1.25rem;
 }
 
