@@ -1,6 +1,6 @@
 ---
-title: "S3 Object Storage"
-description: "Tutorials and reference information for S3 object storage buckets in TrueNAS."
+title: "TrueNAS Object Storage"
+description: "Tutorials and reference information for TrueNAS Object Storage, including S3 buckets, object lock, and legal hold."
 geekdocCollapseSection: true
 weight: 55
 aliases:
@@ -26,11 +26,14 @@ Clients upload and download complete objects over HTTP or HTTPS and sign each re
 TrueNAS creates a dedicated dataset for each S3 bucket.
 Objects are stored in the <file>s3data</file> directory of the bucket dataset, so ZFS features such as snapshots, replication, quotas, and encryption apply to the bucket.
 
+A bucket can also serve an existing dataset as a read-only bucket.
+See [Serving an Existing Dataset Read-Only]({{< ref "ConfiguringS3ObjectStorage#serving-an-existing-dataset-read-only" >}}).
+
 S3 access does not descend into child datasets.
 Child datasets of a bucket dataset do not appear in the bucket.
 
 {{< hint type=note >}}
-The S3 feature displays an **Experimental** label in the TrueNAS UI.
+The S3 feature displays an **Early Access** label in the TrueNAS UI.
 {{< /hint >}}
 
 S3 object storage in TrueNAS has three parts:
@@ -43,7 +46,7 @@ S3 object storage in TrueNAS has three parts:
 * S3 buckets, which hold the stored objects.
   Manage buckets on the **Shares** screen.
 
-## S3 Object Storage and Cloud Sync
+## TrueNAS Object Storage and Cloud Sync
 
 S3 object storage and cloud sync tasks both use the S3 protocol, but they move data in opposite directions.
 S3 object storage makes TrueNAS an S3 server that other systems send data to.
@@ -61,7 +64,9 @@ Clients list and read these snapshot versions through the standard S3 versioning
 The licensed versioning feature is S3 protocol versioning, where the S3 service creates a new version of an object each time a client uploads or deletes it and keeps the previous versions.
 See [ZFS Snapshots Settings]({{< ref "S3BucketsScreens#zfs-snapshots-settings" >}}) to select the snapshots a bucket serves as versions.
 
-Premium features are available with TrueNAS Connect memberships, or on TrueNAS Enterprise appliances with a license that includes the S3 features.
+Bucket versioning and object lock are available with TrueNAS Connect Plus or higher, or on TrueNAS Enterprise appliances with a license that includes the S3 features.
+TrueNAS Connect Foundation does not include them.
+S3 auditing is available only on TrueNAS Enterprise systems.
 
 {{< enterprise >}}
 TrueNAS Enterprise systems licensed before the S3 features became available do not include versioning, object lock, or auditing.

@@ -1,6 +1,6 @@
 ---
-title: "Configuring S3 Object Storage"
-description: "Provides instructions to configure the S3 service, create S3 access keys, and add S3 buckets in TrueNAS."
+title: "Configuring TrueNAS Object Storage"
+description: "Provides instructions to configure TrueNAS Object Storage, including the S3 service, access keys, buckets, immutable backups, legal hold, and recovery."
 weight: 10
 aliases:
   - /shares/configurings3/
@@ -20,7 +20,9 @@ Setting up S3 object storage involves these tasks:
 4. [Connect the S3 client](#connecting-an-s3-client) to the bucket.
 
 To let a client create its own buckets, see [Allowing Clients to Create Buckets](#allowing-clients-to-create-buckets).
-To use a bucket as an immutable backup target, see [Adding an Object-Locked Bucket for a Backup Target](#adding-an-object-locked-bucket-for-a-backup-target).
+To use a bucket as an immutable backup target, see [Setting Up an Immutable Backup Target](#setting-up-an-immutable-backup-target).
+To keep specific objects from deletion, see [Legal Hold](#legal-hold).
+To bring back a deleted bucket, see [Recovering a Bucket](#recovering-a-bucket).
 
 ## Before You Begin
 
@@ -42,7 +44,7 @@ Before you configure S3 object storage:
 The default S3 service settings listen on every IP address on port 9000 without encryption.
 Review the settings before you add buckets, and change them if clients must connect to specific IP addresses or use encrypted connections.
 
-{{< trueimage src="/images/SCALE/SystemSettings/S3ConfigServiceWizardPart1.png" alt="S3 Service Screen" id="S3 Service Screen" >}}
+{{< trueimage src="/images/SCALE/Shares/S3ConfigServicePart1.png" alt="S3 Service Screen" id="S3 Service Screen" >}}
 
 1. Go to **Shares**, click the <span class="material-icons">more_vert</span> icon on the **Object Storage (S3) Buckets** card, and then select **Config Service**.
    The **S3** service configuration screen opens.
@@ -110,8 +112,9 @@ The client uses the access key ID and secret access key to sign requests, and th
 
 Add a bucket for the client to store objects in.
 TrueNAS creates a new dataset for the bucket under the parent dataset you select.
+To serve an existing dataset instead, see [Serving an Existing Dataset Read-Only](#serving-an-existing-dataset-read-only).
 
-{{< trueimage src="/images/SCALE/Shares/AddS3BucketBasicOptions.png" alt="Add S3 Bucket Screen" id="Add S3 Bucket Screen" >}}
+{{< trueimage src="/images/SCALE/Shares/S3AddBucket.png" alt="Add S3 Bucket Screen" id="Add S3 Bucket Screen" >}}
 
 1. Go to **Shares**, and then click **Add** on the **Object Storage (S3) Buckets** card.
    The **Add S3 Bucket** screen opens.
@@ -127,7 +130,7 @@ TrueNAS creates a new dataset for the bucket under the parent dataset you select
    The owner has full access to the bucket.
 
 5. (Optional) Click **Advanced Options** to change the versioning, snapshot, access, and auditing settings.
-   See [S3 Buckets Screens]({{< ref "S3BucketsScreens#advanced-options" >}}) for more information.
+   See [Object Storage Buckets Screens]({{< ref "S3BucketsScreens#advanced-options" >}}) for more information.
 
 6. Click **Save**.
 
@@ -138,7 +141,25 @@ TrueNAS creates a new dataset for the bucket under the parent dataset you select
 7. Select **Enable this service to start automatically**, and then click **Start**.
    The **Object Storage (S3) Buckets** card shows the S3 service as **Running** and lists the new bucket.
 
-{{< trueimage src="/images/SCALE/Shares/S3ServiceRunningwithMenu.png" alt="Object Storage (S3) Buckets card with Bucket" id="Object Storage (S3) Buckets card with Bucket" >}}
+{{< trueimage src="/images/SCALE/Shares/SharesScreenWithRunningS3.png" alt="Shares Screen with the S3 Service Running" id="Shares Screen with the S3 Service Running" >}}
+
+### Serving an Existing Dataset Read-Only
+
+A bucket can serve an existing dataset instead of a new one, for example a dataset that Server Message Block (SMB) or Network File System (NFS) already shares.
+S3 clients can only read the objects, and SMB or NFS can keep sharing the dataset read-write.
+
+1. Go to **Shares**, and then click **Add** on the **Object Storage (S3) Buckets** card.
+
+2. Select **Existing Dataset (Read-only)** in **Storage**.
+   **Dataset** replaces **Parent Dataset**.
+
+3. Enter a **Name**, browse to and select the **Dataset**, and then select the **Owner**.
+
+4. Click **Save**.
+
+TrueNAS lists the whole contents of the dataset as objects.
+Versioning, object lock, and snapshot versions are not available for this type of bucket.
+TrueNAS cannot recover the bucket after you delete it, so add the bucket again.
 
 ### Giving Other Users Access to a Bucket
 
@@ -168,7 +189,7 @@ Some clients create their own buckets, such as backup applications that create a
 To allow a client to create and delete buckets, configure three settings:
 
 * A managed root dataset on the S3 service, where TrueNAS creates the dataset for each client-created bucket
-* A privilege with the **Sharing S3 Write** role for the account that owns the access key
+* Membership in the built-in *truenas_sharing_administrators* group, which gives the **Sharing Administrator** role, for the account that owns the access key
 * **Manage Buckets** on the access key the client uses
 
 1. Go to **Shares**, click the <span class="material-icons">more_vert</span> icon on the **Object Storage (S3) Buckets** card, and then select **Config Service**.
@@ -177,25 +198,18 @@ To allow a client to create and delete buckets, configure three settings:
    The dataset must already exist.
    To create it, select the parent dataset in the file browser, click **Create Dataset**, enter a name, and then click **Create**.
 
-3. Give the account that owns the access key the **Sharing S3 Write** role.
+3. Give the account that owns the access key the **Sharing Administrator** role.
 
-   a. Go to **Credentials > Groups**, and then click **Privileges**.
+   a. Go to **Credentials > Users**, select the account, and then click **Edit**.
 
-   b. Click **Add**, and then enter a name for the privilege, for example *S3 Bucket Manager*.
+   b. Select *truenas_sharing_administrators* in **Auxiliary Groups**, and then click **Save**.
 
-   c. Select the group of the access key account in **Local Groups**.
-      An account created with **Add New** has a group with the same name as the account.
-
-   d. Select **Sharing S3 Write** in **Roles**, and then click **Save**.
-
-   The predefined **Sharing Administrator** privilege also includes this role, so members of the built-in *truenas_sharing_administrators* group already have it.
-   That privilege grants access to every share type.
-   Create a privilege with only the **Sharing S3 Write** role to limit the account to S3.
+   Members of this built-in group have the **Sharing Administrator** role, which grants access to every share type.
 
 4. Go to **Credentials > S3 Access Keys**, click <span class="material-icons">more_vert</span> on the access key row, and then select **Edit**.
 
 5. Select **Manage Buckets**, and then click **Save**.
-   TrueNAS shows an error if the account does not have the **Sharing S3 Write** role.
+   TrueNAS shows an error if the account does not have the **Sharing Administrator** role or the full administrator role.
 
 When the client creates a bucket, TrueNAS creates a dataset for it under the managed root dataset, named after the bucket.
 If a dataset with that name already exists, TrueNAS adds a number to the dataset name, for example *tank/s3/backups_1*.
@@ -206,39 +220,157 @@ To remove the data, delete the bucket dataset on the **Datasets** screen.
 **Manage Buckets** only applies to the access key you select.
 Other access keys that belong to the same account cannot create or delete buckets unless you also select **Manage Buckets** for them.
 
-## Adding an Object-Locked Bucket for a Backup Target
+## Setting Up an Immutable Backup Target
 
 Object lock prevents clients from overwriting or deleting objects until a retention period ends.
 Backup applications such as Veeam Backup & Replication use object lock to protect backups from ransomware and accidental deletion.
+A bucket with object lock is the immutable backup target for the application.
 
 Object lock requires a system license that includes S3 versioning.
+Confirm the license before you plan the backup repository, because object lock requires versioning, which is a licensed feature.
 
 {{< hint type=warning >}}
 Object lock is permanent.
 After you save the bucket, you cannot disable object lock or versioning on the bucket.
-Objects locked in compliance mode cannot be deleted by anyone, including administrators, until the retention period ends.
+Objects locked in compliance mode cannot be deleted by any S3 user, including the bucket owner, until the retention period ends.
+No S3 user can shorten the retention period.
+TrueNAS also sets the file system immutable flag on every object version under retention or a legal hold.
+This protects the versions from accidental changes through file protocols and administrative tools.
+No file protocol can change, rename, or delete these versions.
+TrueNAS removes the flag when the retention period ends or the hold is released.
+Deleting the bucket dataset requires dataset delete rights, which the **Sharing Administrator** role does not include, so it requires the full administrator role.
 {{< /hint >}}
 
-{{< trueimage src="/images/SCALE/Shares/S3ObjectLockOptions.png" alt="Object Lock Settings" id="Object Lock Settings" >}}
+1. Check the license.
 
-1. Go to **Shares**, and then click **Add** on the **Object Storage (S3) Buckets** card.
+   Go to **Shares**, click **Add** on the **Object Storage (S3) Buckets** card, and look at the **Object Lock** section.
+   A **Premium** tag means the system license does not include object lock.
+   See [Licensed S3 Features]({{< ref "/Shares/S3ObjectStorage/_index.md#licensed-s3-features" >}}).
+   Close the screen without saving.
 
-2. Enter the **Name**, select the **Parent Dataset**, and select the **Owner**.
+2. Configure the S3 service.
 
-3. Select **Enable Object Lock**.
-   **Versioning** changes to **Enabled** and **Default Retention Mode** shows.
+   Add a listen address with **TLS** selected so the backup traffic is encrypted, and select the certificate.
+   See [Configuring the S3 Service](#configuring-the-s3-service).
 
-4. Select the **Default Retention Mode** that matches how the client manages retention.
+3. Create a user and an access key for the application.
 
-   Most backup applications, including Veeam Backup & Replication, set the retention on each object they write and require a bucket without a default retention rule.
-   Selecting **Enable Object Lock** changes **Default Retention Mode** to **Compliance**, so select **No default rule** for these applications.
+   Create a separate user and access key for each application.
+   This lets you rotate or disable the key of one application and leave the others unchanged, and limits the bucket access of the application to its own account.
+   Select **Non-expiring** for the access key, because an expired key stops the application from writing backups.
+   See [Creating an S3 Access Key](#creating-an-s3-access-key).
 
-   To have TrueNAS apply retention to every new object, select **Governance** or **Compliance**, and then enter the number of days in **Default Retention Days**.
+4. Add the object-locked bucket.
 
-5. Click **Save**.
+   {{< trueimage src="/images/SCALE/Shares/S3ObjectLockDialog.png" alt="Object Lock Settings" id="Object Lock Settings" >}}
 
-After you save the bucket, the **Edit S3 Bucket** screen shows **Enable Object Lock** as selected and inactive, and **Versioning** stays **Enabled**.
-Object lock is not available with the **Multiprotocol** permissions model.
+   a. Go to **Shares**, and then click **Add** on the **Object Storage (S3) Buckets** card.
+
+   b. Enter the **Name**, select the **Parent Dataset**, and select the user account of the application as the **Owner**.
+
+   c. Select **Enable Object Lock**.
+      **Versioning** changes to **Enabled** and **Default Retention Mode** shows.
+
+   d. Select the **Default Retention Mode** that matches how the client manages retention.
+
+      Most backup applications, including Veeam Backup & Replication, set the retention on each object they write and require a bucket without a default retention rule.
+      Selecting **Enable Object Lock** leaves **Default Retention Mode** on **No default rule**, so keep that selection for these applications.
+
+      To have TrueNAS apply retention to every new object, select **Governance** or **Compliance**, and then enter the number of days in **Default Retention Days**.
+
+   e. Click **Save**.
+
+   After you save the bucket, the **Edit S3 Bucket** screen shows **Enable Object Lock** as selected and inactive, and **Versioning** stays **Enabled**.
+   Object lock is not available with the **Multiprotocol** permissions model.
+
+5. Add the bucket to the backup application as an S3-compatible repository with immutability turned on.
+
+   The steps depend on the application.
+   For Veeam Backup & Replication:
+
+   a. Open the Veeam Backup & Replication console, go to **Backup Infrastructure > Backup Repositories**, click **Object Storage**, and then select **S3 Compatible**.
+
+   b. On the **Account** screen, enter the TrueNAS IP address and listen port in **Service Point**, and enter a **Region**.
+      Add the **Access Key ID** and **Secret Access Key** of the access key.
+
+   c. On the **Bucket** screen, select the TrueNAS bucket, add a folder, select **Make recent backups immutable for x days**, and enter the number of days.
+
+   d. Finish the wizard.
+
+   See [Connecting an S3 Client](#connecting-an-s3-client) for the values to enter in other applications.
+   See [Veeam Immutability](https://www.truenas.com/docs/solutions/integrations/veeam-immutability/) for the complete Veeam procedure, including the mount server settings.
+
+## Legal Hold
+
+A *legal hold* prevents an object version from being deleted until the hold is removed.
+Use a legal hold to keep specific objects while an investigation or legal matter is open.
+A legal hold does not expire.
+
+A legal hold is independent of retention.
+Retention protects an object until its retention period ends, and a legal hold protects it until someone removes the hold.
+An object can have a retention period, a legal hold, both, or neither.
+Removing a legal hold does not change the retention period, and the end of the retention period does not remove a legal hold.
+
+A legal hold requires object lock on the bucket.
+The S3 service refuses a legal hold request on a bucket without object lock.
+A legal hold works with **No default rule** and with a default retention rule, and with or without a retention date on the object.
+The TrueNAS UI does not show or change legal holds.
+S3 clients place and remove them with S3 requests.
+
+While a legal hold is in place, no one can delete the object version.
+The governance bypass does not apply to a legal hold.
+
+### Who Can Place and Remove a Legal Hold
+
+* The bucket owner and any user with a read and write grant on the bucket can place a legal hold.
+  Placing a hold requires the *PutObjectLegalHold* permission.
+* A client can also set a legal hold when it uploads an object, using the object lock headers.
+  This requires both the *PutObject* and *PutObjectLegalHold* permissions.
+* Only the bucket owner can remove a legal hold.
+  No grant, action list, bucket policy, or access control list (ACL) can give this permission to another user.
+
+TrueNAS records legal hold requests in the audit log for buckets with auditing enabled.
+
+## S3 Access Roles
+
+Two layers control who can do what with a bucket.
+The first layer is S3 access to the bucket, which applies to requests that arrive through the S3 protocol.
+The second layer is the TrueNAS administrator roles, which apply to the TrueNAS web interface and API.
+
+### S3 Access to a Bucket
+
+The bucket owner and the grants on the bucket control S3 access.
+Each request also needs a valid access key.
+
+{{< truetable >}}
+| Access | Description |
+|--------|-------------|
+| Bucket owner | Can do everything on the bucket, including bypass governance mode retention. |
+| **Read / Write** grant | Can read and write objects, delete object versions that are not locked, set or extend retention, and place a legal hold. |
+| **Write Only** grant | Can write objects. Cannot read objects, set retention, or place a legal hold. |
+| **Read Only** grant | Can read objects. |
+| **Custom** grant | Can do only the actions listed in the grant. Cannot release a legal hold or bypass governance mode retention. |
+| Access key with **Manage Buckets** | Can create and delete buckets and change the default retention rule of a bucket. |
+{{< /truetable >}}
+
+No one can delete or shorten the retention of an object version locked in compliance mode, including the bucket owner.
+Only the bucket owner can release a legal hold.
+See [Who Can Place and Remove a Legal Hold](#who-can-place-and-remove-a-legal-hold).
+
+### TrueNAS Administrator Roles
+
+{{< truetable >}}
+| Role | Description |
+|------|-------------|
+| **Sharing Administrator** | Can change all sharing settings. Cannot delete a dataset. |
+| Full administrator | Can do everything, including delete the dataset of a bucket. |
+{{< /truetable >}}
+
+The object immutability contract covers access through the S3 protocol only.
+Administrative actions taken outside the S3 protocol might violate the contract.
+Limit the accounts with the full administrator role.
+To configure a system for compliance, contact [TrueNAS Support](https://www.truenas.com/support/).
+See [Managing Privileges]({{< ref "/Credentials/Privileges/ManagePrivileges.md" >}}).
 
 ## Connecting an S3 Client
 
@@ -277,6 +409,7 @@ Versioning and object lock only change in one direction:
 ### Sharing Bucket Contents over SMB or NFS
 
 You can create an SMB or NFS share that gives read-only access to bucket objects.
+A bucket with object lock cannot be shared over SMB, NFS, or WebShare.
 Set the bucket **Permissions Model** to **Multiprotocol** so the S3 service enforces the filesystem ACL.
 **Multiprotocol** can make permissions management more complex and can reduce S3 performance.
 
@@ -294,12 +427,54 @@ TrueNAS also refuses other features that write to a bucket dataset, such as clou
 ### Deleting a Bucket
 
 Click <span class="material-icons">more_vert</span> on the bucket row, and then select **Delete**.
-Click **Delete** in the confirmation dialog.
+In the confirmation dialog, select **Confirm**, and then click **Delete**.
 
 Deleting a bucket stops the S3 service from serving it, but does not delete the bucket dataset or its objects.
+The bucket configuration stays on the dataset, so you can recover the bucket later.
+See [Recovering a Bucket](#recovering-a-bucket).
 To remove the data, delete the bucket dataset on the **Datasets** screen.
-If you add a new bucket with the same name, TrueNAS creates a new dataset for it and does not reuse the old data.
+
+If you add a bucket with the same name and parent dataset as a deleted bucket, the **Name** field shows an error that a deleted bucket is on the dataset.
+The screen also shows a **Recover** button, and you cannot save the new bucket.
+Click **Recover** to bring back the old bucket and its objects, or choose a different name to create a new, empty bucket.
 
 If you delete a bucket dataset while the bucket exists, TrueNAS removes the bucket.
+
+### Recovering a Bucket
+
+Recovering a deleted bucket adds it back to the S3 service with the settings and grants it had before, based on the contents of its ZFS dataset.
+The recovered bucket serves the objects that remain on that dataset.
+The list shows only mounted datasets that contain S3 data and are not currently serving S3 shares.
+TrueNAS cannot recover a bucket that served an existing dataset.
+
+Recovery also supports disaster recovery.
+For example, the system might be a ZFS replication target, and you want to recover the replicated dataset as a bucket on this system to return to production.
+TrueNAS recovers the objects and the basic S3 configuration.
+You might need to change the bucket grants, because user mappings can differ on this system.
+You must also add S3 access keys, because replication does not copy them.
+
+{{< trueimage src="/images/SCALE/Shares/S3RecoverBucket.png" alt="Recover S3 Buckets Screen" id="Recover S3 Buckets Screen" >}}
+
+The account that recovers a bucket needs the **Sharing Administrator** role or the full administrator role.
+
+1. Go to **Shares**, click the **Object Storage (S3) Buckets** card header to open the **S3 Buckets** screen, and then click **Recover**.
+   The **Recover S3 Bucket** screen lists each recoverable bucket and its dataset, with the **Name** and **Owner** filled in.
+
+   You can also start from the **Add S3 Bucket** screen.
+   When the **Parent Dataset** and **Name** match a deleted bucket, the screen shows a warning and a **Recover** button.
+
+2. Select each bucket to recover.
+
+3. (Optional) Change the **Name** if another bucket has since taken the original name.
+   Change the **Owner** if the original owner no longer exists on the system or now belongs to someone else.
+
+4. Click **Recover**.
+   The bucket shows on the **S3 Buckets** screen.
+
+{{< hint type=important >}}
+A recovered bucket comes back exactly as it was configured, grants included.
+Stored object ACLs take effect again, and the users and groups they name might have been reused since you deleted the bucket.
+Review the grants and object ownership of the bucket after you recover it.
+{{< /hint >}}
 
 {{< trademark-notice s3="true" >}}
