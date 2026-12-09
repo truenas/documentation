@@ -45,7 +45,7 @@ After clicking **Save** in the **Replication Task Wizard**, TrueNAS checks wheth
 Select **Confirm**, then click **Continue**. The replication task destroys the snapshots in the destination dataset and replaces them with the full copy sent.
 Click **Cancel** to close the dialog, but the task is still created and runs.
 
-Refer to the tutorials for [local]({{< ref "LocalReplication" >}}) and [remote]({{< ref "RemoteReplication" >}}) replication for details on setting up tasks.
+Refer to the tutorials for [local]({{< ref "LocalReplicationSCALE" >}}) and [remote]({{< ref "RemoteReplicationSCALE" >}}) replication for details on setting up tasks.
 
 ## Creating a Remote Replication Task for an Encrypted Dataset
 
@@ -56,7 +56,7 @@ If you have an existing replication task, you can select it from the **Load Prev
 Saving changes to the configuration creates a new replication task without altering the task you loaded into the wizard.
 This saves some time when creating multiple replication tasks between the same two systems.
 
-Go to **Datasets**, select the source dataset, locate the **Encryption** card, and unlock the dataset if locked. See [Encrypting Datasets]({{< ref "EncryptingDatasets" >}}) for more information on unlocking an encrypted dataset.
+Go to **Datasets**, select the source dataset, locate the **Encryption** card, and unlock the dataset if locked. See [Encrypting Datasets]({{< ref "EncryptionSCALE" >}}) for more information on unlocking an encrypted dataset.
 
 Configure the remote replication as described in the [Creating a Remote Replication Task]({{< ref "RemoteReplicationSCALE.md" >}}).
 
