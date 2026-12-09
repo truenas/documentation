@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+  <head>
+    <title>{{ .Permalink }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta name="robots" content="noindex">
+    <meta charset="utf-8">
+    {{/* Override of Hugo's built-in alias template: carry the query string and
+         hash through the redirect so short URLs like /rseries/?pum=r20 (QR codes)
+         still reach the PUM modal. The meta refresh is the no-JS fallback. */}}
+    <script>location.replace({{ .Permalink }} + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url={{ .Permalink }}"></noscript>
+  </head>
+</html>
