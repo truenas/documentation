@@ -60,7 +60,7 @@ See the <a href="https://www.truenas.com/docs/software-status/#which-truenas-ver
               E["24.04.2.5 (Dragonfish)"]  -->|update| F
               F["24.10.2.4 (Electric Eel)"] -->|update| G
               G["25.04.2.6 (Fangtooth)"] -->|update| H
-              H["25.10.8 (Goldeye)"] -->|update| I
+              H["25.10.7 (Goldeye)"] -->|"(anticipated)"| I
               I["27.0.0"]
             {{< /mermaid >}}
           </div>
