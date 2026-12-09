@@ -1,6 +1,8 @@
 ---
 title: "V-Series"
 weight: 10
+aliases:
+ - /vseries/
 description: "Performance, Scale, and Versatility. Up to 400 Gb/s. Up to 35 PB of storage. Your choice of media."
 keywords: 
 - nvme
