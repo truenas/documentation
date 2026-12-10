@@ -78,7 +78,7 @@ To update your Enterprise (HA) system to the latest TrueNAS release, log into th
    The system opens a warning dialog stating failover temporarily interrupts system services. Click **Failover** to begin the failover.
 
    The previously active controller restarts and finishes the update.
-   When the update completes the previously active controller comes back online as the standby controller.
+   When the update completes, the previously active controller comes back online as the standby controller.
    
 After the failover completes, [sign in to the UI]({{< ref "UpdateHA#signing-in-after-failover" >}}). Both controllers are now on the new version.
 
@@ -89,7 +89,7 @@ Sign in to the TrueNAS UI when the login screen shows. If you sign in as the roo
 1. Verify the system license after the update. Go to **System > General Settings**.
    Verify the license information in the screenshot of the **Support** card you took before the update matches the information on the **Support** card after updating the system.
 
-2. Verify the admin user settings. If not created, [create the admin user]({{< ref "ManageUsers" >}}) account now.
+2. Verify the admin user settings. If it does not exist, [create the admin user]({{< ref "ManageUsers" >}}).
    
    Before adding a new admin user, create a dataset for home directories if you do not have one already set up.
 
