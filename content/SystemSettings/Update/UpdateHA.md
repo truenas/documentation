@@ -115,4 +115,4 @@ Sign in to the TrueNAS UI when the login screen shows. If you sign in as the roo
 4. Confirm the admin user can access the TrueNAS UI, then disable the root user password.
    Go to **Credentials > Users**, select the root user, then click **Edit**. Select **Disable Password** and click **Save**.
 
-Finish the update by saving your updated [system configuration file]({{< ref "SetUpBackUpSCALE" >}}) to a secure location and [create a new boot environment]({{< ref "ManageBootEnviron" >}}) to use as a restore point if it becomes necessary. Also save a new system debug file after completing the update. Having the debug saved before and after an update provides useful information if your system experiences problems related to the upgrade.
+Finish the update by saving the updated [system configuration file]({{< ref "SetUpBackUpSCALE" >}}) to a secure location. Then [create a new boot environment]({{< ref "ManageBootEnviron" >}}) to use as a restore point. Save a new system debug file after the update completes. Compare the debug files from before and after the update if the system has problems.
