@@ -15,23 +15,23 @@ Users can browse, upload, download, and manage files directly from a web browser
 WebShare is configured through [TrueNAS Connect](https://connect.truenas.com/) and requires a dataset and at least one local user account with WebShare access enabled.
 
 TrueSearch is the TrueNAS file indexing service, and it also powers Spotlight search on SMB shares.
-When TrueSearch is enabled in the WebShare service configuration, all active shares are indexed for fast file searching by filename, content, or file type.
+When TrueSearch is enabled in the WebShare service configuration, all active shares are indexed for fast file searching by filename or file type.
 Encrypted datasets are excluded from indexing.
 Passkey authentication options provide flexible access control for WebShare users.
 
-### TrueNAS Object Interface (Early Access)
+### TrueNAS Object Storage (Early Access)
 
 Object storage (S3 API) is available in TrueNAS 27 as a native TrueNAS service, in addition to the containerized third-party app.
-The TrueNAS Object Interface gives concurrent access to the same data over SMB, NFS, WebShare, and the S3 protocol.
+TrueNAS Object Storage gives concurrent access to the same data over SMB, NFS, WebShare, and the S3 protocol.
 Each object storage bucket is a ZFS dataset, so object data gets the same snapshots, quotas, replication, and data integrity as other data, and is managed from the same web interface.
 
 27-RC.1 covers the core S3 API that applications depend on, including multipart uploads, object tagging, bucket and object ACLs, versioning, and immutability.
-The TrueNAS Object Interface runs on every TrueNAS edition with no capacity limits, including in offline mode for air-gapped environments.
+TrueNAS Object Storage runs on every TrueNAS edition with no capacity limits, including in offline mode for air-gapped environments.
 Versioning and Object Lock require a TrueNAS Connect Plus license or a TrueNAS Enterprise system.
 
-The TrueNAS Object Interface is an Early Access feature.
+TrueNAS Object Storage is an Early Access feature.
 Try it with your applications and share what works and what doesn't on the [forums](https://forums.truenas.com/).
-See [Configuring TrueNAS Object Storage](https://www.truenas.com/docs/scale/27/shares/s3objectstorage/configurings3objectstorage/) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set).
+See [Configuring S3 Object Storage](https://www.truenas.com/docs/scale/27/shares/s3objectstorage/configurings3objectstorage/) and the [27-RC.1 feature set blog post](https://www.truenas.com/blog/truenas-27-rc1-feature-set).
 
 {{< trademark-notice s3="true" >}}
 
@@ -80,3 +80,7 @@ TrueNAS 27 ships with Linux Kernel 6.18, enabling support for new hardware and r
 TrueNAS 27 removes the deprecated REST API and modernizes the JSON-RPC 2.0 WebSocket API with improved authentication methods, including SCRAM-SHA-512 mutual authentication for API keys.
 
 See [API Changes](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#api-changes) for migration guidance.
+
+### MCP Server for WebShare (Early Access)
+
+A Model Context Protocol (MCP) server that lets AI tools like ChatGPT and Claude search, browse, and read the files a user already has rights to on TrueNAS, so AI tools can answer questions from your own data. It runs on your TrueNAS system after an administrator turns it on in the WebShare service settings and chooses which groups can use it. The Data MCP arrives as Early Access in 27.0 and matures in later releases.

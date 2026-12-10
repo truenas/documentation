@@ -32,9 +32,9 @@ If the system does not have an administrative user account, [create the admin us
 
 Take a screenshot of the license information found on the **Support** widget on the **System > General Settings** screen. You use this to verify the license after the update.
 
-{{< hint type=important title="Disable SMB Stateful Failover before updating" >}}
-If **Stateful Failover** is enabled in the SMB service configuration, TrueNAS blocks the update with an error.
-Go to **System > Services**, click <i class="material-icons" aria-hidden="true" title="Configure">edit</i> **Configure** on the **SMB** row, expand **Advanced Settings**, and disable **Stateful Failover**. Re-enable it after both controllers are updated.
+{{< hint type=note title="SMB sessions and updates" >}}
+TrueNAS 27 and later keeps SMB sessions across the controller failovers that occur during an update when **Stateful Failover** is enabled, so you do not need to disable it before updating.
+Updating from a release before 27 to 27 does not preserve SMB sessions. SMB clients can experience a brief disruption during the update.
 See [Enabling SMB Stateful Failover]({{< ref "AddManageSMBShares#enabling-smb-stateful-failover" >}}) for details.
 {{< /hint >}}
 
