@@ -80,7 +80,7 @@ To update your Enterprise (HA) system to the latest TrueNAS release, log into th
    The previously active controller restarts and finishes the update.
    When the update completes the previously active controller comes back online as the standby controller.
    
-Log in to the UI (as described in the section below). Both controllers are now on the new version.
+After the failover completes, [sign in to the UI]({{< ref "UpdateHA#signing-in-after-failover" >}}). Both controllers are now on the new version.
 
 ### Signing In after Failover
 
