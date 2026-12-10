@@ -32,7 +32,11 @@ Contact TrueNAS Enterprise Support for assistance whenever attempting to install
 
 If the system does not have an administrative user account, [create the admin user]({{< ref "ManageUsers" >}}) as part of this procedure.
 
-Take a screenshot of the license information found on the **Support** widget on the **System > General Settings** screen. You use this to verify the license after the update.
+Take a screenshot of the license information found on the **Support** card on the **System > General Settings** screen. You use this to verify the license after the update.
+
+Save a system debug file before you update. To save it, go to **System > General Settings** and click **Save Debug**. The update process saves the system configuration file.
+
+The system must be healthy, and failover must be enabled, before you start the update. If there is a problem with the HA system or failover, TrueNAS shows an alert at the top of any screen, in the **Alerts** panel on the top toolbar, and on the **Update** screen. If the system is not healthy, TrueNAS does not show the option to update. Contact TrueNAS Enterprise Support to resolve the issue.
 
 {{< hint type=note title="SMB sessions and updates" >}}
 TrueNAS 27 and later keeps SMB sessions across the controller failovers that occur during an update when **Stateful Failover** is enabled, so you do not need to disable it before updating.
@@ -40,62 +44,75 @@ Updating from a release before 27 to 27 does not preserve SMB sessions. SMB clie
 See [Enabling SMB Stateful Failover]({{< ref "AddManageSMBShares#enabling-smb-stateful-failover" >}}) for details.
 {{< /hint >}}
 
-To update your Enterprise (HA) system to the latest TrueNAS release, log into the TrueNAS UI using the virtual IP (VIP) address and then:
+To update your Enterprise (HA) system to the latest TrueNAS release, log into the TrueNAS UI using the virtual IP (VIP) address:
 
-1. Check for updates. Go to the main **Dashboard** and click **Check for Updates** on the **System Information** widget for the active controller.
-   This opens the **System > Update** screen. If an update is available for the **Update Profile** selected, it shows on this screen.
-   Click **Install Update**.
+1. Check for updates.
+   You can go to the main **Dashboard** and click **Check for Updates** on the **System Information** card for the active controller, or go to the **System > Update** screen.
+   If an update is available for the profile specified in **Update Profile**, it shows on the **Update** screen.
 
-2. Save the password secret seed and configuration settings to a secure location.
+   Click **Check for Updates** on the main **Dashboard** to go to the **System > Update** screen.
+
+2. Review the update shown in the **Installed Version** section, then click **Install Update** in the **Update Available** section to proceed with the automatic installation.
+
+   If manually installing from an image file, click **Install** to the right of **Manual Update**.
+   
+3. Save the password secret seed and configuration settings to a secure location.
    The **Save configuration settings** window opens.
    Leave **Export Password Secret Seed** selected, then click **Save Configuration**.
    The system downloads the file with sensitive system data. Keep this file in a secure location.
 
 <div style="margin-left: 33px">{{< include file="/static/includes/SecretSeed.md" >}}</div>
 
-3. Click **Install** to begin the installation, click **Cancel** to return to the **Update** screen.
+   For an automatic update, a confirmation dialog opens after you save the configuration file and secret seed.
+   Click **Install**. TrueNAS downloads the files to the active controller, then transfers them to the standby controller.
 
-If manually updating your system:
+   For a manual update, the **Manual Update** screen opens after you save the configuration file and secret seed.
+   Click **Choose File**, select the <kbd>update</kbd> file in the file browser, then click **Apply Update**.
+   TrueNAS applies the update to the active controller first, then sends it to the standby controller.
 
-1. click **Install** to the right of **Manual Update**.
+   The UI shows the progress for each controller separately, labeling them as active or standby.
+   The standby controller reboots automatically and comes back online with the new version.
+   The **Complete the Upgrade** dialog prompts you to fail over to the standby controller. Click **Close**.
 
-2. Save the secret seed, and configuration file to a secure location, and click **Save Configuration** to show the **Manual Install** screen.
+4. Initiate the system failover from the main **Dashboard**. Click **Initiate Failover** on the standby controller **System Information** card.
+   The system opens a warning dialog stating failover temporarily interrupts system services. Click **Failover** to begin the failover.
+
+   The previously active controller restarts and finishes the update.
+   When the update completes, the previously active controller comes back online as the standby controller.
    
-3. Click **Choose File** and use the file browser to select the <kbd>update</kbd> file downloaded to your system.
-   Click **Apply Update** to start the update process.
-   After the system finishes updating it restarts.
+After the failover completes, [sign in to the UI]({{< ref "UpdateHA#signing-in-after-failover" >}}). Both controllers are now on the new version.
 
-After the system sign-in screen shows:
+### Signing In after Failover
 
-1. Sign in to the TrueNAS UI. If using root to sign in, create the admin account (see step 3).
-   If using admin, continue to the next step.
+Sign in to the TrueNAS UI when the login screen shows. If you sign in as the root user and have not created the admin user, create it now (see step 2). If you sign in as admin, continue to step 1.
 
-2. Verify the system license after the update. Go to **System > General Settings**.
-   Verify the license information in the screenshot of the **Support** widget you took before the update matches the information on the **Support** widget after updating the system.  
+1. Verify the system license after the update. Go to **System > General Settings**.
+   Verify the license information in the screenshot of the **Support** card you took before the update matches the information on the **Support** card after updating the system.
 
-3. Verify the admin user settings, or if not created, [create the admin user]({{< ref "ManageUsers" >}}) account now.
+2. Verify the admin user settings. If it does not exist, [create the admin user]({{< ref "ManageUsers" >}}).
    
    Before adding a new admin user, create a dataset for home directories if you do not have one already set up.
 
    If editing an existing admin user, select the user on the **Credentials > Users** screen and click **Edit**.
    
    If you want the admin account to have the ability to execute `sudo` commands in an SSH session, set **Allow Access** to both **TrueNAS Access** and **SSH Access**, assign the new admin user the **Full Admin** role. 
-   Add the SSH pubic key, enter and confirm the password, then go to **Sudo Commands** to set the option for sudo access you want to allow.
+   Add the SSH public key, enter and confirm the password, then go to **Sudo Commands** to set the option for sudo access you want to allow.
    
-   Verify **Shell** is set to **bash** if you want to give the admin user the ability to execute commands in **Shell**.
+   Verify **Shell** is set to **zsh** if you want to give the admin user the ability to execute commands in **Shell**.
 
    To set a location where the admin user can save or browse files, and then select the dataset path in **Home Directory**.
    If set to the default **/nonexistent** files are not saved for this user.
 
    Click **Save** to create the user or save changes to the existing user.
 
-4. Verify the admin user can log in to the UI.
+3. Verify the admin user can log in to the UI.
 
    a. Log out of the UI.
 
    b. Enter the admin user credentials in the sign-in splash screen.
+      If you cannot log in with the new admin account, log in as the root user again, select the user, fix the configuration, save it, log out, and try to log in with it again.
 
-5. After validating access to the TrueNAS UI using the admin credentials, disable the root user password.
-   Go to **Credentials > User**, select the root user, then click **Edit**. Select **Disable Password** and click **Save**.
+4. Confirm the admin user can access the TrueNAS UI, then disable the root user password.
+   Go to **Credentials > Users**, select the root user, then click **Edit**. Select **Disable Password** and click **Save**.
 
-Finish the update by saving your updated [system configuration file]({{< ref "SetUpBackUpSCALE" >}}) to a secure location and [create a new boot environment]({{< ref "ManageBootEnviron" >}}) to use as a restore point if it becomes necessary.
+Finish the update by saving the updated [system configuration file]({{< ref "SetUpBackUpSCALE" >}}) to a secure location. Then [create a new boot environment]({{< ref "ManageBootEnviron" >}}) to use as a restore point. Save a new system debug file after the update completes. Compare the debug files from before and after the update if the system has problems.
