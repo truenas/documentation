@@ -16,7 +16,7 @@ doctype: tutorial
 ---
 
 
-Periodic snapshot tasks allow you to schedule creating read-only versions of pools and datasets at a given point in time. You can also access VMWare snapshot integration and TrueNAS storage snapshots from the **Periodic Snapshot Tasks** widget.
+Periodic snapshot tasks allow you to schedule creating read-only versions of pools and datasets at a given point in time. You can also access VMware snapshot integration and TrueNAS storage snapshots from the **Periodic Snapshot Tasks** widget.
 
 {{< expand "How should I use snapshots?" "v" >}}
 Snapshots do not make copies of the data so creating one is quick and if little data changed, they take very little space.
