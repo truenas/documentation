@@ -4,6 +4,7 @@ description: "Provides instructions to configure TrueNAS Object Storage, includi
 weight: 10
 aliases:
   - /shares/configurings3/
+  - /shares/s3/configurings3/
 tags:
 - s3
 - object storage
@@ -11,8 +12,8 @@ tags:
 doctype: tutorial
 ---
 
-S3 object storage lets S3 clients, such as backup applications, store and retrieve data in buckets on the TrueNAS system.
-Setting up S3 object storage involves these tasks:
+TrueNAS Object Storage lets S3 clients, such as backup applications, store and retrieve data in buckets on the TrueNAS system.
+Setting up TrueNAS Object Storage involves these tasks:
 
 1. [Configure the S3 service](#configuring-the-s3-service).
 2. [Create an S3 access key](#creating-an-s3-access-key) for each client.
@@ -26,7 +27,7 @@ To bring back a deleted bucket, see [Recovering a Bucket](#recovering-a-bucket).
 
 ## Before You Begin
 
-Before you configure S3 object storage:
+Before you configure TrueNAS Object Storage:
 
 * Create or select a parent dataset for each bucket, for example *tank/s3*.
   TrueNAS creates a new child dataset under it for the bucket.
@@ -227,7 +228,7 @@ Backup applications such as Veeam Backup & Replication use object lock to protec
 A bucket with object lock is the immutable backup target for the application.
 
 Object lock requires a system license that includes S3 versioning.
-Confirm the license before you plan the backup repository, because object lock requires versioning, which is a licensed feature.
+Confirm the license before you plan the backup repository.
 
 {{< hint type=warning >}}
 Object lock is permanent.
