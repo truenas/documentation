@@ -36,7 +36,7 @@ aside.sidebar-right {display: none;}
     <p>
     <a href="/gettingstarted/" style="font-size:18px;">Getting Started Guide</a>
     <br><a href="/gettingstarted/versionnotes/">Release Notes</a>
-    <br><a href="/gettingstartedhardwareguide/">Community Hardware Guide</a>
+    <br><a href="/gettingstarted/tnhardwareguide/">Community Hardware Guide</a>
     <br><a href="/gettingstarted/install/">Software Install</a>
     <br><a href="/gettingstarted/migrate/">Migrating from CORE</a>
     </p>
