@@ -424,14 +424,8 @@ When enabled, this setting is incompatible with:
 TrueNAS 27 and later supports stateful SMB HA failover for Enterprise systems.
 When enabled, TrueNAS maintains SMB session state across controller failover events, so SMB clients can recover existing connections without re-authentication.
 
-{{< hint type=important title="Disable Stateful Failover before upgrading" >}}
-TrueNAS blocks updates while this setting is active because the underlying CTDB clustering layer requires matching versions on both controllers.
-
-To upgrade an HA system with Stateful Failover enabled:
-1. Disable **Stateful Failover** and click **Save**.
-2. Upgrade both controllers.
-3. Re-enable **Stateful Failover** and click **Save**.
-{{< /hint >}}
+You do not need to disable **Stateful Failover** before updating an HA system that is already running TrueNAS 27 or later.
+Updating to TrueNAS 27 from an earlier release does not preserve SMB sessions during the failovers that occur in the update.
 
 ### Enabling Stateful Failover
 
@@ -442,6 +436,17 @@ To upgrade an HA system with Stateful Failover enabled:
 3. Select the **Stateful Failover** checkbox.
 
 4. Click **Save**.
+
+{{< hint type=caution title="macOS soft mounts can fail during failover" >}}
+macOS clients that connect through Finder (**Go > Connect to Server** or <kbd>Cmd</kbd>+<kbd>K</kbd>) create soft mounts.
+Soft mounts time out after about 12 seconds, which is typically shorter than the time a failover takes to complete.
+If a failover occurs while a soft mount is active, Finder can show this error:
+
+*The operation can't be completed because an unexpected error occurred (error code 100060).*
+
+If this error appears, retry the operation after the failover completes.
+Mounts created with the `mount_smbfs` command are hard mounts by default and tolerate brief disruptions better.
+{{< /hint >}}
 
 ## Enabling Spotlight Search for macOS
 
@@ -487,6 +492,9 @@ Open **Finder > Go > Connect To Server**
 Enter the SMB address as follows: <code>smb://<i>192.168.1.111</i></code>.
 
 Input the username and password for the user assigned to that pool or a guest user if the share has guest access.
+
+On HA systems with Stateful Failover enabled, Finder mounts can return an error during failover events.
+See [Enabling SMB Stateful Failover](#enabling-smb-stateful-failover) for details.
 
 For further tuning in Mac OS, Apple provides some enterprise-specific pointers in their [Adjust SMB browsing behavior in macOS](https://support.apple.com/en-us/102064) article.
 
