@@ -84,7 +84,7 @@ After the failover completes, [sign in to the UI]({{< ref "UpdateHA#signing-in-a
 
 ### Signing In after Failover
 
-Sign in to the TrueNAS UI when the login screen shows. If using the root user to sign in and you have not created the full admin user, create the admin account (see step 2 below). If using admin, continue to the next step.
+Sign in to the TrueNAS UI when the login screen shows. If you sign in as the root user and have not created the admin user, create it now (see step 2). If you sign in as admin, continue to step 1.
 
 1. Verify the system license after the update. Go to **System > General Settings**.
    Verify the license information in the screenshot of the **Support** card you took before the update matches the information on the **Support** card after updating the system.
