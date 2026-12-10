@@ -63,13 +63,12 @@ To update your Enterprise (HA) system to the latest TrueNAS release, log into th
 
 <div style="margin-left: 33px">{{< include file="/static/includes/SecretSeed.md" >}}</div>
 
-   For automatic updates, after saving the configuration file and secret seed, a confirmation dialog opens.
-   Click **Install** to begin the automatic update to both controllers.
-   TrueNAS downloads the files to the active controller, then transfers them to the standby controller.
+   For an automatic update, a confirmation dialog opens after you save the configuration file and secret seed.
+   Click **Install**. TrueNAS downloads the files to the active controller, then transfers them to the standby controller.
 
-   If manually installing the update, after saving the config file and secret seed the **Manual Update** screen opens.
-   Click **Choose File** on the **Manual Update** screen, use the file browser to select the <kbd>update</kbd> file downloaded to your system, then click **Apply Update** to start the update process.
-   TrueNAS applies the update to the active controller first, and then sends it to the standby controller.
+   For a manual update, the **Manual Update** screen opens after you save the configuration file and secret seed.
+   Click **Choose File**, select the <kbd>update</kbd> file in the file browser, then click **Apply Update**.
+   TrueNAS applies the update to the active controller first, then sends it to the standby controller.
 
    The UI shows the progress for each controller separately, labeling them as active or standby.
    The standby controller reboots automatically and comes back online with the new version.
