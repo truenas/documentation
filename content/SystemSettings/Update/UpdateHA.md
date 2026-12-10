@@ -34,9 +34,9 @@ If the system does not have an administrative user account, [create the admin us
 
 Take a screenshot of the license information found on the **Support** card on the **System > General Settings** screen. You use this to verify the license after the update.
 
-We recommend saving a system debug before updating the system. The system config file is saved as part of the update process below. To save a debug file, go to **System > General Settings** and click **Save Debug**.
+Save a system debug file before you update. To save it, go to **System > General Settings** and click **Save Debug**. The update process saves the system configuration file.
 
-The system must be healthy and failover enabled before you start the update. The system should show an alert at the top of any screen, on the **Alerts** panel accessed from the top toolbar, and on the **Update** screen if there is a problem with the HA system or failover. If not healthy, TrueNAS does not show the option to update the system. Contact Support for more information on resolving issues with your TrueNAS system.
+The system must be healthy, and failover must be enabled, before you start the update. If there is a problem with the HA system or failover, TrueNAS shows an alert at the top of any screen, in the **Alerts** panel on the top toolbar, and on the **Update** screen. If the system is not healthy, TrueNAS does not show the option to update. Contact TrueNAS Enterprise Support to resolve the issue.
 
 {{< hint type=note title="SMB sessions and updates" >}}
 TrueNAS 27 and later keeps SMB sessions across the controller failovers that occur during an update when **Stateful Failover** is enabled, so you do not need to disable it before updating.
