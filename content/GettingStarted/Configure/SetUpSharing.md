@@ -76,7 +76,7 @@ To set up a basic SMB share from the **Add SMB** screen:
       Continue expanding until reaching the storage location of the existing dataset or where you want to create a new dataset for the share.
       Click on the exiting dataset to populate the field with the full path, or click **Create Dataset** to enter a name for a new dataset and the share.
 
-      {{< trueimage src="/images/Shares/AddSMBPath.png" alt="Add SMB Path" id="Add SMB Path" >}}
+      {{< trueimage src="/images/SCALE/Shares/AddSMBPath.png" alt="Add SMB Path" id="Add SMB Path" >}}
 
       {{< include file="/static/includes/FileExplorerFolderIcons.md" >}}
 
@@ -96,7 +96,7 @@ To set up a basic SMB share from the **Add SMB** screen:
 
    a. Click on <span class="material-icons">share</span> **Edit Share ACL** icon to open the **Edit Share ACL** screen.
 
-   {{< trueimage src="/images/Shares/SMBShareACLScreen.png" alt="SMB Share ACL Screen" id="SMB Share ACL Screen" >}}
+   {{< trueimage src="/images/SCALE/Shares/SMBShareACLScreen.png" alt="SMB Share ACL Screen" id="SMB Share ACL Screen" >}}
 
    b. Select either **User** in **Who**, then the user name in **User**, and then set the permission level using **Permissions** and **Type**.
 
@@ -109,7 +109,7 @@ To set up a basic SMB share from the **Add SMB** screen:
 
    a. Click on <span class="material-icons">share</span> **Edit Filesystem ACL** icon to open the **Edit ACL** screen for the dataset.
 
-   {{< trueimage src="/images/Shares/SMBACLEditor.png" alt="Edit ACL Screen for Share Dataset" id="Edit ACL Screen for Share Dataset" >}}
+   {{< trueimage src="/images/SCALE/Shares/SMBACLEditor.png" alt="Edit ACL Screen for Share Dataset" id="Edit ACL Screen for Share Dataset" >}}
 
    b. Select the **Owner** and **Group** and click **Apply Owner** and **Apply Group**.
       With **Who** set to **Owner**, set the permission level using **Permissions** and **Type**.
@@ -126,7 +126,7 @@ To set up a basic SMB share from the **Add SMB** screen:
 
    b. Enter the TrueNAS user account credentials created on the TrueNAS system.
 
-   {{< trueimage src="/images/Shares/FileExplorerEnterSMBCredentials.png" alt="File Explorer Enter SMB Credentials" id="File Explorer Enter SMB Credentials" >}}
+   {{< trueimage src="/images/SCALE/Shares/FileExplorerEnterSMBCredentials.png" alt="File Explorer Enter SMB Credentials" id="File Explorer Enter SMB Credentials" >}}
 
    c. Begin browsing the dataset.
 
@@ -150,7 +150,7 @@ To set up NFS sharing from the **Add NFS** screen:
       Continue expanding until reaching the storage location of the existing dataset or where you want to create a new dataset for the share.
       Click on the exiting dataset to populate the field with the full path, or click **Create Dataset** to enter a name for a new dataset and the share.
 
-      {{< trueimage src="/images/Shares/AddNFSSharePath.png" alt="Add NFS Share Path" id="Add NFS Share Path" >}}
+      {{< trueimage src="/images/SCALE/Shares/AddNFSSharePath.png" alt="Add NFS Share Path" id="Add NFS Share Path" >}}
 
       {{< include file="/static/includes/FileExplorerFolderIcons.md" >}}
 

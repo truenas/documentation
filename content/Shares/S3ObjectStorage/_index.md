@@ -33,10 +33,10 @@ S3 access does not descend into child datasets.
 Child datasets of a bucket dataset do not appear in the bucket.
 
 {{< hint type=note >}}
-The S3 feature displays an **Early Access** label in the TrueNAS UI.
+TrueNAS Object Storage displays an **Early Access** label in the TrueNAS UI.
 {{< /hint >}}
 
-S3 object storage in TrueNAS has three parts:
+TrueNAS Object Storage has three parts:
 
 * The **S3** service, which listens for client requests.
   Configure it from the **Object Storage (S3) Buckets** card on the **Shares** screen.
@@ -48,8 +48,8 @@ S3 object storage in TrueNAS has three parts:
 
 ## TrueNAS Object Storage and Cloud Sync
 
-S3 object storage and cloud sync tasks both use the S3 protocol, but they move data in opposite directions.
-S3 object storage makes TrueNAS an S3 server that other systems send data to.
+TrueNAS Object Storage and cloud sync tasks both use the S3 protocol, but they move data in opposite directions.
+TrueNAS Object Storage makes the system an S3 server that other systems send data to.
 A cloud sync task makes TrueNAS an S3 client that sends data to, or pulls data from, an external provider such as Amazon S3 or Storj.
 See [Cloud Sync Tasks]({{< ref "/DataProtection/CloudSyncTasks/_index.md" >}}) to back up TrueNAS data to an external S3 provider.
 
