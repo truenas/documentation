@@ -289,7 +289,7 @@ Possible card details include:
 * **Last Scan Duration** shows the time, in minutes and seconds, that the last scrub ran.
 * **Deduplication Table** only shows if a dedup VDEV is added to the pool. Shows the size of the deduplication table.
 
-{{< trueimage src="/images/SCALE/Storage/StorageDashboardDiskHealthCard.png" alt="Storage Health Card" id="Storage Health Card" >}}
+{{< trueimage src="/images/SCALE/Storage/StorageDashboardDiskHealthWidget.png" alt="Storage Health Card" id="Storage Health Card" >}}
 
 **Scrub Now** opens the **Scrub Pool** dialog. **Start Scrub** in the **Scrub Pool** dialog runs a check on the data integrity of the pool.
 Scrubs identify data integrity problems, detect silent data corruptions caused by transient hardware issues, and provide early disk failure alerts.
