@@ -46,7 +46,6 @@ Adding SED passwords in the web interface also allows TrueNAS to automatically u
 
 A password-protected SED protects the data stored on the device when the device is physically removed from the system.
 This allows secure disposal of the device without having to first wipe the contents.
-Repurposing a SED on another system requires the SED password or a full cryptographic erase with [PSID revert](https://github.com/Drive-Trust-Alliance/sedutil/blob/master/docs/sedutil-cli.8#L66).
 
 ## Deploying SEDs
 
