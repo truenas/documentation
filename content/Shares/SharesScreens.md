@@ -24,7 +24,7 @@ The **Object Storage (S3) Buckets** and **WebShare** cards also show an **Early 
 | **UNIX (NFS) Shares** | Lists NFS shares on the system. See [NFS Shares Screens]({{< ref "NFSSharesScreens" >}}). |
 | **Block (iSCSI/FC) Share Targets** | Lists iSCSI and Fibre Channel share targets on the system. See [Block (iSCSI) Share Target Screens]({{< ref "iSCSISharesScreens" >}}). |
 | **NVMe-oF Subsystems** | Lists NVMe over Fabrics (NVMe-oF) subsystems on the system. See [NVMe-oF Share Screens]({{< ref "nvme-of-screens" >}}). |
-| **Object Storage (S3) Buckets** | Lists S3 object storage buckets on the system. See [Object Storage Buckets Screens]({{< ref "S3BucketsScreens" >}}). |
+| **Object Storage (S3) Buckets** | Lists TrueNAS Object Storage buckets on the system. See [Object Storage Buckets Screens]({{< ref "S3BucketsScreens" >}}). |
 | **WebShare** | Lists WebShare shares on the system. See [WebShare Shares Screens]({{< ref "WebShareSharesScreens" >}}). |
 {{< /truetable >}}
 
