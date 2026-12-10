@@ -78,6 +78,15 @@ The `force_remove_ix_volumes` parameter on `app.delete` is removed in TrueNAS 27
 
 ## Deprecated Features (Removal in Future Versions)
 
+### Built-in sedutil-cli utility
+
+{{< deprecation-status deprecated="27" removing="28" >}}
+
+TrueNAS 27 deprecates the built-in `sedutil-cli` utility for managing self-encrypting drives (SED) from the command line. TrueNAS 28 removes it.
+SED management is an Enterprise-licensed feature, and using the built-in utility on TrueNAS Community Edition has been an unsupported configuration since 25.04.
+TrueNAS Community Edition users who manage SEDs from the command line should move to a third-party tool such as [sedutil-cli](https://github.com/Drive-Trust-Alliance/sedutil) before upgrading to 28.
+TrueNAS does not support third-party tools and does not recommend them for production operation.
+
 ### JSON-RPC API Methods
 
 #### Legacy Authentication Methods
