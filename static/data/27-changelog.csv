@@ -5178,3 +5178,155 @@ The Mac's connection fails because the share's dataset isn't mounted, and Time M
 
 Also: turning `auto_dataset_creation` off drops `%U` from the share path, so a single share can't keep per-user folders without auto-creation.
 ",27.0.0,27.1.0,28.0.0-BETA.1,,Done,22/Nov/26 3:32 PM,23/Nov/26 2:19 PM,High,Complete,27.0.0-RC.1,,,,COMMUNITY_USER,,,,,
+Bug,NAS-145691,164356,Intel Arc drivers missing in TrueNAS 27,"After upgrading from 25.10.8 (where Plex hardware transcoding on the A380 worked), boot shows:
+i915 0000:2e:00.0: Direct firmware load for i915/dg2_dmc_ver2_08.bin failed with error -2
+GT0: GuC firmware i915/dg2_guc_70.bin: fetch failed -ENOENT
+GT0: Failed to initialize GPU, declaring it wedged!
+The DG2 GuC/DMC firmware files appear to be missing from 27.0.0's linux-firmware. Hardware transcoding in apps (Plex) is unavailable. Board ASRock Rack X470D4U2-2T.",27.0.1,27.1.0,,,Done,08/Dec/26 3:05 PM,10/Dec/26 4:15 PM,High,Complete,27.0.0,,,,COMMUNITY_USER,,,,,
+Bug,NAS-145696,164366,SMB service won't start coming from RC1 to TNAS 27,"Try starting SMB Service, and this error happens.
+
+Error Name: ETIMEDOUT
+Error Code: 110
+Reason: [ETIMEDOUT] Timed out while starting the service
+Error Class: CallError
+Trace: Traceback (most recent call last):
+  File ""/usr/lib/python3/dist-packages/middlewared/plugins/service.py"", line 209, in start
+    await service_object.after_start()
+  File ""/usr/lib/python3/dist-packages/middlewared/plugins/service_/services/cifs.py"", line 20, in after_start
+    await self.call2(self.s.truesearch.configure)
+  File ""/usr/lib/python3/dist-packages/middlewared/utils/service/call_mixin.py"", line 49, in call2
+    return await self.middleware.call2(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File ""/usr/lib/python3/dist-packages/middlewared/main.py"", line 1340, in call2
+    return await self._call(
+           ^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File ""/usr/lib/python3/dist-packages/middlewared/main.py"", line 935, in _call
+    return await methodobj(*prepared_call.args, **prepared_call.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/plugins/truesearch.py"", line 419, in configure
+    done = await (await self.middleware.call('service.control', verb, 'truesearch')).wait(raise_error=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/job.py"", line 513, in wait
+    await self._finished.wait()
+  File ""/usr/lib/python3.13/asyncio/locks.py"", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/usr/lib/python3/dist-packages/middlewared/plugins/service.py"", line 185, in start
+    async with asyncio.timeout(options['timeout']):
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3.13/asyncio/timeouts.py"", line 116, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ""/usr/lib/python3/dist-packages/middlewared/api/base/server/ws_handler/rpc.py"", line 375, in process_method_call
+    result = await method.call(app, id_, params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/api/base/server/method.py"", line 76, in call
+    result = await result.wait(raise_error=True, raise_error_forward_classes=(Exception,))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/job.py"", line 519, in wait
+    raise self.exc_info[1]
+  File ""/usr/lib/python3/dist-packages/middlewared/job.py"", line 580, in run
+    await self.future
+  File ""/usr/lib/python3/dist-packages/middlewared/job.py"", line 624, in __run_body
+    rv = await self.method(*args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/api/base/decorator.py"", line 219, in wrapped
+    result = await func(*args)
+             ^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/plugins/service.py"", line 163, in control
+    return await getattr(self, verb.lower())(app, service, options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/api/base/decorator.py"", line 219, in wrapped
+    result = await func(*args)
+             ^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3/dist-packages/middlewared/plugins/service.py"", line 231, in start
+    raise CallError('Timed out while starting the service', errno.ETIMEDOUT)
+middlewared.service_exception.CallError: [ETIMEDOUT] Timed out while starting the service
+",27.0.1,27.1.0,N/A,,Done,08/Dec/26 4:29 PM,09/Dec/26 3:56 PM,High,Complete,27.0.0,,,,COMMUNITY_USER,,,,,
+Bug,NAS-145730,164417,TrueNAS 27 Bug NAS-144724. It might not be solved in final version of 27?,"As per my forum post here https://forums.truenas.com/t/truenas-27-bug-nas-144724-it-might-not-be-solved-in-final-version-of-27/69376
+
+My server is crashing and immediately rebooting when viewing the .ix-virt data sets in the GUI.",27.0.1,27.1.0,28.0.0-BETA.1,N/A,Done,09/Dec/26 2:11 PM,10/Dec/26 8:22 PM,High,Complete,27.0.0,Master - TrueNAS Nightlies,,,COMMUNITY_USER,,,,,
+Defect,NAS-145757,164453,"Samba Security Fixes (December 10, 2026)","Update samba to address the following defects:
+
+
+
+o CVE-2026-120972: SMB session reauthentication allows the user of a session
+                   to change
+
+                   A client can reauthenticate an existing SMB session as a
+                   different user while keeping the signing and encryption
+                   keys of the original authentication. Together with a
+                   captured or relayed authentication of another user this
+                   allows to act as that user. An anonymous session is
+                   enough, so no credentials are needed.
+
+                   [https://www.samba.org/samba/security/CVE-2026-120972.html|https://www.samba.org/samba/security/CVE-2026-120972.html|smart-link] 
+
+
+
+o CVE-2026-126983: AES-128-GMAC signing reuses nonces on SMB3 session binds
+                   (multichannel) and in signed SESSION_SETUP error responses
+
+                   This allows an attacker in a man-in-the-middle position
+                   to forge signed SMB requests and responses of a session.
+                   AES-128-GMAC signing was removed, see below.
+
+                   [https://www.samba.org/samba/security/CVE-2026-126983.html|https://www.samba.org/samba/security/CVE-2026-126983.html|smart-link] 
+
+
+
+o CVE-2026-120378: A domain controller can crash winbindd with an invalid
+                   domain index in a name lookup
+
+                   A name lookup reply of a domain controller with a user or
+                   computer without a domain makes winbindd read far behind
+                   the end of an array, which crashes the main winbindd
+                   process.
+
+                   [https://www.samba.org/samba/security/CVE-2026-120378.html|https://www.samba.org/samba/security/CVE-2026-120378.html|smart-link] 
+
+
+
+{noformat}REMOVED FEATURES
+================
+
+AES-128-GMAC signing removed
+----------------------------
+
+The SMB 3.1.1 signing algorithm AES-128-GMAC, which was
+preferred by default since Samba 4.15, reuses nonces when
+a session is bound to an additional connection
+(multichannel), see CVE-2026-126983. As this can't be
+fixed without a protocol change, it was removed from the
+Samba client and server.
+
+The default of ""client smb3 signing algorithms"" and
+""server smb3 signing algorithms"" is now
+""AES-128-CMAC, HMAC-SHA256"". If AES-128-GMAC is still listed
+in an existing configuration, it is ignored with a warning,
+testparm and samba-tool testparm also warn about it.
+
+
+smb.conf changes
+================
+
+  Parameter Name                          Description     Default
+  --------------                          -----------     -------
+  client smb3 signing algorithms          Changed default AES-128-CMAC, HMAC-SHA256
+  server smb3 signing algorithms          Changed default AES-128-CMAC, HMAC-SHA256
+
+{noformat}",27.0.1,SCALE-25.10.9 (Goldeye),,,Done,10/Dec/26 8:14 AM,11/Dec/26 11:33 AM,Blocker,Complete,27.0.0,SCALE-25.10.8 (Goldeye),,,IX_EMPLOYEE,triage_skipped,,,,
