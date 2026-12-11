@@ -3,6 +3,7 @@
     "label": "27",
     "versions": [
       { "value": "all", "label": "27 (All)", "filename": "27-changelog.csv" },
+      { "value": "27.0.1", "label": "27.0.1", "filename": "27.0.1-changelog.csv" },
       { "value": "27.0.0", "label": "27.0.0", "filename": "27.0.0-changelog.csv" },
       { "value": "27.0.0-RC.1", "label": "27.0.0-RC.1", "filename": "27.0.0-rc.1-changelog.csv" },
       { "value": "26.0.0-BETA.3", "label": "26.0.0-BETA.3", "filename": "26.0.0-beta.3-changelog.csv" },
