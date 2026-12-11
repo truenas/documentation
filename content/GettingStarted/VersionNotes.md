@@ -9,7 +9,7 @@ related: false
 use_jump_to_buttons: true
 jump_to_buttons:
   - text: "Latest Changes"
-    anchor: "27.0.0"
+    anchor: "27.0.1"
     icon: "fiber-new"
   - text: "Known Issues"
     anchor: "known-issues"
@@ -38,6 +38,20 @@ jump_to_buttons:
 
 <!-- Hugo-processed content for release notes tab box -->
 <div style="display: none;" id="release-tab-content-source">
+  <div data-tab-id="27.0.1" data-tab-label="27.0.1 Notable Changes">
+
+December 15, 2026
+
+The TrueNAS team is pleased to release TrueNAS 27.0.1!
+
+**Notable changes:**
+
+<!-- Notable changes placeholder -->
+
+<a href="#full-changelog" target="_blank">Click here</a> to see the full 27 changelog or visit the <a href="https://ixsystems.atlassian.net/issues?filter=XXXXX" target="_blank">TrueNAS 27.0.1 Changelog</a> in Jira.
+
+  </div>
+
   <div data-tab-id="27.0.0" data-tab-label="27.0.0 Notable Changes">
 
 December 8, 2026
@@ -428,7 +442,7 @@ For additional resources, see the [Feature Deprecations]({{< ref "Deprecations" 
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '27.0.0');
+    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '27.0.1');
 });
 </script>
 
