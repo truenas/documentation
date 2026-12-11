@@ -7,7 +7,7 @@ aliases:
   - /gettingstarted/scaledeprecations/
 ---
 
-As part of security hardening and improving feature maintainability, there are occasions when TrueNAS SCALE features must be deprecated and removed.
+As part of security hardening and improving feature maintainability, TrueNAS occasionally deprecates and removes features.
 
 This page tracks features removed in 28 and features deprecated in 28 for removal in future versions. Begin planning migrations from these features immediately and note the TrueNAS upgrade paths required when a deprecated feature is in use.
 
