@@ -38,7 +38,7 @@ jump_to_buttons:
 
 <!-- Hugo-processed content for release notes tab box -->
 <div style="display: none;" id="release-tab-content-source">
-  <div data-tab-id="27.0.1" data-tab-label="27.0.1 Notable Changes">
+  <div data-tab-id="27.0.1" data-tab-label="27.0.1">
 
 December 15, 2026
 
@@ -46,13 +46,20 @@ The TrueNAS team is pleased to release TrueNAS 27.0.1!
 
 **Notable changes:**
 
-<!-- Notable changes placeholder -->
+* Updates Samba to fix three security vulnerabilities and removes AES-128-GMAC SMB signing ([NAS-145757](https://ixsystems.atlassian.net/browse/NAS-145757)).
+  The update fixes [CVE-2026-120972](https://www.samba.org/samba/security/CVE-2026-120972.html), where a client could reauthenticate an existing SMB session as a different user, [CVE-2026-126983](https://www.samba.org/samba/security/CVE-2026-126983.html), where AES-128-GMAC signing reuses nonces on SMB3 session binds (multichannel), and [CVE-2026-120378](https://www.samba.org/samba/security/CVE-2026-120378.html), where a domain controller could crash `winbindd` with an invalid domain index in a name lookup. The nonce reuse cannot be fixed without a protocol change, so Samba no longer supports AES-128-GMAC signing. The default SMB3 signing algorithms are now AES-128-CMAC and HMAC-SHA256, and an existing configuration that lists AES-128-GMAC ignores it with a warning.
 
-<a href="#full-changelog" target="_blank">Click here</a> to see the full 27 changelog or visit the <a href="https://ixsystems.atlassian.net/issues?filter=XXXXX" target="_blank">TrueNAS 27.0.1 Changelog</a> in Jira.
+* Fixes a kernel panic when viewing quotas on unmounted encrypted datasets ([NAS-145730](https://ixsystems.atlassian.net/browse/NAS-145730)).
+  Viewing datasets such as `.ix-virt` in the web interface could crash the system and cause an immediate reboot. User, group, and project quota queries and settings failed with `permission denied` on an encrypted dataset that was not mounted, even with its key loaded, and two failing queries at the same time could trigger the panic. ZFS now decrypts the dataset when it holds it for these queries.
+
+* Fixes missing Intel Arc GPU firmware ([NAS-145691](https://ixsystems.atlassian.net/browse/NAS-145691)).
+  Intel Arc GPUs, such as the Arc A380 and Arc Pro B50, could fail to initialize after an upgrade to 27.0.0 because the `i915` and `xe` GPU firmware files were missing, which stopped apps that use the GPU, such as Plex hardware transcoding. TrueNAS now includes the Intel graphics and miscellaneous firmware packages.
+
+<a href="#full-changelog" target="_blank">Click here</a> to see the full 27 changelog or visit the <a href="https://ixsystems.atlassian.net/issues?filter=14779" target="_blank">TrueNAS 27.0.1 Changelog</a> in Jira.
 
   </div>
 
-  <div data-tab-id="27.0.0" data-tab-label="27.0.0 Notable Changes">
+  <div data-tab-id="27.0.0" data-tab-label="27.0.0">
 
 December 8, 2026
 
@@ -404,12 +411,8 @@ These are ongoing issues that can affect multiple versions in the 27 series.
   After an upgrade, a single-node TrueNAS system joined to FreeIPA can have Kerberos-dependent services, such as SMB, unavailable until the system is rebooted.
   Changes to the FreeIPA configuration can also leave the `winbindd` service stale until it restarts.
   If you use FreeIPA, reboot the system after upgrading. A fix is in progress for a future release.
-* Intel Arc GPUs can fail to initialize after upgrading to TrueNAS 27.0.0 ([NAS-145691](https://ixsystems.atlassian.net/browse/NAS-145691)).
-  Systems with an Intel Arc GPU, such as an Arc A380 or Arc Pro B50, can report missing GPU firmware at boot, for example `i915/dg2_guc_70.bin`, `i915/dg2_dmc_ver2_08.bin`, or `xe/bmg_guc_70.bin`.
-  The GPU then fails to initialize, and apps that use it, such as Plex hardware transcoding, stop working.
-  TrueNAS is investigating.
 
-<a href="https://ixsystems.atlassian.net/issues/?filter=14776" target="_blank">See the latest status on Jira</a> for public issues discovered in TrueNAS 27 that are being resolved in a future TrueNAS release.
+<a href="https://ixsystems.atlassian.net/issues/?filter=14780" target="_blank">See the latest status on Jira</a> for public issues discovered in TrueNAS 27 that are being resolved in a future TrueNAS release.
 
 See the [Release Notes](https://forums.truenas.com/c/release-notes/13) section of the TrueNAS forum for ongoing updates about known issues, investigations, and statistics about TrueNAS releases.
 
@@ -465,7 +468,6 @@ initializeChangelogTableForTabs('27');
 * TrueNAS 27 supports only 30 and 60 second two-factor authentication (2FA) token intervals. Upgrading from 25.10 clears the stored 2FA secret for any account with a different interval, and that account has no working 2FA until the user sets it up again. Renew the 2FA secret for affected accounts before upgrading. See [Two-Factor Authentication](#two-factor-authentication).
 * Legacy virtual machines created from the **Instances** screen, still shown on the **Containers** screen in TrueNAS 25.10, are not migrated to TrueNAS 27. The VM disk stays on the pool, but you must re-create the VM and reattach the disk. Record each VM configuration and take a snapshot before upgrading. Containers migrate automatically at the first boot after upgrading, except on HA-capable TrueNAS Enterprise systems. See [Containers and Virtual Machines](#containers-virtual-machines).
 * TrueNAS Enterprise HA systems get SMB stateful failover in TrueNAS 27. Updating from an earlier release to TrueNAS 27 does not preserve SMB sessions during the failovers that occur in the update, so SMB clients can experience a brief disruption. Updates from TrueNAS 27 onward preserve SMB sessions, and you do not need to disable **Stateful Failover** before updating. See [Enabling SMB Stateful Failover]({{< ref "/Shares/SMB/AddManageSMBShares.md#enabling-smb-stateful-failover" >}}).
-* Check whether the system uses an Intel Arc GPU. Intel Arc GPUs can fail to initialize after updating to 27.0.0, and apps that use the GPU stop working ([NAS-145691](https://ixsystems.atlassian.net/browse/NAS-145691)). Consider delaying the update until a fix is available.
 
 {{< include file="/static/includes/AppsUnversionedAdmonition.md" >}}
 
