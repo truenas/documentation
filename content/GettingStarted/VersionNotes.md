@@ -39,6 +39,7 @@ jump_to_buttons:
 December 15, 2026
 
 The TrueNAS team is pleased to release TrueNAS 25.10.9!
+This maintenance release updates the Linux kernel to v6.12.120, which includes the fix for NFS2ROOT (CVE-2026-99362), and updates Samba to fix three security vulnerabilities. It also fixes a Web Shell file descriptor leak that could stop the web interface from loading.
 
 **Notable changes:**
 
