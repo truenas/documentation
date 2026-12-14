@@ -120,7 +120,7 @@ Keep task settings simple and predictable. For each protected dataset, define ho
   - Review existing snapshots first. Changes to the **Naming Schema**, **Schedule**, **Dataset**, **Recursive**, or **Exclude** settings can affect which existing snapshots the task manages. 
   - Changing **Snapshot Lifetime** can affect how long the system retains those snapshots. Review the effect on existing snapshots and preserve their original removal dates when appropriate.
 
-* Verify New Task Settings
+### Verify New Task Settings
   - Creating a new task does not automatically transfer management of existing snapshots. Verify that the new task settings match the snapshots you intend it to manage.
 
 For help with a high snapshot count, see [Troubleshooting a High Snapshot Count]({{< ref "/Datasets/Snapshots/CreatingSnapshots.md#troubleshooting-a-high-snapshot-count" >}})
