@@ -71,12 +71,28 @@ You can also click the **Manage Snapshots** link on the **Data Protection** widg
 
 6. Click **Save** to create the snapshot.
 
-## Troubleshooting a High Snapshot Count
+## Snapshot Best Practices and Troubleshooting
 
-1. Identify which datasets and naming families contribute the most snapshots.
-2. Determine whether a periodic snapshot task still requires the snapshots, whether they have preserved removal dates, or lack automatic expiration for each family.
-3. Check replication dependencies, holds, and clones before proposing deletion.
+### Best Practices
 
-Do not shorten required retention or bulk-delete snapshots only to clear the warning. Fix the policy or unmanaged snapshot family responsible for the continued growth.
+Keep snapshot policies simple and predictable. For each protected dataset, define how often it needs recovery points and how long they must remain available.
+
+TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the number of snapshots a periodic snapshot task produces, see [Periodic Snapshot Task best practices]({{< ref "/DataProtection/PeriodicSnapshotTasks/AddingPeriodicSnapshotTasks.md#periodic-snapshot-task-best-practices" >}}).
+
+### Troubleshooting a High Snapshot Count
+
+1. Go to **Data Protection > Periodic Snapshot Tasks** and click **Snapshots**, or click **Manage Snapshots** on the **Data Protection** widget on the **Datasets** screen.
+   The **Snapshots** screen displays the list of snapshots.
+
+2. Search by dataset name and review the snapshot names to find the datasets and naming schemas that produce the most snapshots.
+
+3. Compare those snapshot names to the **Naming Schema** of each task on the **Periodic Snapshot Tasks** widget.
+   Snapshots that match no task naming schema are not managed by a task and do not expire automatically.
+
+4. Before you delete any snapshots, confirm that no replication task, hold, or clone depends on them.
+
+{{< hint type=warning >}}
+Do not shorten required retention or bulk-delete snapshots only to clear the warning. Fix the task settings or the unmanaged snapshots that cause the growth.
+{{< /hint >}}
 
 {{<include file="/static/includes/addcolumnorganizer.md">}}
