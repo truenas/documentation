@@ -43,6 +43,7 @@ jump_to_buttons:
 December 15, 2026
 
 The TrueNAS team is pleased to release TrueNAS 27.0.1!
+This is a maintenance release that updates Samba to fix three security vulnerabilities and updates the Linux kernel to 6.18.67. It also fixes a ZFS kernel panic on unmounted encrypted datasets, the SMB service and WebShare failing to start on systems with many TrueSearch indexed datasets, and missing Intel Arc GPU firmware.
 
 **Notable changes:**
 
@@ -51,6 +52,9 @@ The TrueNAS team is pleased to release TrueNAS 27.0.1!
 
 * Fixes a kernel panic when viewing quotas on unmounted encrypted datasets ([NAS-145730](https://ixsystems.atlassian.net/browse/NAS-145730)).
   Viewing datasets such as `.ix-virt` in the web interface could crash the system and cause an immediate reboot. User, group, and project quota queries and settings failed with `permission denied` on an encrypted dataset that was not mounted, even with its key loaded, and two failing queries at the same time could trigger the panic. ZFS now decrypts the dataset when it holds it for these queries.
+
+* Fixes the SMB service and WebShare failing to start on systems with many TrueSearch indexed datasets ([NAS-145696](https://ixsystems.atlassian.net/browse/NAS-145696)).
+  TrueSearch built a startup status message that listed every monitored dataset. Systemd drops messages longer than 4,096 bytes, so with about 170 or more monitored datasets the TrueSearch service never reported that it was ready, and starting the SMB service timed out while it waited. TrueSearch now limits the status message to 1,024 bytes and shows only a count of indexed datasets when there are more than 8 indexing targets.
 
 * Fixes missing Intel Arc GPU firmware ([NAS-145691](https://ixsystems.atlassian.net/browse/NAS-145691)).
   Intel Arc GPUs, such as the Arc A380 and Arc Pro B50, could fail to initialize after an upgrade to 27.0.0 because the `i915` and `xe` GPU firmware files were missing, which stopped apps that use the GPU, such as Plex hardware transcoding. TrueNAS now includes the Intel graphics and miscellaneous firmware packages.
@@ -83,7 +87,7 @@ The TrueNAS team is pleased to release TrueNAS 27.0.0!
 **Performance and Stability:**
 
 * **OpenZFS 2.4** - Hybrid pool support, physical block rewriting, default user, group, and project quotas, and scrubs limited to a set time window. See [OpenZFS Feature Flags](#zfs-feature-flags).
-* **Linux Kernel 6.18** - See [Software Component Versions](#software-component-versions).
+* **Linux Kernel 6.18** - Includes the fix for CVE-2026-99362 (NFS2ROOT), a heap overflow in the Linux NFS server that affects NFSv4.1 and NFSv4.2. See the [NFS2ROOT impact statement](https://security.truenas.com/scale/impact-statements/cve-2026-99362-nfs2root/) and [Software Component Versions](#software-component-versions).
 * **Samba 4.24** - See the [Samba 4.24.4 Release Notes](https://www.samba.org/samba/history/samba-4.24.4.html).
 * **NVIDIA Driver** - The 580 Long Term Support branch, supported through August 2028.
 * **SMB** - Faster directory listings for macOS clients, faster dataset creation with the SMB, multiprotocol, and apps presets, and SMB3 unix extensions on multi-protocol shares.
