@@ -114,7 +114,7 @@ Keep task settings simple and predictable. For each protected dataset, define ho
     
     For example, a recursive task covering 400 datasets and zvols, including the selected parent, with one daily snapshot retained for 30 days produces approximately 12,000 snapshots. Retaining 14 daily recovery points instead produces approximately 5,600, leaving room for other snapshots and future growth. TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000.
 
-* Understand Overlapping Tasks
+### Understand Overlapping Tasks
   - When periodic snapshot tasks cover the same dataset and generate the same snapshot name at an overlapping scheduled time, they share one snapshot.
     That snapshot remains protected until all applicable task retention periods have expired. Different naming schemas can generate separate snapshots at the same scheduled time, increasing the total snapshot count.
 
