@@ -118,7 +118,7 @@ Keep task settings simple and predictable. For each protected dataset, define ho
   - When periodic snapshot tasks cover the same dataset and generate the same snapshot name at an overlapping scheduled time, they share one snapshot.
     That snapshot remains protected until all applicable task retention periods have expired. Different naming schemas can generate separate snapshots at the same scheduled time, increasing the total snapshot count.
 
-* Review Existing Snapshots
+### Review Existing Snapshots
   - Review existing snapshots first. Changes to the **Naming Schema**, **Schedule**, **Dataset**, **Recursive**, or **Exclude** settings can affect which existing snapshots the task manages. 
   - Changing **Snapshot Lifetime** can affect how long the system retains those snapshots. Review the effect on existing snapshots and preserve their original removal dates when appropriate.
 
