@@ -100,7 +100,7 @@ These snapshots get destroyed at the end of 3 years.
 
 ## Periodic Snapshot Task Best Practices
 
-Keep task settings simple and predictable. For each protected dataset, define how often it needs recovery points and how long they must remain available, then set the task Schedule and Snapshot Lifetime to match.
+Keep task settings simple and predictable. For each protected dataset, define how often it needs recovery points and how long they must remain available. Then set the task **Schedule** and **Snapshot Lifetime** to match.
 
 * Use Default Naming Schemas
   - Use the default **Naming Schema**, *auto-%Y-%m-%d_%H-%M*, unless a custom schema serves a specific operational need. Keep the schema consistent, because TrueNAS uses it to identify which snapshots to retain and replicate.
