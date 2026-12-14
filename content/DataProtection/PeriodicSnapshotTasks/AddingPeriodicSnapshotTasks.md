@@ -102,7 +102,7 @@ These snapshots get destroyed at the end of 3 years.
 
 Keep task settings simple and predictable. For each protected dataset, define how often it needs recovery points and how long they must remain available. Then set the task **Schedule** and **Snapshot Lifetime** to match.
 
-* Use Default Naming Schemas
+### Use Default Naming Schemas
   - Use the default **Naming Schema**, *auto-%Y-%m-%d_%H-%M*, unless a custom schema serves a specific operational need. Keep the schema consistent, because TrueNAS uses it to identify which snapshots to retain and replicate.
   - Avoid embedding retention periods such as *7day* or *monthly* in the **Naming Schema**. These labels do not control expiration and can become misleading if the task **Snapshot Lifetime** or **Schedule** changes. Use the task configuration to define frequency and retention.
 
