@@ -1,0 +1,18 @@
+## TrueNAS 27.0.1
+TrueNAS 27.0.1 is a maintenance release of TrueNAS 27. It includes Samba security fixes, fixes a ZFS kernel panic, restores Intel Arc GPU firmware, and fixes the SMB service and WebShare failing to start on systems with many TrueSearch indexed datasets.
+
+==**Breaking Changes:** None.==
+
+- **Improvements:** Linux kernel 6.18.67 and a Samba update that fixes CVE-2026-120972, CVE-2026-126983, and CVE-2026-120378. Samba no longer supports AES-128-GMAC SMB signing, so the default SMB3 signing algorithms are now AES-128-CMAC and HMAC-SHA256.
+- **Critical Bug Fixes:** Resolved a kernel panic when viewing quotas on unmounted encrypted datasets, the SMB service and WebShare failing to start on systems with about 170 or more TrueSearch indexed datasets, and missing firmware that stopped Intel Arc GPUs from initializing.
+
+=== **Key Known Issues:** Updating from 25.10.X disrupts two-factor authentication for accounts with a token interval other than 30 or 60 seconds. The **Backup Tasks** dashboard card does not display TrueCloud Backup or periodic snapshot tasks. Single-node systems joined to FreeIPA can need a reboot after upgrading before Kerberos-dependent services work. On TrueNAS Enterprise HA systems with SMB Stateful Failover enabled, macOS clients can show an error in Finder during a failover. ===
+
+**Pre-Update Actions (updating from 25.10.X):**
+  - Verify two-factor authentication accounts use a 30 or 60 second token interval.
+  - Migrate REST API integrations to the [WebSocket API](https://api.truenas.com/).
+  - Record the configuration and disk location of each legacy virtual machine before upgrading.
+
+**Pre-Update Actions (updating from 27.0.0 or 27.0.0-RC.1):** None required.
+
+**[Version Recommendations](https://www.truenas.com/software-status/)** | **[Full Release Notes](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#27.0.1)** | **[Known Issues](https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#known-issues)** | **[Enterprise Support](https://support.truenas.com/)** | **[Forums](https://forums.truenas.com/)**
