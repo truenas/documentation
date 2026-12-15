@@ -1,0 +1,10 @@
+## TrueNAS 25.10.9
+
+This maintenance release updates the Linux kernel and Samba to fix security vulnerabilities and fixes a Web Shell file descriptor leak that could stop the web interface from loading.
+
+- **Security:** Updates the Linux kernel to v6.12.120, which includes the fix for CVE-2026-99362 (NFS2ROOT), a heap overflow in the Linux NFS server that affects NFSv4.1 and NFSv4.2. Updates Samba to fix CVE-2026-120972, CVE-2026-126983, and CVE-2026-120378, and removes AES-128-GMAC SMB signing. The default SMB3 signing algorithms are now AES-128-CMAC and HMAC-SHA256.
+- **Critical Bug Fixes:** Fixes Web Shell sessions leaking terminal file descriptors. After many sessions, the middleware reached its open file limit, the web interface stopped at "Connecting to TrueNAS", and API connections timed out.
+
+**Pre-Update Actions:** None required when updating from 25.10.8.
+
+**[Version Recommendations](https://www.truenas.com/software-status/)** | **[Full Release Notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.9)** | **[Known Issues](https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#known-issues)** | **[Enterprise Support](https://support.truenas.com/)** | **[Forums](https://forums.truenas.com/)**

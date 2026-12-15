@@ -8,7 +8,7 @@ related: false
 use_jump_to_buttons: true
 jump_to_buttons:
   - text: "Latest Changes"
-    anchor: "25.10.8"
+    anchor: "25.10.9"
     icon: "fiber-new"
   - text: "Known Issues"
     anchor: "known-issues"
@@ -34,7 +34,30 @@ jump_to_buttons:
 
 <!-- Hugo-processed content for release notes tab box -->
 <div style="display: none;" id="release-tab-content-source">
-  <div data-tab-id="25.10.8" data-tab-label="25.10.8">
+  <div data-tab-id="25.10.9" data-tab-label="25.10.9">
+
+December 15, 2026
+
+The TrueNAS team is pleased to release TrueNAS 25.10.9!
+This maintenance release updates the Linux kernel to v6.12.120, which includes the fix for NFS2ROOT (CVE-2026-99362), and updates Samba to fix three security vulnerabilities. It also fixes a Web Shell file descriptor leak that could stop the web interface from loading.
+
+**Notable changes:**
+
+* Updates the Linux kernel to the latest 6.12 LTS release (v6.12.120) to address upstream CVEs.
+  The update includes the fix for CVE-2026-99362 (NFS2ROOT), a heap overflow in the Linux NFS server that affects NFSv4.1 and NFSv4.2. See the [NFS2ROOT impact statement](https://security.truenas.com/scale/impact-statements/cve-2026-99362-nfs2root/) for affected versions and mitigations.
+
+* Updates Samba to fix three security vulnerabilities and removes AES-128-GMAC SMB signing ([NAS-145757](https://ixsystems.atlassian.net/browse/NAS-145757)).
+  The update fixes [CVE-2026-120972](https://www.samba.org/samba/security/CVE-2026-120972.html), where a client could reauthenticate an existing SMB session as a different user, [CVE-2026-126983](https://www.samba.org/samba/security/CVE-2026-126983.html), where AES-128-GMAC signing reuses nonces on SMB3 session binds (multichannel), and [CVE-2026-120378](https://www.samba.org/samba/security/CVE-2026-120378.html), where a domain controller could crash `winbindd` with an invalid domain index in a name lookup. The nonce reuse cannot be fixed without a protocol change, so Samba no longer supports AES-128-GMAC signing. The default SMB3 signing algorithms are now AES-128-CMAC and HMAC-SHA256, and an existing configuration that lists AES-128-GMAC ignores it with a warning.
+
+* Fixes **Shell** sessions leaking terminal file descriptors ([NAS-145376](https://ixsystems.atlassian.net/browse/NAS-145376)).
+  Each **Shell** session opened a pseudoterminal file descriptor in `middlewared` and did not close it. This applied to host, app, VM, and instance shells. After many sessions, `middlewared` reached its open file limit, the web interface stopped at "Connecting to TrueNAS", and API connections timed out. TrueNAS now closes the descriptor when the session ends.
+
+<a href="#full-changelog" target="_blank">Click here</a> to see the full 25.10 changelog or visit the <a href="https://ixsystems.atlassian.net/issues/?filter=14812" target="_blank">TrueNAS 25.10.9 (Goldeye) Changelog</a> in Jira.
+
+  </div>
+  <div data-tab-id="25.10.1-25.10.8" data-tab-label="25.10.1 – 25.10.8">
+
+{{< expand "25.10.8 Notable Changes" "v" >}}
 
 November 5, 2026
 
@@ -78,8 +101,7 @@ This release updates the Linux kernel to address more than 1,600 upstream CVEs. 
 
 <a href="#full-changelog" target="_blank">Click here</a> to see the full 25.10 changelog or visit the <a href="https://ixsystems.atlassian.net/issues/?filter=14737" target="_blank">TrueNAS 25.10.8 (Goldeye) Changelog</a> in Jira.
 
-  </div>
-  <div data-tab-id="25.10.1-25.10.7" data-tab-label="25.10.1 – 25.10.7">
+{{< /expand >}}
 
 {{< expand "25.10.7 Notable Changes" "v" >}}
 
@@ -781,7 +803,7 @@ These are ongoing issues that can affect multiple versions in the 25.10 series.
 
   Workaround: After applying a new license, manually refresh the browser page to update the web interface.
 
-<a href="https://ixsystems.atlassian.net/issues?filter=14736" target="_blank">See the latest status on Jira</a> for public issues discovered in 25.10 that are being resolved in a future TrueNAS release.
+<a href="https://ixsystems.atlassian.net/issues?filter=14813" target="_blank">See the latest status on Jira</a> for public issues discovered in 25.10 that are being resolved in a future TrueNAS release.
 
 See the [Release Notes](https://forums.truenas.com/c/release-notes/13) section of the TrueNAS forum for ongoing updates about known issues, investigations, and statistics about TrueNAS releases.
 
@@ -807,7 +829,7 @@ See the [Release Notes](https://forums.truenas.com/c/release-notes/13) section o
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '25.10.7');
+    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '25.10.9');
 });
 </script>
 

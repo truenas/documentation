@@ -1,0 +1,3 @@
+Issue Type,Issue key,Issue id,Summary,Fix versions,Fix versions,Fix versions,Fix versions,Status,Created,Updated,Priority,Resolution,Affects versions,Affects versions,Affects versions,Security Level,Labels,Labels
+Defect,NAS-145757,164453,"Samba Security Fixes (December 10, 2026)",27.0.1,SCALE-25.10.9 (Goldeye),,,Done,10/Dec/26 8:14 AM,11/Dec/26 11:33 AM,Blocker,Complete,27.0.0,SCALE-25.10.8 (Goldeye),,,IX_EMPLOYEE,triage_skipped
+Bug,NAS-145376,163969,Web Shell terminal descriptor leak persists in TrueNAS 25.10.8,SCALE-25.10.9 (Goldeye),,,,Done,21/Nov/26 7:34 PM,10/Dec/26 2:26 PM,Medium,Complete,SCALE-25.10.8 (Goldeye),,,,COMMUNITY_USER,
