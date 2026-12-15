@@ -6,7 +6,7 @@ TrueNAS 27.0.1 is a maintenance release of TrueNAS 27. It includes Samba securit
 - **Improvements:** Linux kernel 6.18.67 and a Samba update that fixes CVE-2026-120972, CVE-2026-126983, and CVE-2026-120378. Samba no longer supports AES-128-GMAC SMB signing, so the default SMB3 signing algorithms are now AES-128-CMAC and HMAC-SHA256.
 - **Critical Bug Fixes:** Resolved a kernel panic when viewing quotas on unmounted encrypted datasets, the SMB service and WebShare failing to start on systems with about 170 or more TrueSearch indexed datasets, and missing firmware that stopped Intel Arc GPUs from initializing.
 
-=== **Key Known Issues:** Updating from 25.10.X disrupts two-factor authentication for accounts with a token interval other than 30 or 60 seconds. The Backup Tasks dashboard card does not display TrueCloud Backup or Periodic Snapshot tasks. Single-node systems joined to FreeIPA can need a reboot after upgrading before Kerberos-dependent services work. On TrueNAS Enterprise HA systems with SMB Stateful Failover enabled, macOS clients can show an error in Finder during a failover. ===
+=== **Key Known Issues:** Updating from 25.10.X disrupts two-factor authentication for accounts with a token interval other than 30 or 60 seconds. The **Backup Tasks** dashboard card does not display TrueCloud Backup or periodic snapshot tasks. Single-node systems joined to FreeIPA can need a reboot after upgrading before Kerberos-dependent services work. On TrueNAS Enterprise HA systems with SMB Stateful Failover enabled, macOS clients can show an error in Finder during a failover. ===
 
 **Pre-Update Actions (updating from 25.10.X):**
   - Verify two-factor authentication accounts use a 30 or 60 second token interval.
