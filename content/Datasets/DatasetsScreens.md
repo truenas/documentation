@@ -107,6 +107,18 @@ Information includes:
 * **Enable Atime** - Shows if this is on or off. See [Advanced Options](#add-and-edit-dataset-screens) for more information.
 * **ZFS Deduplication** - Shows if ZFS deduplication is on or off. See [Advanced Options](#add-and-edit-dataset-screens) for more information.
 * **Case Sensitivity** - Shows if case sensitivity is on or off. See [Advanced Options](#add-and-edit-dataset-screens) for more information.
+* {{< expand "Storage Tier: Performance" "v" >}}
+{{< enterprise >}}
+{{< hint type=Important title="License Required" >}}
+**Tiering** is a licensed feature. The **Support** card on the **General Settings** screen shows licensed features on the TrueNAS system and must include **ZFS Tiering** to enable this feature.
+{{< /hint >}}
+**Storage Tier: Performance** with the **Change** link shows on the **Details** card for a dataset configured for tiering.
+
+**Change** opens the **Change Storage Tier** window.
+
+See [Storage Tiering]({{< ref "StorageTiering.md" >}}) for more information on tiering screens, and setting up or managing tiering.
+{{< /enterprise >}}
+{{< /expand >}}
 * **Path** - Shows the mount path to the dataset, and the copy-to-clipboard icon.
 
 A root dataset path shows the pool name alone. If there are multiple pools on the system, the first pool created is the system dataset.
