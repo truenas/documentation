@@ -19,10 +19,16 @@ doctype: tutorial
 
 Taking snapshots requires the system have all [pools]({{< ref "CreatingPools" >}}), [datasets]({{< ref "/Datasets/ManagingDatasets" >}}), and [zvols]({{< ref "AddManageZvols" >}}) already configured.
 
+### Snapshot Retention and Troubleshooting Best Practices
+
+Keep snapshot policies simple and predictable. For each protected dataset, define how often they need recovery points and how long they must remain available.
+
+TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the snapshot count a recurring task produces, see [Periodic Snapshot Task best practices]({{< ref "/DataProtection/PeriodicSnapshotTasks/AddingPeriodicSnapshotTasks.md#periodic-snapshot-task-best-practices" >}}).
+
 ## Creating a Snapshot
 
 {{< hint type=note >}}
-Consider making a [Periodic Snapshot Task]({{< ref "PeriodicSnapshotTasksScreens" >}}) to save time and create regular, fresh snapshots.
+Consider making a [Periodic Snapshot Task]({{< ref "AddingPeriodicSnapshotTasks" >}}) to save time and create regular, fresh snapshots.
 {{< /hint >}}
 
 There are two ways to access snapshot creation:
@@ -64,5 +70,29 @@ You can also click the **Manage Snapshots** link on the **Data Protection** widg
 5. (Optional) Select **Recursive** to include child datasets with the snapshot.
 
 6. Click **Save** to create the snapshot.
+
+## Snapshot Best Practices and Troubleshooting
+
+### Best Practices
+
+Keep snapshot policies simple and predictable. For each protected dataset, define how often it needs recovery points and how long they must remain available.
+
+TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the number of snapshots a periodic snapshot task produces, see [Periodic Snapshot Task best practices]({{< ref "/DataProtection/PeriodicSnapshotTasks/AddingPeriodicSnapshotTasks.md#periodic-snapshot-task-best-practices" >}}).
+
+### Troubleshooting a High Snapshot Count
+
+1. Go to **Data Protection > Periodic Snapshot Tasks** and click **Snapshots**, or click **Manage Snapshots** on the **Data Protection** widget on the **Datasets** screen.
+   The **Snapshots** screen displays the list of snapshots.
+
+2. Search by dataset name and review the snapshot names to find the datasets and naming schemas that produce the most snapshots.
+
+3. Compare those snapshot names to the **Naming Schema** of each task on the **Periodic Snapshot Tasks** widget.
+   Snapshots that match no task naming schema are not managed by a task and do not expire automatically.
+
+4. Before you delete any snapshots, confirm that no replication task, hold, or clone depends on them.
+
+{{< hint type=warning >}}
+Do not shorten required retention or bulk-delete snapshots only to clear the warning. Fix the task settings or the unmanaged snapshots that cause the growth.
+{{< /hint >}}
 
 {{<include file="/static/includes/addcolumnorganizer.md">}}
