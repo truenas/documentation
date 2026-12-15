@@ -138,7 +138,7 @@ While TrueNAS does not automate this process, you can connect a USB HDD, replica
 <!-- Linkable Tab Box -->
 <div id="storage-media-tabs-container"></div>
 
-<script src="/js/linkable-tabs.js?v=4.8"></script>
+<script src="/js/linkable-tabs.js?v=4.9"></script>
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -220,7 +220,7 @@ Note that hot-swapping PCIe NVMe devices is not currently supported.
 <!-- Linkable Tab Box -->
 <div id="storage-solutions-tabs-container"></div>
 
-<script src="/js/linkable-tabs.js?v=4.8"></script>
+<script src="/js/linkable-tabs.js?v=4.9"></script>
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
