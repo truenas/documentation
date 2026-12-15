@@ -258,6 +258,9 @@ majorVersions:
     releaseNotes: "https://www.truenas.com/docs/scale/25.10/gettingstarted/scalereleasenotes/"
     releaseName: "Goldeye"
     releases:
+      - name: "25.10.9"
+        link: "https://download.truenas.com/TrueNAS-SCALE-Goldeye/25.10.9/"
+        date: "2026-12-15"
       - name: "25.10.8"
         link: "https://download.truenas.com/TrueNAS-SCALE-Goldeye/25.10.8/"
         date: "2026-11-05"
@@ -308,6 +311,12 @@ majorVersions:
     releaseName: "27"
     releaseNotes: "https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/"
     releases:
+      - name: "27.0.1 .iso"
+        link: "https://iso.sys.truenas.net/TrueNAS-27/27.0.1/"
+        date: "2026-12-15"
+      - name: "27.0.1 .update"
+        link: "https://update-public.sys.truenas.net/TrueNAS-27/"
+        date: "2026-12-15"
       - name: "27.0.0 .iso"
         link: "https://iso.sys.truenas.net/TrueNAS-27/27.0.0/"
         date: "2026-12-08"
