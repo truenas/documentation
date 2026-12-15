@@ -23,7 +23,7 @@
   <div class="tab-content">
     {{- range $index, $tab := .Scratch.Get $group -}}
     <div
-      class="tab-pane fade{{ if not $index }} show active{{ end }}" style="padding: 1rem 1.25rem;"
+      class="tab-pane fade{{ if not $index }} show active{{ end }}" style="padding: 1rem 1.25rem;"{{ if $index }} hidden="until-found"{{ end }}
       id="{{ printf "%s-%d" $safeId $index }}"
       role="tabpanel"
       aria-labelledby="{{ printf "%s-%d-tab" $safeId $index }}"
@@ -35,3 +35,26 @@
     {{- end }}
   </div>
 </div>
+{{- if not (.Page.Scratch.Get "truenasTabsFind") -}}
+{{- .Page.Scratch.Set "truenasTabsFind" true -}}
+<style>
+  /* Let browser find-in-page match text in inactive tabs (hidden="until-found"). */
+  .truenas-tabs .tab-content > .tab-pane.fade[hidden="until-found"] { display: block !important; }
+</style>
+<script>
+  document.addEventListener("beforematch", function (e) {
+    var pane = e.target.closest && e.target.closest(".truenas-tabs .tab-pane");
+    if (!pane) return;
+    var btn = pane.closest(".truenas-tabs").querySelector('[data-bs-target="#' + pane.id + '"]');
+    if (btn) btn.click();
+  });
+  document.addEventListener("hidden.bs.tab", function (e) {
+    var pane = document.querySelector(e.target.getAttribute("data-bs-target"));
+    if (pane) pane.setAttribute("hidden", "until-found");
+  });
+  document.addEventListener("shown.bs.tab", function (e) {
+    var pane = document.querySelector(e.target.getAttribute("data-bs-target"));
+    if (pane) pane.removeAttribute("hidden");
+  });
+</script>
+{{- end -}}
