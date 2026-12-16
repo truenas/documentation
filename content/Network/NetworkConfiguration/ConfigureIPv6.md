@@ -50,14 +50,14 @@ Click on **Add** in the **Interfaces** to open the **Add Interface** screen.
    This automatically configures the IPv6 address.
    You can only use this option one time to configure an IPv6 address for the system.
 3. Enter the IPv6 address assigned to the NIC port if using a fixed IP address assignment.
-4. Click **Save**
+4. Click **Save**.
 5. Test the change.
    If adding the primary interface test the network connection by opening a new browser window.
    Enter the IPv6 address inside square brackets in the URL address field, for example, [*ipv6 address*].
    After the system comes up, save the changes to the network interface.
 
 To access the UI after configuring an IPv6 address, enter the IPv6 address inside square brackets in the browser URL field.
-You cannot access the UI with the assigned host name when the system is configured on an IPv6 network.
+You cannot access the UI with the assigned hostname when the system is configured on an IPv6 network.
 
 ### Configuring Dual Stacking
 
@@ -77,7 +77,7 @@ If IPv4 networking is already configured in TrueNAS, to set up dual stacking of 
 
 1. Add the IPv6 gateway information.
 
-   Click **Settings** on the **Global Configuration** widget to open the **Edit Global Configuration** screen.
+   Click **Settings** on the **Network Configuration** card to open the **Edit Global Configuration** screen.
 
    Enter the IPv6 address for the gateway in **IPv6 Default Gateway**.
 
@@ -86,12 +86,13 @@ If IPv4 networking is already configured in TrueNAS, to set up dual stacking of 
 2. Add the IPv6 static IP address to the primary interface.
 
    Select the primary interface, **en8s0**, then click **Edit**.
+   Note: The primary interface name is derived from network hardware in your system, so the primary interface name in your system can be different than the one listed here.
 
-   Click **Add*** to the right of **Aliases** to add another set of IP Address fields.
+   Click **Add** to the right of **Aliases** to add another set of IP Address fields.
 
    Enter the IPv6 address, then select the netmask.
 
-   Click **Save**
+   Click **Save**.
 
 3. Test the network change.
    To verify the IPv6 address, in a new browser window, enter the address inside square brackets. For example, [*ffff:ff:59f8:100::12*].
@@ -108,7 +109,7 @@ If using the Console Setup menu to set up IPv6 on an already IPv4-configured sys
 ### Connecting to the UI IPv6 Address
 
 Unlike IPv4, you must enter the IPv6 address with a square bracket preceding and following the address.
-You cannot enter the host name assigned to the TrueNAS system to access the UI.
+You cannot enter the hostname assigned to the TrueNAS system to access the UI.
 For example, enter <code>[<i>ffff:ff:59f8:100::12</i>]</code> into the URL field of the browser window to access the UI.
 
 ## Using IPv6 with Sharing Protocols
@@ -129,7 +130,7 @@ Finally, add the share owner to the dataset permissions.
 3. Go to either **Shares** or **Datasets** to [create the share and dataset]({{< ref "/Shares/SMB#adding-an-smb-share-and-dataset" >}}).
 
 4. Modify the ACL permissions.
-   Either click on **Edit Filesystem ACL** on the **Shares** screen or go to **Datasets**, select the dataset row, scroll down and click **Edit** on the **Permissions** widget.
+   Either click on **Edit Filesystem ACL** on the **Shares** screen or go to **Datasets**, select the dataset row, scroll down and click **Edit** on the **Permissions** card.
 
    Leave the dataset permissions @owner and @group set to root or change them to the admin user.
    Next click **Add New** to create a new ACL entry for the share user(s).
