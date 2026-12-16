@@ -84,6 +84,10 @@ majorVersions:
     name: "TrueNAS 25.10 - Goldeye"
     releaseName: "Goldeye"
     releases:
+      - name: "25.10.9"
+        type: "Maintenance"
+        link: "https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.9"
+        releaseDate: "2026-12-15"
       - name: "25.10.8"
         type: "Maintenance"
         link: "https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.8"
@@ -137,6 +141,10 @@ majorVersions:
     name: "TrueNAS 27"
     releaseName: "27"
     releases:
+      - name: "27.0.1"
+        type: "Maintenance"
+        link: "https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#27.0.1"
+        releaseDate: "2026-12-15"
       - name: "27.0.0"
         type: "Stable"
         link: "https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#27.0.0"
