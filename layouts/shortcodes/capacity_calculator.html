@@ -215,7 +215,151 @@
             <table class="results" id="draid">
             </table>
         </div>
-</details>
+    </div>
+  </div>
+</div>
+
+<!-- Linkable Tab Box Container -->
+<div id="capacity-tabs-container"></div>
+
+<script src="/js/linkable-tabs.js?v=4.9"></script>
+<script src="/js/linkable-tabs-init.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait for capacity calculator to initialize before setting up tabs
+    setTimeout(function() {
+        initializeHugoTabs('capacity-tab-content-source', 'capacity-tabs-container', 'common', true);
+        
+        // Initialize scroll controls after tabs are created
+        setTimeout(initializeCapacityScrollControls, 500);
+    }, 100);
+    
+    // Initialize scroll controls for capacity calculator tables
+    function initializeCapacityScrollControls() {
+        const scrollWrappers = document.querySelectorAll('#capacity-tabs-container .scroll-wrapper');
+        
+        scrollWrappers.forEach((wrapper, index) => {
+            const container = wrapper.querySelector('.scroll-container');
+            const leftBtn = wrapper.querySelector('.scroll-nav-left');
+            const rightBtn = wrapper.querySelector('.scroll-nav-right');
+            
+            if (!container || !leftBtn || !rightBtn) return;
+            
+            // Update scroll state function
+            function updateScrollState() {
+                const { scrollLeft, scrollWidth, clientWidth } = container;
+                const maxScroll = scrollWidth - clientWidth;
+                
+                // Hide/show arrows at boundaries
+                const threshold = 10;
+                const isAtStart = scrollLeft <= threshold;
+                const isAtEnd = scrollLeft >= maxScroll - threshold;
+                
+                leftBtn.classList.toggle('hidden', isAtStart);
+                rightBtn.classList.toggle('hidden', isAtEnd);
+            }
+            
+            // Arrow button event handlers
+            leftBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const scrollAmount = container.clientWidth * 0.7;
+                container.scrollBy({
+                    left: -scrollAmount,
+                    behavior: 'smooth'
+                });
+                setTimeout(updateScrollState, 100);
+            });
+            
+            rightBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const scrollAmount = container.clientWidth * 0.7;
+                container.scrollBy({
+                    left: scrollAmount,
+                    behavior: 'smooth'
+                });
+                setTimeout(updateScrollState, 100);
+            });
+            
+            // Set up drag scrolling
+            setupDragScroll(container);
+            
+            // Scroll event listener
+            container.addEventListener('scroll', updateScrollState);
+            
+            // Initial state update - delay to allow tables to render
+            setTimeout(updateScrollState, 200);
+            
+            // Update when tabs are switched
+            const tabButton = document.querySelector(`[href="#${container.id}"]`);
+            if (tabButton) {
+                tabButton.addEventListener('click', function() {
+                    setTimeout(updateScrollState, 300);
+                });
+            }
+        });
+        
+        // Also check for tab changes via mutation observer
+        const tabsContainer = document.getElementById('capacity-tabs-container');
+        if (tabsContainer) {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                        setTimeout(initializeCapacityScrollControls, 200);
+                    }
+                });
+            });
+            observer.observe(tabsContainer, { 
+                childList: true, 
+                subtree: true, 
+                attributes: true 
+            });
+        }
+    }
+    
+    // Drag scroll functionality
+    function setupDragScroll(container) {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        container.addEventListener('mousedown', (e) => {
+            isDown = true;
+            container.style.cursor = 'grabbing';
+            startX = e.pageX - container.offsetLeft;
+            scrollLeft = container.scrollLeft;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            isDown = false;
+            container.style.cursor = 'grab';
+        });
+
+        container.addEventListener('mouseup', () => {
+            isDown = false;
+            container.style.cursor = 'grab';
+        });
+
+        container.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - container.offsetLeft;
+            const walk = (x - startX) * 2;
+            container.scrollLeft = scrollLeft - walk;
+        });
+    }
+    
+    // Re-initialize when tables are updated
+    if (typeof window.originalUpdate === 'undefined' && typeof update === 'function') {
+        window.originalUpdate = update;
+        update = function() {
+            window.originalUpdate.apply(this, arguments);
+            setTimeout(initializeCapacityScrollControls, 300);
+        };
+    }
+});
+</script>
 
 
 <h2 class="sect_labels" id="debug_vals">Calculation Values</h2>

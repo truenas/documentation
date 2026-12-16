@@ -124,9 +124,21 @@ While TrueNAS does not automate this process, you can connect a USB HDD, replica
 {{< hint type=important >}}
 **Warning:** USB-connected media (including SSDs) might report their serial numbers inaccurately, making them indistinguishable.
 {{< /hint >}}
-{{< /expand >}}
 
-These storage device media arrange together to create powerful storage solutions.
+  </div>
+
+</div>
+
+<!-- Linkable Tab Box -->
+<div id="storage-media-tabs-container"></div>
+
+<script src="/js/linkable-tabs.js?v=4.9"></script>
+<script src="/js/linkable-tabs-init.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initializeHugoTabs('storage-media-tab-content-source', 'storage-media-tabs-container', 'sata-nas-disks');
+});
+</script>
 
 ### Storage Solutions
 
@@ -185,11 +197,21 @@ Pre-owned or repurposed hardware is popular among TrueNAS users.
 Pay attention to the maximum performance offered by the hot-swap backplanes of a given system.
 Aim for at least 6 Gbps SATA III support.
 Note that hot-swapping PCIe NVMe devices is not currently supported.
-{{< /expand >}}
 
-{{< hint type=important >}}
-TrueNAS does not officially support T10-DIF drives. Users on our forums have developed [a workaround for using T10-DIF drives in TrueNAS](https://www.truenas.com/community/threads/troubleshooting-disk-format-warnings-in-bluefin.106051/), but using unsupported storage devices imposes data-loss risks.
-{{< /hint >}}
+  </div>
+
+</div>
+
+<!-- Linkable Tab Box -->
+<div id="storage-solutions-tabs-container"></div>
+
+<script src="/js/linkable-tabs.js?v=4.9"></script>
+<script src="/js/linkable-tabs-init.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initializeHugoTabs('storage-solutions-tab-content-source', 'storage-solutions-tabs-container', 'hybrid-storage-and-flash-cache');
+});
+</script>
 
 ### Storage Device Sizing
 

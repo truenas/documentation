@@ -52,6 +52,63 @@ class LinkableTabBox {
         this.setupThemeChangeListeners();
         this.addEventListeners();
         this.handleInitialNavigation();
+        this.syncFindState();
+    }
+
+    // Mark inactive panes (and a collapsed content area) hidden="until-found" so browser
+    // find-in-page can match their text. The beforematch listener opens the matching tab.
+    syncFindState() {
+        const content = this.container.querySelector('.linkable-tab-content');
+        let anyActive = false;
+        this.tabs.forEach(tab => {
+            const pane = document.getElementById(`pane-${tab.id}`);
+            if (!pane) return;
+            if (pane.classList.contains('active')) {
+                anyActive = true;
+                if (pane.hasAttribute('hidden')) {
+                    pane.removeAttribute('hidden');
+                    // Replay the fade-in, since display no longer toggles
+                    pane.style.animation = 'none';
+                    pane.offsetHeight;
+                    pane.style.animation = '';
+                }
+            } else {
+                pane.setAttribute('hidden', 'until-found');
+            }
+        });
+        if (content) {
+            if (anyActive) {
+                content.removeAttribute('hidden');
+            } else {
+                content.setAttribute('hidden', 'until-found');
+            }
+        }
+    }
+
+    revealTabForFind(tabId) {
+        const button = document.getElementById(`tab-${tabId}`);
+        const pane = document.getElementById(`pane-${tabId}`);
+        const nav = this.container.querySelector('.linkable-tabs-nav');
+        if (!button || !pane) return;
+        if (!button.classList.contains('active')) {
+            this.tabs.forEach(tab => {
+                const otherPane = document.getElementById(`pane-${tab.id}`);
+                const otherButton = document.getElementById(`tab-${tab.id}`);
+                if (otherPane) otherPane.classList.remove('active');
+                if (otherButton) otherButton.classList.remove('active');
+            });
+            button.classList.add('active');
+            pane.classList.add('active');
+            if (nav) nav.classList.remove('collapsed');
+            this.executeTabScripts(pane);
+            if (this.config.urlHashEnabled) {
+                history.replaceState(null, null, `#${tabId}`);
+            }
+            window.dispatchEvent(new CustomEvent('tabActivated', {
+                detail: { tabId: tabId }
+            }));
+        }
+        this.syncFindState();
     }
 
     addStyles() {
@@ -146,6 +203,18 @@ class LinkableTabBox {
             
             .linkable-tab-pane.active {
                 display: block;
+            }
+
+            /* Keep inactive tabs findable with browser find-in-page (hidden="until-found"). */
+            .linkable-tab-pane[hidden="until-found"] {
+                display: block !important;
+            }
+
+            .linkable-tab-content[hidden="until-found"] {
+                display: block !important;
+                min-height: 0;
+                padding: 0;
+                border: 0;
             }
             
             @keyframes fadeIn {
@@ -317,6 +386,14 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
     }
 
     addEventListeners() {
+        // Open the matching tab when browser find-in-page matches text in a hidden tab
+        this.container.addEventListener('beforematch', (e) => {
+            const pane = e.target.closest && e.target.closest('.linkable-tab-pane');
+            if (pane) {
+                this.revealTabForFind(pane.id.replace(/^pane-/, ''));
+            }
+        });
+
         // Add click listeners to tab buttons
         this.tabs.forEach(tab => {
             const button = document.getElementById(`tab-${tab.id}`);
@@ -448,6 +525,8 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
             selectedPane.classList.add('active');
             selectedButton.classList.add('active');
             
+            this.syncFindState();
+
             // Force layout recalculation
             selectedPane.offsetHeight;
             
@@ -481,8 +560,8 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
             // Collapse the active tab
             button.classList.remove('active');
             pane.classList.remove('active');
-            // Hide the entire content container
-            content.style.display = 'none';
+            // Hide the entire content container (kept findable via hidden="until-found")
+            this.syncFindState();
             // Style the nav for collapsed state
             nav.classList.add('collapsed');
         } else {
@@ -493,7 +572,7 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
             button.classList.add('active');
             pane.classList.add('active');
             // Show the content container
-            content.style.display = 'block';
+            this.syncFindState();
             // Remove collapsed styling from nav
             nav.classList.remove('collapsed');
             
@@ -523,9 +602,6 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
         const content = this.container.querySelector('.linkable-tab-content');
         const nav = this.container.querySelector('.linkable-tabs-nav');
         
-        if (content) {
-            content.style.display = 'none';
-        }
         if (nav) {
             nav.classList.add('collapsed');
         }
@@ -536,6 +612,7 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
             if (pane) pane.classList.remove('active');
             if (button) button.classList.remove('active');
         });
+        this.syncFindState();
 
         // Dispatch event indicating all tabs collapsed
         window.dispatchEvent(new CustomEvent('tabActivated', {
@@ -558,7 +635,7 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
         // Then expand this tab
         button.classList.add('active');
         pane.classList.add('active');
-        content.style.display = 'block';
+        this.syncFindState();
         nav.classList.remove('collapsed');
         
         // Execute any scripts in the newly shown tab content
@@ -594,7 +671,7 @@ ${this.config.enableMarkdown ? this.parseMarkdown(cleanContent) : cleanContent}
         setTimeout(() => {
             button.classList.add('active');
             pane.classList.add('active');
-            content.style.display = 'block';
+            this.syncFindState();
             nav.classList.remove('collapsed');
             
             // Execute any scripts in the newly shown tab content
