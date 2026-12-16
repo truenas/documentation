@@ -39,13 +39,18 @@ With more enterprise-level tuning, TrueNAS can manage as many as 1,250 drives in
 
 Choosing storage media is the first step in designing the storage system to meet immediate objectives and prepare for future capacity expansion.
 
-{{< expand "Spinning Disks" "v" >}}
+<!-- Hugo-processed content for storage-media tab box -->
+<div style="display: none;" id="storage-media-tab-content-source">
+  <div data-tab-id="spinning-disks" data-tab-label="Spinning Disks">
+
 Until the next scientific breakthrough in storage media, spinning hard disks are here to stay thanks to their balance of capacity and cost.
 The arrival of double-digit terabyte consumer and enterprise drives provides more choices to TrueNAS users than ever.
 TrueNAS Mini systems ship with Western Digital NAS and NL-SAS by default. Understanding the alternatives explains why.
-{{< /expand >}}
 
-{{< expand "SATA NAS Disks" "v" >}}
+  </div>
+
+  <div data-tab-id="sata-nas-disks" data-tab-label="SATA NAS Disks">
+
 Serial Advanced Technology Attachment (SATA) is still the de facto standard disk interface found in many desktop/laptop computers, servers, and some non-enterprise storage arrays.
 The first SATA disks offered double-digit gigabyte capacities. Newer SATA disks meet many size, reliability, and performance goals.
 While consumer desktop SATA disks do not have the overall reliability issues they once had, they are still not designed or warrantied for continuous operation or use in RAID groups.
@@ -73,9 +78,10 @@ See also: [WD Red SMR vs CMR Tested: Avoid Red SMR](https://www.servethehome.com
 Consult your drive manufacturer, such as [Western Digital](https://support-en.wd.com/app/answers/detailweb/a_id/50697/~/steps-to-determine-if-an-internal-drive-uses-cmr-or-smr-technology) or [Seagate](https://www.seagate.com/products/cmr-smr-list/), to determine whether a disk uses CMR or SMR technology and which SMR variant.  
 {{< /hint >}}
 
-{{< /expand >}}
+  </div>
 
-{{< expand "Nearline SAS Disks" "v" >}}
+  <div data-tab-id="nearline-sas-disks" data-tab-label="Nearline SAS Disks">
+
 Nearline SAS (NL-SAS) disks are 7200 RPM enterprise SATA disks with the industry-standard SAS interface in most enterprise storage systems.
 SAS stands for serial attached SCSI, with the traditional SCSI disk interface in serial form.
 SAS systems, designed for data center storage applications, have accurate, verbose error handling, predictable failure behavior, reliable hot swapping, and the added feature of multipath support.
@@ -83,16 +89,20 @@ Multipath access means that each drive has two interfaces and can connect to two
 This redundancy protects against cable, controller card, or complete system failure in the case of the TrueNAS high-availability architecture in which each controller is an independent server that accesses the same set of NL-SAS drives.
 NL-SAS drives are also robust enough to handle the rigors of systems with more than 16 disks.
 So, capacity-oriented TrueNAS systems ship with [Western Digital UltraStar](https://www.westerndigital.com/products/data-center-platforms) NL-SAS disks thanks to the all-around perfect balance of capacity, reliability, performance, and flexibility that NL-SAS drives offer.
-{{< /expand >}}
 
-{{< expand "SAS Disks" "v" >}}
+  </div>
+
+  <div data-tab-id="sas-disks" data-tab-label="SAS Disks">
+
 Enterprise SAS disks, built for the maximum performance and reliability that a spinning platter can provide, are the traditional heavy-lifters of the enterprise storage industry.
 SAS disk capacities are low compared to NL-SAS or NAS drives due to the speed at which the platters spin, reaching as high as 15,000 RPMs.
 While SAS drives might sound like the ultimate answer for high-performance storage, many consumer and enterprise flash-based options have come onto the market and significantly reduced the competitiveness of SAS drives.
 For example, we almost completely replaced enterprise SAS drives discontinued from the TrueNAS product lines with flash drives (SSDs or NVMe) in 2016 due to their superior performance/cost ratio.
-{{< /expand >}}
 
-{{< expand "SATA & SAS Flash Storage SSDs" "v" >}}
+  </div>
+
+  <div data-tab-id="sata-sas-flash-storage-ssds" data-tab-label="SATA &amp; SAS Flash Storage SSDs">
+
 Flash storage technology has progressed significantly in recent years, leading to a revolution in mobile devices and the rise of flash storage in general-purpose PCs and servers.
 Unlike hard disks, flash storage is not sensitive to vibration and can be much faster with comparable reliability.
 Flash storage remains more expensive per GB, but is becoming more common in TrueNAS systems as the price gap narrows.
@@ -101,9 +111,11 @@ The shortest path for introducing flash storage into the mainstream market was f
 For this reason, flash storage Solid State Disks (SSDs) have SATA interfaces and are the size of 2.5" laptop hard disks, allowing using them as drop-in replacements for traditional hard disks.
 Flash storage SSDs can replace HDDs for primary storage on a TrueNAS system, resulting in a faster, albeit smaller or more expensive storage solution.
 If you plan to go all-flash, buy the highest-quality flash storage SSDs your budget allows, focusing on power, safety, and write endurance that matches your expected write workload.
-{{< /expand >}}
 
-{{< expand "NVMe" "v" >}}
+  </div>
+
+  <div data-tab-id="nvme" data-tab-label="NVMe">
+
 While SSDs pretending to be HDDs made sense for rapid adoption, the Non-Volatile Memory Express (NVMe) standard is a native flash protocol that takes full advantage of the flash storage non-linear, parallel nature.
 
 The main advantage of NVMe is low-latency performance. NVMe is becoming a mainstream option for boot and other tasks.
@@ -115,9 +127,11 @@ NVMe devices can run quite hot and might need dedicated heat sinks.
 {{< hint type=note >}}
 Manual S.M.A.R.T. tests on NVMe devices are currently not supported.
 {{< /hint >}}
-{{< /expand >}}
 
-{{< expand "USB Hard Disks" "v" >}}
+  </div>
+
+  <div data-tab-id="usb-hard-disks" data-tab-label="USB Hard Disks">
+
 Avoid using USB-connected hard disks for primary storage with TrueNAS. You can use USB Hard Disks for very basic backups in a pinch.
 While TrueNAS does not automate this process, you can connect a USB HDD, replicate at the command line, and then take it off-site for safekeeping.
 
@@ -136,13 +150,18 @@ While TrueNAS does not automate this process, you can connect a USB HDD, replica
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    initializeHugoTabs('storage-media-tab-content-source', 'storage-media-tabs-container', 'sata-nas-disks');
+    initializeHugoTabs('storage-media-tab-content-source', 'storage-media-tabs-container', 'spinning-disks');
 });
 </script>
 
+These storage device media arrange together to create powerful storage solutions.
+
 ### Storage Solutions
 
-{{< expand "Hybrid Storage & Flash Cache (SLOG/ZIL/L2ARC)" "v" >}}
+<!-- Hugo-processed content for storage-solutions tab box -->
+<div style="display: none;" id="storage-solutions-tab-content-source">
+  <div data-tab-id="hybrid-storage-flash-cache-slog-zil-l2arc" data-tab-label="Hybrid Storage &amp; Flash Cache (SLOG/ZIL/L2ARC)">
+
 With hard disks providing double-digit terabyte capacities and flash-based options providing even higher performance, a best-of-both-worlds option is available.
 With TrueNAS and OpenZFS, you can merge flash and disk to create hybrid storage that makes the most of both types.
 Hybrid setups use high-capacity spinning disks to store data, while DRAM and flash perform hyper-fast read and write caching.
@@ -169,14 +188,18 @@ High-end TrueNAS systems can have NVMe-based L2ARC in double-digit terabyte size
 Remember that for every data block in the L2ARC, the primary ARC needs a 96-byte entry.
 Poorly-designed systems can cause an unexpected fill-up in the ARC and reduce performance.
 For example, a 480 GB L2ARC filled with 4KiB blocks needs more than 10GiB of metadata storage in the primary ARC.
-{{< /expand >}}
 
-{{< expand "Self Encrypting Drives" "v" >}}
+  </div>
+
+  <div data-tab-id="self-encrypting-drives" data-tab-label="Self Encrypting Drives">
+
 TrueNAS supports two forms of data encryption at rest to achieve privacy and compliance objectives: [native ZFS encryption]({{< ref "EncryptionSCALE" >}}) and [self-encrypting drives (SEDs)]({{< ref "SEDScale" >}}).
 SEDs do not experience the performance overhead introduced by software partition encryption but are not as readily available as non-SED drives (and thus can cost a little more).
-{{< /expand >}}
 
-{{< expand "Boot Devices" "v" >}}
+  </div>
+
+  <div data-tab-id="boot-devices" data-tab-label="Boot Devices">
+
 Booting legacy FreeNAS systems from 8 GB or larger USB flash drives was once very popular.
 We recommend looking at other options since USB drive quality varies widely, and modern TrueNAS versions perform increased drive writes to the boot pool.
 For this reason, all pre-built [TrueNAS Systems](https://www.truenas.com/docs/hardware/) ship with either M.2 drives or SATA DOMs.
@@ -184,9 +207,11 @@ For this reason, all pre-built [TrueNAS Systems](https://www.truenas.com/docs/ha
 SATA DOMs, or disk-on-modules, offer reliability close to consumer 2.5" SSDs with a smaller form factor that mounts to an internal SATA port and does not use a drive bay.
 Because SATA DOMs and motherboards with M.2 slots are not as common as the other storage devices mentioned here, users often boot TrueNAS systems from 2.5" SSDs and HDDs (often mirrored for added redundancy).
 The recommended size for the TrueNAS boot volume is 8 GB, but 16 or 32 GB (or a 120 GB 2.5" SATA SSD) provides room for more boot environments.
-{{< /expand >}}
 
-{{< expand "Hot Swapability" "v" >}}
+  </div>
+
+  <div data-tab-id="hot-swapability" data-tab-label="Hot Swapability">
+
 TrueNAS systems come in all shapes and sizes.
 Many users want external access to all storage devices for efficient replacement if issues occur.
 Most hot-swap drive bays need a proprietary drive tray into which you install each drive.
@@ -209,9 +234,13 @@ Note that hot-swapping PCIe NVMe devices is not currently supported.
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    initializeHugoTabs('storage-solutions-tab-content-source', 'storage-solutions-tabs-container', 'hybrid-storage-and-flash-cache');
+    initializeHugoTabs('storage-solutions-tab-content-source', 'storage-solutions-tabs-container', 'hybrid-storage-flash-cache-slog-zil-l2arc');
 });
 </script>
+
+{{< hint type=important >}}
+TrueNAS does not officially support T10-DIF drives. Users on our forums have developed [a workaround for using T10-DIF drives in TrueNAS](https://www.truenas.com/community/threads/troubleshooting-disk-format-warnings-in-bluefin.106051/), but using unsupported storage devices imposes data-loss risks.
+{{< /hint >}}
 
 ### Storage Device Sizing
 
