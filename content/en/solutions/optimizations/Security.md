@@ -81,34 +81,31 @@ Some elements of TrueNAS make external callouts to online locations.
 Manage these callout addresses as part of your general network configuration (e.g., TrueNAS and router allow/deny hosts, etc.) to further secure your system.
 Callouts are grouped into several classes.
 
-{{< expand "All TrueNAS releases callouts" "v" >}}
+{{< tabs "Callouts" >}}
+{{< tab "All TrueNAS releases callouts" >}}
 * Update to https://update-master.ixsystems.com/ or https://update.ixsystems.com/
 * Enterprise Proactive support to https://support-proxy.truenas.com
 * Email to the address set in the TrueNAS UI as configured for administration users, and for alerts
 
 TrueNAS uses Sentry to collect anonymous Javascript crash reports from your Web Interface browser session to https://7ac3e76fe2a94f77a58e1c38ea6b42d9@sentry.ixsystems.com/4
-{{< /expand >}}
-
-{{< expand "TrueNAS FreeBSD-based systems plugin callouts" "v" >}}
+{{< /tab >}}
+{{< tab "TrueNAS FreeBSD-based systems plugin callouts" >}}
 * Official plugins list to https://github.com/freenas/iocate-ix-plugins
 * Community plugins list to https://github.com/ix-plugin-hub/iocate-plugin-index
 
 Each plugin JSON excludes its own download and pkg update URL.
-{{< /expand >}}
-
-{{< expand "TrueNAS FreeBSD-based systems jail callouts" "v" >}}
+{{< /tab >}}
+{{< tab "TrueNAS FreeBSD-based systems jail callouts" >}}
 * Upstream FreeBSD pkg updates to pkg.freebsd.org
 * Upstream FreeBSD current releases to https://download.freebsd.org/releases/amd64/
 * Upstream archived FreeBSD releases for manual iocage fetch downloads to https://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64/
-{{< /expand >}}
-
-{{< expand "Truenas Debian Linux-based systems app callouts" "v" >}}
+{{< /tab >}}
+{{< tab "Truenas Debian Linux-based systems app callouts" >}}
 * Media content downloads from https://media.sys.truenas.net
 * TrueNAS apps index from https://github.com/truenas/apps. Some apps pull from other registries like ghcr.io and quay.io.
 * Docker hub registry information downloads from https://index.docker.io/v1
-{{< /expand >}}
-
-{{< expand "TrueNAS Debian Linux-based system other callouts" "v" >}}
+{{< /tab >}}
+{{< tab "TrueNAS Debian Linux-based system other callouts" >}}
 * Feedback Oauth URL to https://support-proxy.ixsystems.com/oauth/initiate?origin=
 * Feedback service private read-only host name to https://feedback.ui.truenas.com
 * Analytics data collection to https://usage.truenas.com/submit.
@@ -116,7 +113,8 @@ Each plugin JSON excludes its own download and pkg update URL.
 When usage collection is disabled, anonymous usage statistics consisting of only the software version and total system capacity (e.g. TrueNAS 24.04.0, 55 TB) are still collected but information about the system configuration and usage is not.
 
 When Debian Linux-based system DNS look-ups to https://updates.ixystems.com *(storjshare.io) occur,  the content delivery network (CDN) for TrueNAS is making callouts to Storj where TrueNAS updates available for downloads are stored.
-{{< /expand >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## User Accounts
 
