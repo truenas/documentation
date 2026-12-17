@@ -56,6 +56,10 @@ Click **Save** or **Cancel** to close the configuration screen and return to the
 | **Stateful Failover** | Available in High Availability (HA) configurations with an Enterprise license. Maintains SMB session state across HA failover events. SMB clients recover existing connections without re-authentication after a controller failover. This setting is incompatible with **Minimum Protocol** set to **SMB1** and with shares using the **Multi-Protocol Share** or **Legacy Share** purpose. |
 {{< /truetable >}}
 
+{{< connect >}}
+**Enable Search (Spotlight)** requires a system connected to TrueNAS Connect or a TrueNAS Enterprise license that includes TrueSearch.
+{{< /connect >}}
+
 {{< trueimage src="/images/SCALE/SystemSettings/SMBServiceAdvanced2.png" alt="SMB Service Advanced Settings (continued)" id="SMB Service Advanced Settings (continued)" >}}
 
 {{< truetable >}}
