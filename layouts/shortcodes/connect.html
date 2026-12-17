@@ -1,6 +1,12 @@
+{{- $id := printf "tnc-cutout-%d" .Ordinal -}}
+{{- $svg := readFile "static/images/SCALE/Dashboard/TNCIcon.svg" -}}
+{{- $svg = replaceRE `\s+` " " $svg -}}
+{{- $svg = replaceRE `var\(--body-font-color\)` "currentColor" $svg -}}
+{{- $svg = replace $svg "cutout" $id -}}
+{{- $svg = replaceRE `<svg[^>]*>` `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="24" height="24" style="display:block;width:1.5rem;height:1.5rem;" aria-hidden="true">` $svg -}}
 <blockquote class="gdoc-hint note truenas-connect">
-  <div class="gdoc-hint__title" style="font-weight:bold;color:var(--enterprise-title);">
-    <img class="enterprise-icon" src="/images/SCALE/Dashboard/TNCIcon.svg" alt="" style="width:1.5rem;padding-right:.25rem;padding-bottom:.5rem;">
+  <div class="gdoc-hint__title" style="font-weight:bold;color:var(--enterprise-title);display:flex;align-items:center;">
+    <span class="truenas-connect__icon" style="display:inline-block;width:1.5rem;height:1.05rem;overflow:hidden;margin-right:.5rem;flex-shrink:0;position:relative;top:-.1rem;">{{ $svg | safeHTML }}</span>
     <span>TrueNAS Connect</span>
   </div>
   <div class="truenas-enterprise__text">{{ .Inner | $.Page.RenderString }}</div>
