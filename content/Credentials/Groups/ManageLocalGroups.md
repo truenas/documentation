@@ -59,7 +59,7 @@ Click **Save**.
 
 Click anywhere on a row to expand that group and show the group management buttons.
 
-{{< trueimage src="/images/SCALE/Credentials/GroupsListedExpandedSCALE.png" alt="Expanded Group Screen" id="Expanded Group Screen" >}}
+{{< trueimage src="/images/SCALE/Credentials/GroupsListedExpanded.png" alt="Expanded Group Screen" id="Expanded Group Screen" >}}
 
 Use [**Members**](#update-members) to manage group membership, [**Edit**](#edit-group) to change group settings, or **Delete** to delete a group.
 **Delete** is disabled if the group has members or privileges assigned.
