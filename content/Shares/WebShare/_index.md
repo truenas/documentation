@@ -12,8 +12,14 @@ related: false
 WebShare provides web-based file access to authorized users through a browser interface.
 Unlike SMB or NFS shares that require mounting on client systems, WebShare allows users to browse, upload, download, and search files directly from a web browser.
 
+{{< connect >}}
+WebShare requires TrueNAS Connect to be configured and active on the system.
+See [Register a System](https://connect.truenas.com/docs/how-to/register-a-system/) in the TrueNAS Connect documentation.
+{{< /connect >}}
+
 {{< hint type=note >}}
-WebShare requires TrueNAS Connect to be configured and active.
+WebShare access is currently limited to local TrueNAS users.
+Directory Services (Active Directory, LDAP) users and groups cannot be granted WebShare access.
 {{< /hint >}}
 
 The **WebShare** widget displays **Open WebShare** and **Add** buttons, and a <span class="material-icons">more_vert</span> icon for accessing service options.
