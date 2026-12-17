@@ -33,6 +33,7 @@ The goal for this infrastructure appliance with TrueNAS is to integrate with an 
   * Authenticator App. Veeam requires activating multifactor authentication (MFA) during the appliance initial configuration process.
   * A Veeam Backup & Replication environment.
     The hardened repository integrates with both traditional Windows-based and new Linux-based software appliance deployments.
+  * Veeam Software Appliance (VSA) is recommeded for solutions that need Veeam-certified platforms.
   
 
   </div>

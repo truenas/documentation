@@ -4,6 +4,11 @@ description: "How to deploy the Veeam Software Appliance on a TrueNAS environmen
 weight: 43
 ---
 
+{{< hint type=info title="Veeam Certified TrueNAS Platforms" >}}
+Only TrueNAS Enterprise V and F-Series platforms are Veeam Certified.
+Certification for the H-Series is expected in the near future.
+{{< /hint >}}
+
 Veeam version 13 includes a new [Linux Software Appliance](https://www.veeam.com/products/veeam-data-platform/software-appliance.html) image that integrates with TrueNAS as a virtual machine deployment.
 The goal for this appliance image is smoother, more secure, and easily accessible deployments of Veeam Backup & Replication.
 
