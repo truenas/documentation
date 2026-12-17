@@ -21,6 +21,10 @@ TrueNAS comes equipped with an internal, self-signed certificate that enables en
 
 ## TrueNAS Connect Certificate
 
+{{< connect >}}
+This certificate exists only on systems registered with TrueNAS Connect.
+{{< /connect >}}
+
 The TrueNAS Connect service automatically creates a default *truenas_connect_* certificate after registering your TrueNAS system in the TrueNAS Connect service.
 The certificate shows in the **Certificates** widget on the **Credentials > Certificates** screen.
 
