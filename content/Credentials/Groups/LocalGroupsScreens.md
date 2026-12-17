@@ -23,7 +23,7 @@ Clicking the **Show Built-In Groups** toggle turns it blue, and the screen shows
 
 The <span class="material-icons">expand_more</span> arrow or clicking anywhere on a group row expands it to show the group management buttons: **Members**, **Edit**, and **Delete**.
 
-{{< trueimage src="/images/SCALE/Credentials/GroupsListedExpandedSCALE.png" alt="Expanded Group Screen" id="Expanded Group Screen" >}}
+{{< trueimage src="/images/SCALE/Credentials/GroupsListedExpanded.png" alt="Expanded Group Screen" id="Expanded Group Screen" >}}
 
 **Members** opens the **[Update Members](#update-members)** screen.
 
