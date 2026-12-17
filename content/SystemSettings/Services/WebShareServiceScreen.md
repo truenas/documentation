@@ -12,6 +12,11 @@ doctype: reference
 
 The **WebShare** service screen displays settings to configure the WebShare service.
 
+{{< connect >}}
+WebShare requires TrueNAS Connect to be configured and active on the system.
+**Enable TrueSearch** requires TrueNAS Connect or a TrueNAS Enterprise license that includes TrueSearch.
+{{< /connect >}}
+
 {{< trueimage src="/images/SCALE/SystemSettings/WebShareServiceScreen.png" alt="WebShare Service Settings" id="WebShare Service Settings" >}}
 
 {{< truetable >}}
