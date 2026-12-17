@@ -14,9 +14,13 @@ doctype: tutorial
 
 Before configuring WebShare, ensure the following:
 
-- TrueNAS Connect is configured and active on your system
+- TrueNAS Connect is configured and active on your system. See [Register a System](https://connect.truenas.com/docs/how-to/register-a-system/).
 - A dataset exists for the files you want to share
 - At least one local user account exists with WebShare access enabled
+
+  WebShare access is currently limited to local users.
+  Directory Services users and groups cannot be granted WebShare access.
+  Allowing Directory Services users to authenticate to the TrueNAS UI and API is an Enterprise-only feature, see [Allowing Directory Service Users WebUI Access]({{< ref "AdminRoles" >}}).
 
 ## Configuring the WebShare Service
 
