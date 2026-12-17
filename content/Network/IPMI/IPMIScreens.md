@@ -57,5 +57,5 @@ On TrueNAS Enterprise High Availability (HA) systems, the **IPMI** configuration
 | **IPv4 Default Gateway** | Specifies the IPv4 connection default gateway. |
 | **Enable VLAN** | Enables setting a VLAN for the IPMI channel. Shows the **VLAN ID** field. |
 | **VLAN ID** | Specifies the VLAN identifier if the IPMI out-of-band management interface is not on the same VLAN as management networking. |
-| **Password** | Specifies a new password for connecting to the IPMI interface from a web browser. The password must be eight to 16 characters in length, and include at least one uppercase and one lowercase letter, one digit, and one special character (punctuation, e.g. ! # $ %, etc.). |
+| **Password** | Specifies a new password for connecting to the IPMI interface from a web browser. The password must be eight to 16 characters long, and include a character from three of the four character types: uppercase, lowercase, digit, and allowed special ASCII punctuation characters (dot, dash, underscore, #, !, $, etc.). For example, *Mypassword1* or *Asecret!*. |
 {{< /truetable >}}

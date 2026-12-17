@@ -65,6 +65,7 @@ Refer to your IPMI device documentation for password requirements.
 Document your password in a secure location.
 
 Alternately, enter a new password in **Password** in the **Reset IPMI Password** section of the **IPMI** configuration screen.
+The password must be eight to 16 characters long, and include a character from three of the four character types: uppercase, lowercase, digit, and allowed special ASCII punctuation characters (dot, dash, underscore, #, !, $, etc.). For example, *Mypassword1* or *Asecret!*.
 
 ## IPMI Alerts
 
