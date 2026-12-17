@@ -21,12 +21,12 @@ Taking snapshots requires the system have all [pools]({{< ref "CreatePoolWizard"
 
 Keep snapshot policies simple and predictable. For each protected dataset, define how often they need recovery points and how long they must remain available.
 
-TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the snapshot count a recurring task produces, see [Periodic Snapshot Task best practices]({{< ref "/DataProtection/PeriodicSnapshotTasks/AddingPeriodicSnapshotTasks.md#periodic-snapshot-task-best-practices" >}}).
+TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the snapshot count a recurring task produces, see [Periodic Snapshot Task best practices]({{< ref "/SCALETutorials/DataProtection/PeriodicSnapshotTasksSCALE.md#periodic-snapshot-task-best-practices" >}}).
 
 ## Creating a Snapshot
 
 {{< hint type=note >}}
-Consider making a [Periodic Snapshot Task]({{< ref "AddingPeriodicSnapshotTasksSCALE" >}}) to save time and create regular, fresh snapshots.
+Consider making a [Periodic Snapshot Task]({{< ref "/SCALETutorials/DataProtection/PeriodicSnapshotTasksSCALE.md" >}}) to save time and create regular, fresh snapshots.
 {{< /hint >}}
 
 There are two ways to access snapshot creation:
@@ -75,7 +75,7 @@ You can also click the **Manage Snapshots** link on the **Data Protection** widg
 
 Keep snapshot policies simple and predictable. For each protected dataset, define how often it needs recovery points and how long they must remain available.
 
-TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the number of snapshots a periodic snapshot task produces, see [Periodic Snapshot Task best practices]({{< ref "/DataProtection/PeriodicSnapshotTasks/AddingPeriodicSnapshotTasks.md#periodic-snapshot-task-best-practices" >}}).
+TrueNAS issues a warning when the system-wide snapshot count exceeds 10,000. For guidance on estimating the number of snapshots a periodic snapshot task produces, see [Periodic Snapshot Task best practices]({{< ref "/SCALETutorials/DataProtection/PeriodicSnapshotTasksSCALE.md#periodic-snapshot-task-best-practices" >}}).
 
 ### Troubleshooting a High Snapshot Count
 
