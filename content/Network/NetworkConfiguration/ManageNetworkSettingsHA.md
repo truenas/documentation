@@ -14,7 +14,7 @@ doctype: tutorial
 
 
 {{< enterprise >}}
-The instructions in the article only apply to TrueNAS Enterprise (HA) systems.
+The instructions in the article only apply to TrueNAS Enterprise (HA) systems. High Availabliity (HA) requires an Enterprise license.
 {{< /enterprise >}}
 
 ## Configuring Enterprise (HA) Network Settings
