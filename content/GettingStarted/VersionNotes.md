@@ -445,7 +445,7 @@ For additional resources, see the [Feature Deprecations]({{< ref "Deprecations" 
 <!-- Linkable Tab Box -->
 <div id="release-tabs-container"></div>
 
-<script src="/js/linkable-tabs.js?v=4.8"></script>
+<script src="/js/linkable-tabs.js?v=4.9"></script>
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -608,7 +608,7 @@ See the [Migration articles]({{< ref "/GettingStarted/Migrate/" >}}) for caution
 <!-- Linkable Tab Box -->
 <div id="upgrade-notes-container"></div>
 
-<script src="/js/linkable-tabs.js?v=4.8"></script>
+<script src="/js/linkable-tabs.js?v=4.9"></script>
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -655,7 +655,7 @@ For more details on feature flags, see [OpenZFS Feature Flags](https://openzfs.g
 <!-- Linkable Tab Box -->
 <div id="component-tabs-container"></div>
 
-<script src="/js/linkable-tabs.js?v=4.8"></script>
+<script src="/js/linkable-tabs.js?v=4.9"></script>
 <script src="/js/linkable-tabs-init.js"></script>
 <script src="/js/jump-to-button-fix.js"></script>
 <script>
