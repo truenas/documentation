@@ -30,6 +30,10 @@ Click **API Docs** to view [API Documentation](#api-documentation) embedded with
 
 ## TrueNAS Connect API Keys
 
+{{< connect >}}
+These keys exist only on systems registered with TrueNAS Connect.
+{{< /connect >}}
+
 TrueNAS Connect automatically creates an API key when you register your system in the TrueNAS Connect service. TrueNAS uses this key, shown on the **User API Key** screen, to authenticate with the TrueNAS Connect service.
 
 {{< trueimage src="/images/SCALE/Dashboard/APIKeysScreenWithTNCKeys.png" alt="TrueNAS Connect API Keys" id="TrueNAS Connect API Keys" >}}
