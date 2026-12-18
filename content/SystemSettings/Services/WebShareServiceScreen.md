@@ -15,7 +15,8 @@ aliases:
 The **WebShare** service screen displays settings to configure the WebShare service.
 
 {{< connect >}}
-WebShare requires TrueNAS Connect to be configured and active on the system.
+On community systems, WebShare requires TrueNAS Connect to be configured and active.
+TrueNAS Enterprise systems with a license that includes WebShare do not require TrueNAS Connect.
 **Enable TrueSearch** requires TrueNAS Connect or a TrueNAS Enterprise license that includes TrueSearch.
 {{< /connect >}}
 
