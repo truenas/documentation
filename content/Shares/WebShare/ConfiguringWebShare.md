@@ -18,6 +18,7 @@ Each configured WebShare displays as a row showing the share name, path, and act
 Before configuring WebShare, ensure the following:
 
 - TrueNAS Connect is configured and active on your system. See [Register a System](https://connect.truenas.com/docs/how-to/register-a-system/).
+  TrueNAS Enterprise systems with a license that includes WebShare do not require TrueNAS Connect.
 - A dataset exists for the files you want to share
 - At least one local user account exists with WebShare access enabled
 
