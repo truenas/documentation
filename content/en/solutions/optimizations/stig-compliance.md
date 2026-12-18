@@ -23,6 +23,11 @@ Through connection to Active Directory, TrueNAS also complies with the [Active D
 Many areas of compliance with the STIG SRG findings are automatically addressed through the TrueNAS kernel and middleware, but some are optional settings and features in the TrueNAS UI administration users customize to suit individual use cases and security policies.
 This article details customizable settings to accomplish a security-hardened system for STIG and FIPS compliance.
 
+{{< hint type=important >}}
+**STIG Mode Restrictions:** TrueNAS does not allow enabling GPOS STIG compatibility mode while TrueNAS Connect, TrueCommand, Apps, or virtual machines are in use.
+Disable TrueNAS Connect, disable TrueCommand, unset the Apps pool, and remove all virtual machines before enabling the mode.
+{{< /hint >}}
+
 ## Install TrueNAS
 
 Existing TrueNAS systems can upgrade to the latest release through the UI.
