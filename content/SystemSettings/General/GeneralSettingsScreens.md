@@ -60,7 +60,7 @@ Enabling it opens the [**Update Production Status**](#update-production-status-d
 
 ### Support Banners
 
-The **Support** card displays a contextual banner depending on the system's license tier and support configuration:
+The **Support** card displays a contextual banner depending on the system license tier and support configuration:
 
 * **Contract expiring soon** — Shows when an active support contract expires within 14 days. Displays the number of days remaining and the expiration date, with a **Contact Us** link to renew.
 * **Set up Proactive Support** — Shows for Silver/Gold tier systems where proactive support is available but not yet enabled. Click **Enable** to open the [Proactive Support](#proactive-support-screen) configuration screen.
@@ -128,8 +128,8 @@ The **GUI Settings** screen shows configuration settings for the TrueNAS web int
 | **Web Interface HTTPS Port** | Sets a non-standard port to access the GUI over HTTPS. The default is **443**. |
 | **HTTPS Protocols** | Sets a cryptographic protocol(s) for securing client/server connections. Select the [Transport Layer Security (TLS)](https://en.wikipedia.org/wiki/Transport_Layer_Security) versions TrueNAS can use for connection security from the dropdown list of options:<ul><li>**TLSv1**</li><li>**TLSv1.1**</li><li>**TLSV1.2** selected by default</li><li>**TLSv1.3** (selected by default)</li></ul> |
 | **Web Interface HTTP -> HTTPS Redirect** | Redirects HTTP connections to HTTPS. A GUI SSL certificate is required for HTTPS. Activating this sets the [HTTP Strict Transport Security (HSTS)](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) maximum age to 31536000 seconds (one year). This means that after a browser connects to the web interface for the first time, the browser continues to use HTTPS and renews this setting every year. After adding a new certificate, select it or use the default TrueNAS certificate in **GUI SSL Certificate**. |
-| **Usage Collection & UI Error Reporting** | When enabled, anonymous usage statistics and WebUI errors are reported to the TrueNAS engineering team. No personally identifiable information is collected. When disabled, anonymous usage statistics consisting only of the software version and total system capacity (e.g. TrueNAS 24.04.0, 55 TB) are still collected. Information about system configuration and usage is not collected. For more information about what usage data is collected, see the [TrueNAS Data Collection Statement]({{< ref "/GettingStarted/UserAgreements/DataCollectionStatement" >}}). |
-| **Show Console Messages** | Shows console messages in real-time at the bottom of the browser screen. |
+| **Usage Collection & UI Error Reporting** | Collects anonymous usage statistics and WebUI errors and reports to the TrueNAS engineering team. No personally identifiable information is collected. When disabled, anonymous usage statistics consisting only of the software version and total system capacity (e.g. TrueNAS 24.04.0, 55 TB) are still collected. Information about system configuration and usage is not collected. For more information about what usage data is collected, see the [TrueNAS Data Collection Statement]({{< ref "/GettingStarted/UserAgreements/DataCollectionStatement" >}}). |
+| **Show Console Messages** | Sets TrueNAS to show console messages in real-time at the bottom of the browser screen. |
 {{< /truetable >}} 
 {{< /expand >}}
 
@@ -177,12 +177,13 @@ The **Email Options** screen for the **SMTP** option shows standard email config
 |---------|-------------|
 | **From Email** | Sets the user account email address used for the envelope **From** email address, the address sending emails. |
 | **From Name** | Sets the name shown in front of the sending email address, for example, *truenas system 1* in *truenas system 1@example.com*. |
-| **Outgoing Mail Server** | Sets the host name or IP address of the SMTP server used to send emails. |
-| **Mail Server Port** | Sets the SMTP port number. Typically **25**, **465** (secure SMTP), or **587** (submission). |
-| **Security** | Sets the security option to what is selected on the dropdown list. Options are:<ul><li>**Plain (No Encryption)**</li><li>**SSL (Implicit TLS)**</li><li>**TLS (STARTTLS)**</li></ul> For more information on types, see [email encryption](https://www.fastmail.com/help/technical/ssltlsstarttls.html). |
-| **SMTP Authentication** | Select to enable [SMTP AUTH](https://en.wikipedia.org/wiki/SMTP_Authentication) using plain Simple Authentication and Security Layer (SASL) for authentication and data security. Applies and requires a valid simple username and password authentication method. |
-| **Username** | Shows after selecting **SMTP Authentication**. Sets the username of the sending email account, which is typically the full email address. Enter the username if the SMTP server requires authentication. |
-| **Password** | Shows after selecting **SMTP Authentication**. Sets the password for the sending email account for the SMTP server. Only plain ASCII characters are accepted.|
+| **Outgoing Mail Server** | Sets the hostname or IP address of the SMTP server used to send emails. |
+| **Mail Server Port** | Sets the SMTP port number. Typically **25**, **465** (secure SMTP), or **587** (submission). Required when **SMTP Authentication** is selected. |
+| **Security** | Sets the security option to what is selected on the dropdown list. Options are:<ul><li>**Plain (No Encryption)**</li><li>**SSL (Implicit TLS)**</li><li>**TLS (STARTTLS)**</li></ul> For more information on types, see [email encryption](https://www.fastmail.com/help/technical/ssltlsstarttls.html). **SSL (Implicit TLS)** and **TLS (STARTTLS)** show the **Validate the SMTP server certificate** option. |
+| **Validate the SMTP server certificate** | Verifies that the SMTP server presents a trusted certificate that matches the **Outgoing Mail Server** hostname. Only disable this for servers with a self-signed or otherwise untrusted certificate. |
+| **SMTP Authentication** | Enables [SMTP AUTH](https://en.wikipedia.org/wiki/SMTP_Authentication) using plain Simple Authentication and Security Layer (SASL) for authentication and data security. Applies and requires a valid simple username and password authentication method. |
+| **Username** | Specifies the username of the sending email account, which is typically the full email address. Shows after selecting **SMTP Authentication**. Enter the username if the SMTP server requires authentication. |
+| **Password** | Specifies the password for the sending email account for the SMTP server. Only plain ASCII characters are accepted. Shows after selecting **SMTP Authentication**. |
 {{< /truetable >}}
 {{< /expand >}}
 

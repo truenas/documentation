@@ -83,3 +83,5 @@ You can now reuse the drives freed from Pool B for your new use case (extending 
 {{< hint type=caution title="Pool Topology" >}}
 Any topology changes you make to Pool A (such as adding vdevs) are permanent. Thoroughly review the all new topology changes before applying them.
 {{< /hint >}}
+
+See [Storage Tiering]({{< ref "StorageTiering.md" >}}) for more information on the ZFS tiering feature and functions.
