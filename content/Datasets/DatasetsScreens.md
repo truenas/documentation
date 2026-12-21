@@ -117,7 +117,6 @@ Information includes:
 
 See [Storage Tiering]({{< ref "StorageTiering.md" >}}) for more information on tiering screens, and setting up or managing tiering.
 {{< /enterprise >}}
-{{< /expand >}}
 
 * **Path** - Shows the mount path to the dataset, and the copy-to-clipboard icon.
 
