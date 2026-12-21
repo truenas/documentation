@@ -39,6 +39,7 @@ jump_to_buttons:
 December 22, 2026
 
 The TrueNAS team is pleased to release TrueNAS 25.10.10!
+This maintenance release updates Samba to fix two security vulnerabilities and updates the Linux kernel to v6.12.122, which fixes at least 565 upstream CVEs. It also fixes a disk reservation race during forced failover takeovers on TrueNAS Enterprise HA systems, speeds up NVMe disk reservation commands, fixes a ZFS kernel thread that looped continuously while a pool was suspended, and removes the **Default TrueNAS Controller** checkbox from the **Failover** form.
 
 **Notable changes:**
 
