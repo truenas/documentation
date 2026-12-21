@@ -36,6 +36,19 @@ Click **Save**.
 With **Auto TRIM** selected and active, TrueNAS periodically checks the pool disks for storage blocks it can reclaim.
 Auto TRIM can impact pool performance, so the default setting is disabled.
 
+{{< hint type=note title="Auto TRIM Recommendations" >}}
+Auto TRIM is disabled by default because it can affect pool performance on some systems.
+On newer NVMe platforms, enabling **Auto TRIM** is usually recommended.
+{{< /hint >}}
+
+{{< enterprise >}}
+TrueNAS Enterprise customers should contact TrueNAS Support before changing the **Auto TRIM** setting.
+
+{{< expand "Contacting Support" "v" >}}
+{{< include file="/static/includes/iXsystemsSupportContact.md" >}}
+{{< /expand >}}
+{{< /enterprise >}}
+
 For more details about TRIM in ZFS, see the `autotrim` property description in [zpool.8](https://zfsonlinux.org/manpages/0.8.1/man8/zpool.8.html).
 
 ## Exporting/Disconnecting or Deleting a Pool
