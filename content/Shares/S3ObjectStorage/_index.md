@@ -64,8 +64,11 @@ Clients list and read these snapshot versions through the standard S3 versioning
 The licensed versioning feature is S3 protocol versioning, where the S3 service creates a new version of an object each time a client uploads or deletes it and keeps the previous versions.
 See [ZFS Snapshots Settings]({{< ref "S3BucketsScreens#zfs-snapshots-settings" >}}) to select the snapshots a bucket serves as versions.
 
+{{< connect >}}
 Bucket versioning and object lock are available with TrueNAS Connect Plus or higher, or on TrueNAS Enterprise appliances with a license that includes the S3 features.
 TrueNAS Connect Foundation does not include them.
+{{< /connect >}}
+
 S3 auditing is available only on TrueNAS Enterprise systems.
 
 {{< enterprise >}}
