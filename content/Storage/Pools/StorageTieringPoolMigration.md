@@ -95,7 +95,9 @@ Go to **Datasets**, check each dataset for a custom threshold, then work with th
 
 Set the threshold to zero before the maintenance window. After you enable tiering in Phase 3, **Use Metadata (Special) VDEVs** no longer displays on the dataset **Edit** screen. From that point, TrueNAS manages the threshold through the **Change Storage Tier** action.
 
-Setting the threshold to zero only changes where TrueNAS writes new data. Data already on the special vdev remains there until a rewrite moves it. Decide with the customer whether to move that existing data down to the regular tier before the migration or at a later date. [Contact support](https://www.truenas.com/support/) to schedule the rewrite and confirm the storage is in a supported configuration.
+Setting the threshold to zero only changes where TrueNAS writes new data. Data already on the special vdev remains there until a rewrite moves it.
+Decide with the customer whether to move that existing data down to the regular tier before the migration or at a later date.
+[Contact support](https://www.truenas.com/support/) to schedule the rewrite and confirm the storage is in a supported configuration.
 
 ### Day of Migration
 
@@ -135,10 +137,14 @@ Go to **Storage** and click **Tiering**.
 
 {{< trueimage src="/images/SCALE/Storage/TieringScreen.png" alt="Tiering Screen" id="Tiering Screen" >}}
 
-Enter your desired values for [**Max Concurrent Jobs** and **Max Used Percentage**]({{< ref "/Storage/StorageDashboardScreens" >}}). Each dataset migration to the **Performance Tier** consumes one tier job. The default is two active dataset migrations at a time, with the remainder queued. Select **Enable** and click **Save**.
+Enter your desired values for [**Max Concurrent Jobs** and **Max Used Percentage**]({{< ref "/Storage/StorageDashboardScreens" >}}).
+Each dataset migration to the **Performance Tier** consumes one tier job.
+The default is two active dataset migrations at a time, with the remainder queued. Select **Enable** and click **Save**.
 
 {{< hint type=caution title="Shares are locked to a single dataset" >}}
-After tiering is on, SMB shares and WebShares stop following nested datasets. Each share exposes only its own dataset, and any child datasets under it are no longer visible to clients through that share. Create a separate share for each dataset you want to expose.
+After tiering is on, SMB shares and WebShares stop following nested datasets.
+Each share exposes only its own dataset, and any child datasets under it are no longer visible to clients through that share.
+Create a separate share for each dataset you want to expose.
 {{< /hint >}}
 
 ### Migrate Performance Datasets
@@ -147,6 +153,12 @@ Go to **Datasets**, select a dataset in the tree view, then click **Change** nex
 
 Migrate the datasets according to the priority order list you created during the preparation phase.
 
+{{< include file="/static/includes/TieringCancelButtons.md" >}}
+
 {{< hint type=caution title="Avoid Unnecessary Administrative Failovers" >}}
-Avoid unnecessary administrative failovers until all migrations are complete. In-progress tier migration jobs continue across failovers, but TrueNAS might not maintain queue ordering after service restarts or failovers.
+Avoid unnecessary administrative failovers until all migrations are complete.
+In-progress tier migration jobs continue across failovers, but TrueNAS might not maintain queue ordering after service restarts or failovers.
 {{< /hint >}}
+
+
+See [Storage Tiering]({{< ref "StorageTiering.md" >}}) for more information on the ZFS tiering feature and functions.
