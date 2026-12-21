@@ -68,9 +68,9 @@ After you enable tiering and create a fusion pool, you can see your Performance 
 For more general information and best practices on fusion pools, see [Creating Fusion Pools]({{< ref "/Storage/Pools/CreatingFusionPools" >}}).
 
 {{< hint type=note title="Read Cache and Write Log Behavior" >}}
-The TrueNAS read cache and write log are independent from storage tiering. The read cache includes the adaptive replacement cache (ARC) and the level 2 ARC (L2ARC). The write log is the separate log device (SLOG).
+The TrueNAS read cache and write log are independent from storage tiering. The read cache includes the adaptive replacement cache (ARC) and the level 2 ARC (L2ARC). The write log is the ZFS intent log (ZIL), which can be stored on a separate log device (SLOG).
 
-Frequently read blocks from a dataset with tiering enabled remain eligible for the ARC and L2ARC. New writes to a dataset with tiering enabled remain protected by the ZFS intent log (ZIL) according to the [**Sync**]({{< ref "/Datasets/DatasetsScreens.md#other-options-section" >}}) setting of the dataset.
+Frequently read blocks from a dataset with tiering enabled remain eligible for the ARC and L2ARC. New writes to a dataset with tiering enabled remain protected by the ZIL according to the [**Sync**]({{< ref "/Datasets/DatasetsScreens.md#other-options-section" >}}) setting of the dataset.
 {{< /hint >}}
 
 ## Creating Datasets for Tiering
