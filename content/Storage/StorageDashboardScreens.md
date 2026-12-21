@@ -164,6 +164,19 @@ When enabled, **Auto TRIM** allows TrueNAS to periodically review data blocks an
 Leave unselected to incorporate day block overwrites when a device write is started (default).
 Select **Confirm** to activate **Save**.
 
+{{< hint type=note title="Auto TRIM Recommendations" >}}
+Auto TRIM is disabled by default because it can affect pool performance on some systems.
+On newer NVMe platforms, enabling **Auto TRIM** is usually recommended.
+{{< /hint >}}
+
+{{< enterprise >}}
+TrueNAS Enterprise customers should contact TrueNAS Support before changing the **Auto TRIM** setting.
+
+{{< expand "Contacting Support" "v" >}}
+{{< include file="/static/includes/iXsystemsSupportContact.md" >}}
+{{< /expand >}}
+{{< /enterprise >}}
+
 For more details about TRIM in ZFS, see the `autotrim` property description in [zpool.8](https://zfsonlinux.org/manpages/0.8.1/man8/zpool.8.html).
   {{< /expand >}}
 
