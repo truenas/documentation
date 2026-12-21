@@ -25,6 +25,12 @@ For fast awareness and resolution of critical issues, configure TrueNAS system e
 TrueNAS mails [Scrub Task]({{< ref "ManagePools" >}}) issues separately to the address configured in those services.
 {{< /hint >}}
 
+{{< hint type=tip title="Outbound Network Service Settting" >}}
+When configuring global network the **Outbound Network** service option, if you restrict services using **Deny All** or **Allow Specific**, make sure to include the **Email** service option.
+When not allowed, the system raises a *network activity disabled* error.
+If a test email fails, go to **System > Network > Edit Global Configuration**, scroll down and check the **Outbound Network** option.
+{{< /hint >}}
+
 ## Configuring Email Recipients
 
 Starting with TrueNAS 25.10, system emails are sent to a configurable list of recipients rather than automatically using local administrator email addresses. Configure the recipient list in the system email settings to specify who receives system notifications.
@@ -33,9 +39,9 @@ Starting with TrueNAS 25.10, system emails are sent to a configurable list of re
 
 Configure the send method and recipients for the email service.
 
-Go to **System > General Settings** and locate the **Email** widget to view the current configuration, or click the **Alerts** <span class="iconify" data-icon="mdi:bell"></span> icon at the top right of the UI screen, then click the gear <span class="iconify" data-icon="mdi:cog"></span> settings icon, and select **Email** to open the **General Settings** screen.
+Go to **System > General Settings** and locate the **Email** card to view the current configuration, or click the **Alerts** <span class="iconify" data-icon="mdi:bell"></span> icon at the top right of the UI screen, then click the gear <span class="iconify" data-icon="mdi:cog"></span> settings icon, and select **Email** to open the **General Settings** screen.
 
-Click **Settings** on the **Email Widget** to open the **Email Options** screen.
+Click **Settings** on the **Email Card** to open the **Email Options** screen.
 
 Select one of the three **Send Mail Method** options:
 
@@ -46,7 +52,6 @@ Select one of the three **Send Mail Method** options:
 The configuration options change based on the selected method.
 
 After configuring the send method, click **Send Test Mail** to verify you can send email.
-If the email test fails, verify the recipient addresses are correctly configured in the **Email Recipients** field.
 
 **Save** stores the email configuration and closes the **Email Options** screen.
 
@@ -64,13 +69,14 @@ Enter the SMTP server host name or IP address in **Outgoing Mail Server**.
 Enter the SMTP port number in **Mail Server Port**. This is typically 25, 465 (secure SMTP) or 587 (submission).
 
 Select the level of security from the **Security** dropdown list.
-Options are **Plain (No Encryption)**, **SSL (Implicit TLS)**, or **TLS (STARTTLS)**.
+Options are **Plain (No Encryption)**, **SSL (Implicit TLS)**, or **TLS (STARTTLS)**. **SSL (Implicit TLS)** and **TLS (STARTTLS)** show the **Validate the SMTP server certificate** option.
+Enable **Validate the SMTP server certificate** to verify that the SMTP server presents a trusted certificate that matches the **Outgoing Mail Server** hostname. Only disable this for servers with a self-signed or otherwise untrusted certificate.
 
-Select **SMTP Authentication** for TrueNAS to reuse authentication credentials from the SMTP server.
+Select **SMTP Authentication** if the mail server requires a username and password.
 Enter the SMTP credentials in the new fields that appear.
 Typically, **Username** is the full email address, and **Password** is the password for that account.
 
-Click **Send Test Email** to verify you receive an email.
+Click **Send Test Mail** to verify you receive an email. If this fails, check the **Outbound Network** setting on the **System > Network > Edit Global Configuration** screen.
 
 Click **Save**.
 
@@ -104,7 +110,7 @@ After setting up Gmail OAuth authentication, the **Email Options** screen displa
 
 {{< trueimage src="/images/SCALE/SystemSettings/EmailOptionsGmailOAuthApplied.png" alt="Gmail Credentials Applied" id="Gmail Credentials Applied" >}}
 
-Click **Send Test Email** to verify you receive an email.
+Click **Send Test Mail** to verify you receive an email. If this fails, check the **Outbound Network** setting on the **System > Network > Edit Global Configuration** screen.
 
 Click **Save**.
 
@@ -134,7 +140,7 @@ After setting up Outlook OAuth authentication, the **Email Options** screen show
 
 {{< trueimage src="/images/SCALE/SystemSettings/EmailOptionsOutlookOAuthApplied.png" alt="Outlook Credentials Applied" id="Outlook Credentials Applied" >}}
 
-Click **Send Test Email** to verify you receive an email.
+Click **Send Test Mail** to verify you receive an email. If this fails, check the **Outbound Network** setting on the **System > Network > Edit Global Configuration** screen.
 
 Click **Save**.
 
