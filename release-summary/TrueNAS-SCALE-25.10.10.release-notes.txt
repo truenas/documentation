@@ -1,0 +1,11 @@
+## TrueNAS 25.10.10
+
+This maintenance release updates Samba and the Linux kernel to fix security vulnerabilities and fixes a disk reservation race during forced failover takeovers on TrueNAS Enterprise HA systems.
+
+- **Security:** Updates Samba to fix CVE-2026-135115, a local privilege escalation through the local RPC sockets, and CVE-2026-125632, an unauthenticated heap disclosure in the svcctl RPC service. Updates the Linux kernel to v6.12.122, which fixes at least 565 upstream CVEs, including CVE-2026-143152 and CVE-2026-143522 (both CVSS 9.8). None of these CVEs is in the CISA Known Exploited Vulnerabilities catalog.
+- **Critical Bug Fixes:** Fixes a race that could let a TrueNAS Enterprise HA controller report disk reservations that it did not hold. After a forced failover takeover, the new active controller could import the pool on disks that rejected its writes, which could cause ZFS write errors, checksum errors, and data damage under a high write load. Fixes a ZFS kernel thread that looped continuously while a pool was suspended.
+- **Additional Fixes:** Speeds up NVMe disk reservation commands on TrueNAS Enterprise HA systems, and removes the Default TrueNAS Controller checkbox from the Failover form.
+
+**Pre-Update Actions:** None required when updating from 25.10.9.
+
+**[Version Recommendations](https://www.truenas.com/software-status/)** | **[Full Release Notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.10)** | **[Known Issues](https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#known-issues)** | **[Enterprise Support](https://support.truenas.com/)** | **[Forums](https://forums.truenas.com/)**
