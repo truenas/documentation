@@ -15,8 +15,8 @@ Only configure network settings on controller 1! When ready, click **Sync to Pee
 To configure network settings on controller 1:
 
 1. Disable the failover service.
-   Go to **System > Advanced Settings**, scroll down to the **Failover** widget, then click **Configure**.
-   Select **Enable Automatic Failover** to clear the checkmark, then select **Default TruNAS Controller** to enable it, and then click **Save** to disable failover.
+   Go to **System > Advanced Settings**, scroll down to the **Failover** card, then click **Configure**.
+   Deselect **Enable Automatic Failover**, and then click **Save** to disable failover.
 
 2. Go to **System > Network** and click **Settings** to [edit the global network settings]({{< ref "ManagingGlobalConfig" >}}).
    Add the controller and virtual host names and update any other network settings.
