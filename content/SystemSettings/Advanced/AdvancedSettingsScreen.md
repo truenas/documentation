@@ -554,7 +554,6 @@ The **Failover** screen shows settings used on TrueNAS Enterprise (HA) systems t
 | Setting | Description |
 |---------|-------------|
 | **Enable Automatic Failover** | Enables automatic failover in Enterprise HA systems. Clearing disables. |
-| **Default TrueNAS controller** | Sets the current active controller as default when both controllers are online and HA is enabled in Enterprise HA systems. Briefly interrupts services. Leave unselected on the default TrueNAS controller and allow the system to fail over to change the default controller. This process also briefly interrupts system services. |
 | **Network Timeout Before Initiating Failover** | ets the number in seconds to wait after a network failure before triggering a failover in Enterprise HA systems. The default value is 0, which means failover occurs immediately or after two seconds when the system is using a link aggregate. |
 {{< /truetable >}}
 
