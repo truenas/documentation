@@ -15,11 +15,11 @@ table_data:
       link: https://www.truenas.com/docs/scale/27/gettingstarted/versionnotes/#27.0.1
   general:
     enterprise:
-      version: 25.10.9
-      link: https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.9
+      version: 25.10.10
+      link: https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.10
     community:
-      version: 25.10.9
-      link: https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.9
+      version: 25.10.10
+      link: https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.10
   mission_critical:
     enterprise:
       version: 25.10.7
