@@ -130,10 +130,19 @@ if [ -n "$EXISTING_PR" ]; then
     echo "✅ Pull request #$EXISTING_PR updated"
 else
     echo "Creating pull request..."
-    gh pr create --base "$BASE_BRANCH" --head "$BRANCH_NAME" \
-        --title "$FINAL_PR_TITLE" --body "$PR_DESCRIPTION" --reviewer "$REVIEWERS_LIST"
-    echo "✅ Pull request created"
-    echo "   Reviewers: $REVIEWERS_LIST"
+    # Create the PR without --reviewer. With --reviewer, gh creates the PR and then requests
+    # reviews in a second API call. If that second call fails, gh exits non-zero even though
+    # the PR exists, which marked the nightly build UNSTABLE for a PR that was created fine.
+    PR_URL=$(gh pr create --base "$BASE_BRANCH" --head "$BRANCH_NAME" \
+        --title "$FINAL_PR_TITLE" --body "$PR_DESCRIPTION")
+    echo "✅ Pull request created: $PR_URL"
+
+    # Requesting reviewers is best-effort. A failure here must not fail the script.
+    if gh pr edit "$PR_URL" --add-reviewer "$REVIEWERS_LIST"; then
+        echo "   Reviewers: $REVIEWERS_LIST"
+    else
+        echo "⚠️  Could not add reviewers ($REVIEWERS_LIST) to $PR_URL - the PR was created, so continuing."
+    fi
 fi
 
 echo "========================================="
