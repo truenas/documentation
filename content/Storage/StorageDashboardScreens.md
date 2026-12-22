@@ -79,6 +79,10 @@ For more information on SED disks, see [Managing Self-Encrypting Drives (SED)]({
 
 * {{< expand "Tiering" "v" >}}
 {{< enterprise >}}
+{{< hint type=Important title="License Required" >}}
+**Tiering** is a licensed feature. The **Support** card on the **General Settings** screen shows licensed features on the TrueNAS system and must include **ZFS Tiering** to enable this feature.
+{{< /hint >}}
+
 **Tiering** opens the **Tiering** screen.
 
 {{< trueimage src="/images/SCALE/Storage/TieringScreen.png" alt="TieringScreen" id="TieringScreen" >}}
@@ -89,9 +93,13 @@ For more information on SED disks, see [Managing Self-Encrypting Drives (SED)]({
 
 **Max Used Percentage** sets the dataset capacity (between 70% and 95%) at which migration jobs abort. This setting guards against filling the pool when the job copy-on-write activity expands allocated space.
 
+**Save** enables the tiering feature, adds the **Storage Tier** column to the **Shares > SMB** and **Shares > NFS** screens, and adds **Change Storage Tier** to the list of menu options fore each SMB, NFS, or WebShare, and the **Datasets > Details** cards for datasets configured for tiering show the **Storage Tier: Performance Change** option.
+
 {{< hint type=caution title="Shares are locked to a single dataset" >}}
 When tiering is on, SMB shares and WebShares stop following nested datasets. Each share exposes only its own dataset, and any child datasets under it are no longer visible to clients through that share. Create a separate share for each dataset you want to expose.
 {{< /hint >}}
+
+See [Storage Tiering]({{< ref "StorageTiering.md" >}}) for more information on other tiering screens, and setting up or managing tiering.
 {{< /enterprise >}}
 {{< /expand >}}
 

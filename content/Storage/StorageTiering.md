@@ -66,8 +66,10 @@ After you enable tiering and create a fusion pool, you can see your Performance 
 
 For more general information and best practices on fusion pools, see [Creating Fusion Pools]({{< ref "/Storage/Pools/CreatingFusionPools" >}}).
 
-{{< hint type=note title="L2ARC and ZFS-Intent Log" >}}
-With tiering active, TrueNAS uses L2ARC for the regular tier data and, unless specifically configured, uses the ZFS intent log (ZIL) for the performance tier.
+{{< hint type=note title="Read Cache and Write Log Behavior" >}}
+The TrueNAS read cache and write log are independent from storage tiering. The read cache includes the adaptive replacement cache (ARC) and the level 2 ARC (L2ARC). The write log is the ZFS intent log (ZIL), which can be stored on a separate log device (SLOG).
+
+Frequently read blocks from a dataset with tiering enabled remain eligible for the ARC and L2ARC. New writes to a dataset with tiering enabled remain protected by the ZIL according to the [**Sync**]({{< ref "/Datasets/DatasetsScreens.md#other-options-section" >}}) setting of the dataset.
 {{< /hint >}}
 
 ## Creating Datasets for Tiering
@@ -105,14 +107,21 @@ Go to **Shares > UNIX (NFS) Shares** and click **Add**. Select the dataset you c
 
 When you want to change from the regular tier to performance (for faster reads and writes to SSDs), or from the performance tier to regular (for slower reads and writes to HDDs), you can do so from either the **Datasets** screen or the **Shares** screen.
 
-To change storage tiers from the **Datasets** screen, select the dataset used in your tiering configuration, and click **Change** on the dataset **Details** card.
+To change storage tiers from the **Datasets** screen, select the dataset used in your tiering configuration, and click the **Change** link to the right of **Storage Tier** on the dataset **Details** card.
 
 To change storage tiers from the SMB or NFS shares screens, click <span class="material-icons">more_vert</span> to the right of the share and select **Change Storage Tier**.
 
 {{< trueimage src="/images/SCALE/Datasets/ChangeStorageTier.png" alt="Change Storage Tier" id="Change Storage Tier" >}}
 
-When you change storage tiers, you can select whether you want to migrate existing data to the new storage tier. This can take some time to complete depending on the amount of data in the dataset.
+When changing storage tiers, you can select whether you want to migrate existing data to the new storage tier. This can take some time to complete depending on the amount of data in the dataset.
 
-Migration progress shows on the **Data Migration** card. To abort in-progress tier migrations, click **Abort**. If you close the **Data Migration** card, find the active migration in the [**Running Jobs** window]({{< ref "/TopToolbar/JobsScreens" >}}) to see the job status again.
+{{< include file="/static/includes/TieringCancelButtons.md" >}}
+
+Migration progress shows on the **Data Migration** card.
+To abort in-progress tier migrations, click **Cancel**.
 
 {{< trueimage src="/images/SCALE/Storage/TierMigrationInProgress.png" alt="Tier Migration In Progress" id="Tier Migration In Progress" >}}
+
+If you close the **Data Migration** card, find the active migration in the [**Running Jobs** window]({{< ref "/TopToolbar/JobsScreens" >}}) to see the job status again.
+
+See [Storage Tiering Pool Migration]({{< ref "StorageTieringPoolMigration.md" >}}) for more information on migrating data and configuration from one local pool to another TrueNAS storage appliance, or [Local Pool Migration]({{< ref "LocalPoolMigration.md" >}}) for more information on migrating data and configuration from one local pool to another pool on the same TrueNAS storage appliance.
