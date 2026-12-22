@@ -342,6 +342,9 @@ to:
 Restarting middlewared after this change produces correct output (confirmed matching upsc: Max 30, Mean 29.1, Min 28).
 
 Enhancement suggestion: since Netdata exposes both load_percentage and load_usage as separate charts for the same UPS, consider adding both as separate reports (e.g. ""UPS Input Load %"" and ""UPS Input Power (Watts)"") rather than only fixing the mislabeling, since absolute Watts draw is useful for capacity planning alongside relative %.",27.0.0-RC.1,28.0.0-BETA.1,N/A,,Done,07/Jul/26 7:08 AM,19/Jul/26 6:45 PM,Low,Complete,26.0.0-BETA.2,,,,COMMUNITY_USER,,,,,
+Defect,NAS-141694,158977,Remove Default TrueNAS Controller checkbox from Failover form,"26.0.0-BETA.3 PR: [https://github.com/truenas/webui/pull/13791|https://github.com/truenas/webui/pull/13791]
+
+That checkbox serves no real use case and will confuse customers, potentially causing an unexpected failover event.",27.0.0-RC.1,28.0.0-BETA.1,SCALE-25.10.10 (Goldeye),,Done,07/Jul/26 10:21 AM,22/Dec/26 11:14 AM,Medium,Complete,26.0.0-BETA.3,SCALE-25.10.8 (Goldeye),,,IX_EMPLOYEE,doc_impact,tests_impact,triage_skipped,,
 Bug,NAS-141699,158985,Alert Emails Not RFC 5322 Compliant (gmail bounce),,27.0.0-RC.1,28.0.0-BETA.1,N/A,SCALE-25.10.5 (Goldeye),Done,07/Jul/26 6:28 PM,10/Jul/26 7:06 AM,Medium,Complete,,,,,COMMUNITY_USER,,,,,
 Bug,NAS-141703,158991,Review and update SMB audit log event type labeling in UI,"End-users are finding the current labeling of event types in the SMB audit log confusing. The UI labels do not accurately reflect what users should look for on the remote side. Re-evaluate and improve the labeling to ensure clarity and consistency with remote logging expectations.
 
