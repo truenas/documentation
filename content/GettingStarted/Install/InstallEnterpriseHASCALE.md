@@ -287,10 +287,8 @@ Take note of this information.
 
 If controller 2 comes online as the primary and controller 1 as the standby, you installed and configured the controllers incorrectly.
 
-1. Go to **System > Failover**, clear the **Default TrueNAS Controller** option, and click **Save**. The system restarts and fails over to the current standby controller (in this case, to controller 1).
+1. Go to the **Dashboard** and find the standby controller **System Information** card. Click **Initiate Failover**. The system restarts and fails over to the current standby controller (in this case, to controller 1).
 
-2. Log back into the UI with the VIP address. Go to **System > Failover** and select **Default TrueNAS Controller** to make controller 1 the primary controller.
+2. Log back into the UI with the VIP address.
 
-3. Select **Sync to Peer**. TrueNAS makes controller 2 the standby controller and syncs the configuration on controller 1 to controller
-
-4. Click **Save**.
+3. Go to **System > Failover** and select **Sync To Peer**. TrueNAS makes controller 2 the standby controller and syncs the configuration on controller 1 to controller 2.

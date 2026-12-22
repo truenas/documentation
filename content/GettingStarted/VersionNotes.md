@@ -8,7 +8,7 @@ related: false
 use_jump_to_buttons: true
 jump_to_buttons:
   - text: "Latest Changes"
-    anchor: "25.10.9"
+    anchor: "25.10.10"
     icon: "fiber-new"
   - text: "Known Issues"
     anchor: "known-issues"
@@ -34,7 +34,39 @@ jump_to_buttons:
 
 <!-- Hugo-processed content for release notes tab box -->
 <div style="display: none;" id="release-tab-content-source">
-  <div data-tab-id="25.10.9" data-tab-label="25.10.9">
+  <div data-tab-id="25.10.10" data-tab-label="25.10.10">
+
+December 22, 2026
+
+The TrueNAS team is pleased to release TrueNAS 25.10.10!
+This maintenance release updates Samba to fix two security vulnerabilities and updates the Linux kernel to v6.12.122, which fixes at least 565 upstream CVEs. It also fixes a disk reservation race during forced failover takeovers on TrueNAS Enterprise HA systems, speeds up NVMe disk reservation commands, fixes a ZFS kernel thread that looped continuously while a pool was suspended, and removes the **Default TrueNAS Controller** checkbox from the **Failover** form.
+
+**Notable changes:**
+
+* Updates Samba to fix two security vulnerabilities ([NAS-145915](https://ixsystems.atlassian.net/browse/NAS-145915)).
+  The update fixes [CVE-2026-135115](https://www.samba.org/samba/security/CVE-2026-135115.html), where a local unprivileged user could get a DCE/RPC session as `NT AUTHORITY\SYSTEM` over the local RPC sockets of Samba, and [CVE-2026-125632](https://www.samba.org/samba/security/CVE-2026-125632.html), where an anonymous client could read up to 8 KiB of server memory per request through the `svcctl` RPC service. The first issue allows a takeover of the domain on an Active Directory domain controller. The second issue could allow attackers to steal password hashes, machine passwords, and SMB session keys.
+
+* Updates the Linux kernel to the latest 6.12 LTS release (v6.12.122) to address upstream CVEs ([NAS-145909](https://ixsystems.atlassian.net/browse/NAS-145909)).
+  The update fixes at least 565 upstream CVEs. The highest-rated fixes include CVE-2026-143152 and CVE-2026-143522 (both CVSS 9.8), a TCP issue with segments coalesced after a FIN and an overflow of the receive header offset during tunnel decapsulation. The TCP fixes are reachable by any network peer, the NVMe-oF fix by NVMe-oF hosts when the service is on, and the SMB client fix by a mounted SMB server. The other critical issues need features that TrueNAS does not set up, such as tunnels, IPv6 BIG TCP, NFS over RDMA as a client, or the SRP target, or a Broadcom SoC network driver that TrueNAS does not build.
+
+* Fixes a race that could let a TrueNAS Enterprise HA controller report disk reservations that it did not hold ([NAS-145895](https://ixsystems.atlassian.net/browse/NAS-145895)).
+  During a forced failover while the other controller was still running, `fenced` could count a disk as reserved while the other controller still held it. The new active controller then imported the pool on disks that rejected its writes, which caused ZFS write errors and checksum errors and could damage data when the takeover happened under a high write load. `fenced` now checks that it holds each disk after it takes the reservation and tries again up to three times. If another controller still holds a disk, `fenced` stops the takeover and TrueNAS does not import the pool. A controller that lost a disk no longer takes it back from the new active controller.
+
+* Improves the speed of NVMe disk reservation commands on TrueNAS Enterprise HA systems ([NAS-145934](https://ixsystems.atlassian.net/browse/NAS-145934)).
+  `fenced` sends reservation commands to all disks from several threads, but the commands ran one at a time because each one held the Python global interpreter lock during the system call. Commands to disks on different HBAs, and to native NVMe disks, can now overlap. On a test system with 26 NVMe disks, refreshing the reservation keys of all disks took about half as long (1.14 seconds before and 0.55 seconds after).
+
+* Fixes a ZFS kernel thread looping continuously while a pool is suspended ([NAS-145914](https://ixsystems.atlassian.net/browse/NAS-145914)).
+  When a pool suspended, the `txg_sync_thread` kernel thread kept running in a busy loop instead of waiting, and a pool could stay stuck in that state. This is a fix from upstream OpenZFS.
+
+* Removes the **Default TrueNAS Controller** checkbox from the **Failover** form on TrueNAS Enterprise HA systems ([NAS-141694](https://ixsystems.atlassian.net/browse/NAS-141694)).
+  The checkbox had no real use case and could confuse users, potentially causing an unexpected failover event.
+
+<a href="#full-changelog" target="_blank">Click here</a> to see the full 25.10 changelog or visit the <a href="https://ixsystems.atlassian.net/issues/?filter=14817" target="_blank">TrueNAS 25.10.10 (Goldeye) Changelog</a> in Jira.
+
+  </div>
+  <div data-tab-id="25.10.1-25.10.9" data-tab-label="25.10.1 – 25.10.9">
+
+{{< expand "25.10.9 Notable Changes" "v" >}}
 
 December 15, 2026
 
@@ -54,8 +86,7 @@ This maintenance release updates the Linux kernel to v6.12.120, which includes t
 
 <a href="#full-changelog" target="_blank">Click here</a> to see the full 25.10 changelog or visit the <a href="https://ixsystems.atlassian.net/issues/?filter=14812" target="_blank">TrueNAS 25.10.9 (Goldeye) Changelog</a> in Jira.
 
-  </div>
-  <div data-tab-id="25.10.1-25.10.8" data-tab-label="25.10.1 – 25.10.8">
+{{< /expand >}}
 
 {{< expand "25.10.8 Notable Changes" "v" >}}
 
@@ -803,7 +834,7 @@ These are ongoing issues that can affect multiple versions in the 25.10 series.
 
   Workaround: After applying a new license, manually refresh the browser page to update the web interface.
 
-<a href="https://ixsystems.atlassian.net/issues?filter=14813" target="_blank">See the latest status on Jira</a> for public issues discovered in 25.10 that are being resolved in a future TrueNAS release.
+<a href="https://ixsystems.atlassian.net/issues?filter=14818" target="_blank">See the latest status on Jira</a> for public issues discovered in 25.10 that are being resolved in a future TrueNAS release.
 
 See the [Release Notes](https://forums.truenas.com/c/release-notes/13) section of the TrueNAS forum for ongoing updates about known issues, investigations, and statistics about TrueNAS releases.
 
@@ -829,7 +860,7 @@ See the [Release Notes](https://forums.truenas.com/c/release-notes/13) section o
 <script src="/js/linkable-tabs-init.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '25.10.9');
+    initializeHugoTabs('release-tab-content-source', 'release-tabs-container', '25.10.10');
 });
 </script>
 
