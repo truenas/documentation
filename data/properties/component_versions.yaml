@@ -14,6 +14,7 @@ major_version:
     component_order: # list components in the order they should appear in the left column
       - "linux_kernel"
       - "openzfs"
+      - "samba"
       - "docker_engine"
       - "nvidia_driver"
     release: # include each release with component versions and links 
@@ -25,6 +26,9 @@ major_version:
           openzfs:
             version: "2.4.1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.4.1"
+          samba:
+            version: "4.23.4"
+            link: "https://www.samba.org/samba/history/samba-4.23.4.html"
           docker_engine:
             version: "29.0.4"
             link: "https://docs.docker.com/engine/release-notes/29/#2904"
@@ -38,6 +42,7 @@ major_version:
     component_order: # list components in the order they should appear in the left column
       - "linux_kernel"
       - "openzfs"
+      - "samba"
       - "docker_engine"
       - "nvidia_driver"
     release: # include each release with component versions and links 
@@ -49,6 +54,9 @@ major_version:
           openzfs:
             version: "2.3.3"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.3"
+          samba:
+            version: "4.22.3"
+            link: "https://www.samba.org/samba/history/samba-4.22.3.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -66,6 +74,7 @@ major_version:
     component_order: # list components in the order they should appear in the left column
       - "linux_kernel"
       - "openzfs"
+      - "samba"
       - "docker_engine"
       - "nvidia_driver"
     release: # include each release with component versions and links
@@ -77,6 +86,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.7"
+            link: "https://www.samba.org/samba/history/samba-4.21.7.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -91,6 +103,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -105,6 +120,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -119,6 +137,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -133,9 +154,44 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
           nvidia_driver:
             version: "550.142"
             link: "https://www.nvidia.com/en-us/drivers/details/237853/"
+
+  # "28" has no public releases yet. When the first one ships, copy this block above,
+  # uncomment it, and fill in the versions (Samba comes from the VERSION file on the
+  # release/<version> branch of truenas/samba).
+  #
+  # "28":
+  #   release_order:
+  #     - "28-BETA.1"
+  #   component_order:
+  #     - "linux_kernel"
+  #     - "openzfs"
+  #     - "samba"
+  #     - "docker_engine"
+  #     - "nvidia_driver"
+  #   release:
+  #     "28-BETA.1":
+  #       components:
+  #         linux_kernel:
+  #           version: ""
+  #           link: ""
+  #         openzfs:
+  #           version: ""
+  #           link: ""
+  #         samba:
+  #           version: ""
+  #           link: ""
+  #         docker_engine:
+  #           version: ""
+  #           link: ""
+  #         nvidia_driver:
+  #           version: ""
+  #           link: ""
