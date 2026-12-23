@@ -28,6 +28,7 @@ major_version:
     component_order: # list components in the order they should appear in the left column
       - "linux_kernel"
       - "openzfs"
+      - "samba"
       - "docker_engine"
       - "nvidia_driver"
     release: # include each release with component versions and links
@@ -39,6 +40,9 @@ major_version:
           openzfs:
             version: "2.3.9"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.9"
+          samba:
+            version: "4.22.11"
+            link: "https://www.samba.org/samba/history/samba-4.22.11.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -53,6 +57,9 @@ major_version:
           openzfs:
             version: "2.3.9"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.9"
+          samba:
+            version: "4.22.11"
+            link: "https://www.samba.org/samba/history/samba-4.22.11.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -67,6 +74,9 @@ major_version:
           openzfs:
             version: "2.3.9"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.9"
+          samba:
+            version: "4.22.10"
+            link: "https://www.samba.org/samba/history/samba-4.22.10.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -81,6 +91,9 @@ major_version:
           openzfs:
             version: "2.3.9"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.9"
+          samba:
+            version: "4.22.10"
+            link: "https://www.samba.org/samba/history/samba-4.22.10.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -95,6 +108,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.10"
+            link: "https://www.samba.org/samba/history/samba-4.22.10.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -109,6 +125,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.10"
+            link: "https://www.samba.org/samba/history/samba-4.22.10.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -123,6 +142,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.10"
+            link: "https://www.samba.org/samba/history/samba-4.22.10.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -137,6 +159,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.6"
+            link: "https://www.samba.org/samba/history/samba-4.22.6.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -151,6 +176,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.6"
+            link: "https://www.samba.org/samba/history/samba-4.22.6.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -165,6 +193,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.6"
+            link: "https://www.samba.org/samba/history/samba-4.22.6.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -179,6 +210,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.6"
+            link: "https://www.samba.org/samba/history/samba-4.22.6.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -193,6 +227,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.5"
+            link: "https://www.samba.org/samba/history/samba-4.22.5.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -207,6 +244,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.5"
+            link: "https://www.samba.org/samba/history/samba-4.22.5.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -221,6 +261,9 @@ major_version:
           openzfs:
             version: "2.3.4"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.4"
+          samba:
+            version: "4.22.3"
+            link: "https://www.samba.org/samba/history/samba-4.22.3.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -235,6 +278,9 @@ major_version:
           openzfs:
             version: "2.3.3"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.3"
+          samba:
+            version: "4.22.3"
+            link: "https://www.samba.org/samba/history/samba-4.22.3.html"
           docker_engine:
             version: "28.3.1"
             link: "https://docs.docker.com/engine/release-notes/28/#2831"
@@ -252,6 +298,7 @@ major_version:
     component_order: # list components in the order they should appear in the left column
       - "linux_kernel"
       - "openzfs"
+      - "samba"
       - "docker_engine"
       - "nvidia_driver"
     release: # include each release with component versions and links
@@ -263,6 +310,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.7"
+            link: "https://www.samba.org/samba/history/samba-4.21.7.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -277,6 +327,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -291,6 +344,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -305,6 +361,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
@@ -319,6 +378,9 @@ major_version:
           openzfs:
             version: "2.3.0-1"
             link: "https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0"
+          samba:
+            version: "4.21.3"
+            link: "https://www.samba.org/samba/history/samba-4.21.3.html"
           docker_engine:
             version: "27.5.0"
             link: "https://docs.docker.com/engine/release-notes/27/#2750"
