@@ -22,8 +22,8 @@ table_data:
       link: https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.10
   mission_critical:
     enterprise:
-      version: 25.10.7
-      link: https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.7
+      version: 25.10.9
+      link: https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/#25.10.9
     community:
       version: Not Available
       link: null
