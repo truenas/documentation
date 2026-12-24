@@ -24,3 +24,4 @@ __pycache__/
 public-latest/
 latest.env
 remote-branches.txt
+content/truenas/

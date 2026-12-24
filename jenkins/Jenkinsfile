@@ -122,6 +122,15 @@ pipeline {
       }
       steps {
         script {
+          // The landing page cannot live at /docs/ (the hub owns it), so the latest build also publishes it at
+          // /docs/truenas/. Hugo pins the home page to "/", so a copy of content/_index.md becomes a section page.
+          // The copy stays in place until the manifest is written (the manifest reads content dirs), then is removed.
+          sh """
+            test ! -e content/truenas || { echo 'ERROR: content/truenas already exists' >&2; exit 1; }
+            mkdir content/truenas
+            sed '0,/^title:.*/s//title: "TrueNAS"/' content/_index.md > content/truenas/_index.md
+          """
+          try {
           sh "HUGO_PARAMS_DOCSINDEXABLE='true' HUGO_PARAMS_CANONICALBASE='https://www.truenas.com/docs' hugo -d public-latest --gc --minify --cleanDestinationDir"
           if (env.PAGEFIND_GLOB) {
             // pagefind.yml pins output_path to public/pagefind, so the latest index needs an explicit path.
@@ -133,6 +142,9 @@ pipeline {
           // publish (rsync excludes) and by docs-latest-to-prod.sh (symlinks).
           sh 'bash jenkins/make-latest-manifest.sh public-latest content > public-latest/.latest-manifest'
           sh 'cat public-latest/.latest-manifest'
+          } finally {
+            sh 'rm -rf content/truenas'
+          }
         }
       }
     }
