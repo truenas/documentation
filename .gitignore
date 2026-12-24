@@ -34,3 +34,4 @@ __pycache__/
 *$py.class
 *.so
 .Python
+latest-manifest.txt
