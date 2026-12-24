@@ -92,6 +92,8 @@ pipeline {
           def out = sh(script: 'bash jenkins/resolve-latest.sh "$BRANCH_NAME" latest.env remote-branches.txt', returnStdout: true).trim()
           env.LATEST_TARGET = out.contains('LATEST_TARGET=true') ? 'true' : 'false'
           echo "latest: ${out.replace('\n', ' ')}"
+          // TEST BRANCH ONLY (DOCS-2737): force the latest stages on so a non-publishing staging branch exercises them. Never merge.
+          env.LATEST_TARGET = 'true'
         }
       }
     }
