@@ -21,3 +21,6 @@ __pycache__/
 *$py.class
 *.so
 .Python
+public-latest/
+latest.env
+remote-branches.txt

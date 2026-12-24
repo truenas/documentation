@@ -60,6 +60,12 @@ enable = true
 [params.search]
   siteVersion = "27"
 
+  # DOCS-2737. Overridden per build by the Jenkinsfile through HUGO_PARAMS_DOCSINDEXABLE / HUGO_PARAMS_CANONICALBASE.
+  # docsIndexable=false adds noindex (the build is also published under another URL). canonicalBase, when set, adds a
+  # self-referential canonical: <canonicalBase><page path>. Defaults keep today's behaviour (indexable, no canonical).
+  docsIndexable = true
+  canonicalBase = ""
+
 [params]
 
   # (Optional, default 6) Set how many table of contents levels to be showed on page.

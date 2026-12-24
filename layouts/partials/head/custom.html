@@ -58,8 +58,10 @@ const token = await grecaptcha.enterprise.execute('6LeA_SkkAAAAADD6tuU8aNvNYRxCo
  {{ end }}
 <!-- Multi-site search styles -->
 <link rel="stylesheet" href="/css/search-enhanced.css" type="text/css" media="all" />
+<!-- Self-referential canonical when the build sets params.canonicalBase (DOCS-2737) -->
+{{ with site.Params.canonicalBase }}{{ with $.OutputFormats.Get "HTML" }}<link rel="canonical" href="{{ strings.TrimSuffix "/" $.Site.Params.canonicalBase }}{{ .RelPermalink }}">{{ end }}{{ end }}
 <!-- De-index various sections that we use internally but don't need to be included in search results -->
-{{ if or (eq .Section "_includes") (eq .Section "tags") (eq .Section "book") (eq .Section "volume") .Params.noindex }}
+{{ if or (eq .Section "_includes") (eq .Section "tags") (eq .Section "book") (eq .Section "volume") .Params.noindex (eq (string site.Params.docsIndexable) "false") }}
     <meta name="robots" content="noindex">
 {{ end }}
 
