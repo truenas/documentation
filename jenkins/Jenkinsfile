@@ -115,10 +115,34 @@ pipeline {
               if (env.OUTPUT_DIR == 'docs1' && fileExists('jenkins/frozen-root-excludes.txt')) {
                 frozenExcludes += " --exclude-from='jenkins/frozen-root-excludes.txt'"
               }
+              // DOCS-2737 (stage 1d): the bare product-section symlinks and /pagefind-latest live inside docs1 (created by
+              // docs-latest-to-prod.sh from the manifest the latest build publishes). --delete would remove them, so the
+              // root build excludes exactly what that manifest lists. Never derive this from PAGEFIND_GLOB: it omits
+              // sections. Only the branch that owns docs1 does this; a version branch has its own shares/ etc.
+              def latestExcludes = ''
+              if (env.OUTPUT_DIR == 'docs1') {
+                def latestEnabled = false
+                if (fileExists('jenkins/latest.env')) {
+                  latestEnabled = (readProperties(file: 'jenkins/latest.env').LATEST_ENABLED ?: 'false').trim() == 'true'
+                }
+                sh "rm -f latest-manifest.txt"
+                def fetchRc = sh(returnStatus: true, script: """ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no docs@10.242.64.28 'cat /var/www/html/latest/.latest-manifest' > latest-manifest.txt""")
+                def validRc = (fetchRc == 0) ? sh(returnStatus: true, script: 'bash jenkins/validate-latest-manifest.sh latest-manifest.txt') : 1
+                if (validRc == 2) {
+                  error 'The latest deploy manifest contains invalid lines — refusing to use it as rsync excludes. See the log above.'
+                } else if (validRc == 0) {
+                  latestExcludes = "--exclude-from='latest-manifest.txt'"
+                  sh 'echo "latest excludes:"; cat latest-manifest.txt'
+                } else if (latestEnabled) {
+                  error 'LATEST_ENABLED=true but the latest deploy manifest is missing or empty — refusing to publish the root (--delete would remove the bare product URLs).'
+                } else {
+                  echo 'No latest deploy manifest yet (latest not enabled): publishing the root without latest excludes.'
+                }
+              }
               sh """rsync -rvza -e 'ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no' \
                 --delete ${keep404} --exclude='pdf/' --exclude='PRs/' --exclude='CNAME' --exclude='download/' \
                 --exclude='/scale/[0-9]*' --exclude='/core/[0-9]*' --exclude='/truecommand/[0-9]*' --exclude='/[0-9]*' \
-                ${frozenExcludes} \
+                ${frozenExcludes} ${latestExcludes} \
                 public/ docs@10.242.64.28:/var/www/html/${env.OUTPUT_DIR}"""
             }
           }
