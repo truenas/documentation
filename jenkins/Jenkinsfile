@@ -74,11 +74,13 @@ pipeline {
     // The pointer is `jenkins/latest.env` on main (LATEST_BRANCH=27). A missing file means latest is not
     // enabled and this stage is inert. A pointer that does not match exactly one version branch fails the
     // build loudly (resolve-latest.sh exits 2) rather than silently publishing nothing.
+    // The fetch is deliberately NOT shallow: --depth would mark the workspace shallow and truncate the git history
+    // Hugo reads for last-modified dates (enableGitInfo).
     stage('Resolve latest') {
       when { expression { env.ARCHIVED != 'true' } }
       steps {
         script {
-          retry(3) { sh 'git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main' }
+          retry(3) { sh 'git fetch --no-tags origin main:refs/remotes/origin/main' }
           sh '''
             if git cat-file -e origin/main:jenkins/latest.env 2>/dev/null; then
               git show origin/main:jenkins/latest.env > latest.env
