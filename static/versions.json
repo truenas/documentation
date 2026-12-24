@@ -16,6 +16,21 @@
   ],
   "versions": [
     {
+      "id": "latest",
+      "label": "Latest",
+      "product": "truenas",
+      "roots": [
+        "/docs/"
+      ],
+      "pagemap": "/docs/pagemap-latest.json",
+      "sitemap": null,
+      "keyPrefix": "",
+      "menus": [
+        "TrueNAS"
+      ],
+      "group": "latest"
+    },
+    {
       "id": "nightly",
       "label": "28",
       "product": "truenas",
