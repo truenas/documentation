@@ -52,6 +52,8 @@ pipeline {
           env.DEPLOY_SCRIPT   = (cfg.DEPLOY_SCRIPT ?: '').trim()
           env.PAGEFIND_GLOB   = (cfg.PAGEFIND_GLOB ?: '').trim()
           env.ARCHIVED        = (cfg.ARCHIVED ?: 'false').trim()
+          env.DOCS_INDEXABLE  = (cfg.DOCS_INDEXABLE ?: 'true').trim()   // DOCS-2737: false adds noindex to this build's pages
+          env.CANONICAL_BASE  = (cfg.CANONICAL_BASE ?: '').trim()       // DOCS-2737: self-canonical prefix; empty = no canonical tag
           echo "branch=${env.BRANCH_NAME} publish=${env.PUBLISH_TO_PROD} archived=${env.ARCHIVED} out=${env.OUTPUT_DIR} deploy=${env.DEPLOY_SCRIPT}"
           if (env.ARCHIVED == 'true') {
             echo 'ARCHIVED=true — this version is frozen. Build and Deploy are skipped; the live symlink is maintained by the Nightly Maintenance reconcile.'
@@ -68,15 +70,80 @@ pipeline {
       }
     }
 
+    // DOCS-2737: is this branch the one the bare product URLs (/docs/<section>/) are built from?
+    // The pointer is `jenkins/latest.env` on main (LATEST_BRANCH=27). A missing file means latest is not
+    // enabled and this stage is inert. A pointer that does not match exactly one version branch fails the
+    // build loudly (resolve-latest.sh exits 2) rather than silently publishing nothing.
+    // The fetch is deliberately NOT shallow: --depth would mark the workspace shallow and truncate the git history
+    // Hugo reads for last-modified dates (enableGitInfo).
+    stage('Resolve latest') {
+      when { expression { env.ARCHIVED != 'true' } }
+      steps {
+        script {
+          retry(3) { sh 'git fetch --no-tags origin main:refs/remotes/origin/main' }
+          sh '''
+            if git cat-file -e origin/main:jenkins/latest.env 2>/dev/null; then
+              git show origin/main:jenkins/latest.env > latest.env
+            else
+              : > latest.env
+            fi
+            git ls-remote --heads origin | sed 's#.*refs/heads/##' > remote-branches.txt
+          '''
+          def out = sh(script: 'bash jenkins/resolve-latest.sh "$BRANCH_NAME" latest.env remote-branches.txt', returnStdout: true).trim()
+          env.LATEST_TARGET = out.contains('LATEST_TARGET=true') ? 'true' : 'false'
+          echo "latest: ${out.replace('\n', ' ')}"
+        }
+      }
+    }
+
     stage('Build') {
       when { expression { env.ARCHIVED != 'true' } }   // frozen versions are not rebuilt
       steps {
         sh 'npm install -D --save autoprefixer'
         sh 'npm install -D --save postcss-cli'
-        sh 'hugo -d public --gc --minify --cleanDestinationDir'
+        // DOCS_INDEXABLE and CANONICAL_BASE reach Hugo as site params (config.toml defaults: indexable, no canonical).
+        sh "HUGO_PARAMS_DOCSINDEXABLE='${env.DOCS_INDEXABLE}' HUGO_PARAMS_CANONICALBASE='${env.CANONICAL_BASE}' hugo -d public --gc --minify --cleanDestinationDir"
         script {
           if (env.PAGEFIND_GLOB) {
             sh "npx pagefind --site \"public\" --glob \"{${env.PAGEFIND_GLOB}}/**/*.html\""
+          }
+        }
+      }
+    }
+
+    // DOCS-2737: second build of the same branch for the bare product URLs. baseURL stays relative (geekdoc),
+    // so only the params differ: indexable, canonical under /docs/. Output is kept apart from the version build.
+    stage('Build latest') {
+      when {
+        allOf {
+          expression { env.ARCHIVED != 'true' }
+          expression { env.LATEST_TARGET == 'true' }
+        }
+      }
+      steps {
+        script {
+          // The landing page cannot live at /docs/ (the hub owns it), so the latest build also publishes it at
+          // /docs/truenas/. Hugo pins the home page to "/", so a copy of content/_index.md becomes a section page.
+          // The copy stays in place until the manifest is written (the manifest reads content dirs), then is removed.
+          sh """
+            test ! -e content/truenas || { echo 'ERROR: content/truenas already exists' >&2; exit 1; }
+            mkdir content/truenas
+            sed '0,/^title:.*/s//title: "TrueNAS"/' content/_index.md > content/truenas/_index.md
+          """
+          try {
+          sh "HUGO_PARAMS_DOCSINDEXABLE='true' HUGO_PARAMS_CANONICALBASE='https://www.truenas.com/docs' hugo -d public-latest --gc --minify --cleanDestinationDir"
+          if (env.PAGEFIND_GLOB) {
+            // pagefind.yml pins output_path to public/pagefind, so the latest index needs an explicit path.
+            sh "npx pagefind --site \"public-latest\" --output-path \"public-latest/pagefind\" --glob \"{${env.PAGEFIND_GLOB}}/**/*.html\""
+          }
+          // main owns /docs/pagemap.json, so the latest build publishes its page map under another name.
+          sh 'mv public-latest/pagemap.json public-latest/pagemap-latest.json'
+          // Deploy manifest: product sections + /pagefind-latest actually built (NOT PAGEFIND_GLOB). Read by main's
+          // publish (rsync excludes) and by docs-latest-to-prod.sh (symlinks).
+          sh 'bash jenkins/make-latest-manifest.sh public-latest content > public-latest/.latest-manifest'
+          sh 'cat public-latest/.latest-manifest'
+          } finally {
+            sh 'rm -rf content/truenas'
           }
         }
       }
@@ -113,6 +180,24 @@ pipeline {
           agent { label 'security' }
           steps {
             retry(3) { sh "/root/docs-hugo/${env.DEPLOY_SCRIPT}" }
+          }
+        }
+
+        // DOCS-2737: content goes to its own directory; only symlinks reach the shared docs1 root, so this
+        // build never writes into the root (design section 5.4).
+        stage('Publish latest') {
+          when { expression { env.LATEST_TARGET == 'true' } }
+          steps {
+            sh """rsync -rvza -e 'ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no' \
+              --delete public-latest/ docs@10.242.64.28:/var/www/html/latest"""
+          }
+        }
+
+        stage('Symlink latest') {
+          when { expression { env.LATEST_TARGET == 'true' } }
+          agent { label 'security' }
+          steps {
+            retry(3) { sh '/root/docs-hugo/docs-latest-to-prod.sh' }
           }
         }
 
