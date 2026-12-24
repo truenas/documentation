@@ -31,7 +31,7 @@ aliases:
 {{% blocks/section color="light" type="row" %}}
 <div class="row justify-content-center g-4">
 
-{{% blocks/feature icon="image:icons/tn-icon-black.png" title="TrueNAS" url="https://www.truenas.com/docs/gettingstarted/" %}}
+{{% blocks/feature icon="image:icons/tn-icon-black.png" title="TrueNAS" url="https://www.truenas.com/docs/truenas/" %}}
 Complete guides, tutorials, and references for TrueNAS Community Edition and Enterprise deployments
 {{% /blocks/feature %}}
 
