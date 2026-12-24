@@ -127,6 +127,11 @@ pipeline {
                 }
                 sh "rm -f latest-manifest.txt"
                 def fetchRc = sh(returnStatus: true, script: """ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no docs@10.242.64.28 'cat /var/www/html/latest/.latest-manifest' > latest-manifest.txt""")
+                // cat exits 1 when the manifest does not exist; anything else (ssh exits 255) means the server was not reached,
+                // which must not be mistaken for "latest not enabled yet".
+                if (fetchRc != 0 && fetchRc != 1) {
+                  error "Could not read the latest deploy manifest from the docs server (exit ${fetchRc}) — refusing to publish the root without knowing what to protect."
+                }
                 def validRc = (fetchRc == 0) ? sh(returnStatus: true, script: 'bash jenkins/validate-latest-manifest.sh latest-manifest.txt') : 1
                 if (validRc == 2) {
                   error 'The latest deploy manifest contains invalid lines — refusing to use it as rsync excludes. See the log above.'
