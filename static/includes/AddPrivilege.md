@@ -1,6 +1,6 @@
 &NewLine;
 
-To configure a new privilege, go to **Credentials > Groups**, click on **Privileges** to open the **Privileges** screen.
+To configure a new privilege, go to **Credentials > Privileges** to open the **Privileges** screen.
 
 Click **Add** to define a new privilege. For example, if you want to create an group with the ability to only perform and manage backup, replication, or some other task.
 You can create a new privilege to customize the functional access you want to grant.
@@ -11,8 +11,13 @@ On the **New Privilege** screen:
  Make the name descriptive of the privilege. For example, *Replication Administrator*, *Backup Administrator*, *iSCSI Share Admin*, etc.
  You can create a privilege that can only manage iSCSI shares or one that can manage applications based on the selections made in the **Roles** field.
 
-2. Click in the **Local Groups** field to see a list of groups on the system. To add another group, click in the field to select another group.
+2. Click in the **Local Groups** field to see a list of local groups on the system. To add another group, click in the field to select another group.
  Click the *x* to the right of the group name to remove that group from the privilege.
+
+   {{< enterprise >}}
+   On Enterprise-licensed systems with a directory service, the **Directory Services Groups** field also shows.
+   To add groups from Active Directory or another directory service, see [Adding Directory Service Groups to a Privilege](#adding-directory-service-groups-to-a-privilege).
+   {{< /enterprise >}}
 
 3. Click the down arrow at the right of the **Roles** field to show the list of roles configured on the system. Select all roles to include.
  Use the scroll bar at the right of the field to see all options.
